@@ -1,0 +1,276 @@
+"""Write the four demonstration notebooks. Run once from the project root."""
+
+import nbformat as nbf
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent / "notebooks"
+ROOT.mkdir(exist_ok=True)
+
+
+def notebook(cells):
+    book = nbf.v4.new_notebook()
+    book.cells = cells
+    return book
+
+
+def md(source):
+    return nbf.v4.new_markdown_cell(source)
+
+
+def code(source):
+    return nbf.v4.new_code_cell(source)
+
+
+graph_slice = notebook(
+    [
+        md(
+            """# A slice of the word graph
+
+Same-theme edges are drawn in gray. One cross-theme edge, taken from Estonian Wordnet, is drawn in red and labeled with the relation. The picture is saved to `figures/graph_slice.png`."""
+        ),
+        code(
+            """from pathlib import Path
+
+import matplotlib.pyplot as plt
+import networkx as nx
+
+from codenames.graph import load_graph, project_root
+
+graph = load_graph()
+
+
+def choose_slice(graph):
+    cross_edges = [edge for edge in graph.edges() if graph.is_cross_theme(edge.source, edge.target)]
+    if not cross_edges:
+        raise RuntimeError("the graph has no cross-theme edge")
+
+    def richness(word):
+        members = set(graph.words_in_theme(graph.theme_of(word)))
+        return sum(1 for edge in graph.edges() if edge.source in members and edge.target in members)
+
+    cross = max(cross_edges, key=lambda edge: richness(edge.source) + richness(edge.target))
+    anchor = max((cross.source, cross.target), key=richness)
+    other = cross.target if anchor == cross.source else cross.source
+    theme = graph.theme_of(anchor)
+    nodes = [anchor]
+    for edge in graph.edges():
+        if graph.is_cross_theme(edge.source, edge.target):
+            continue
+        if anchor not in (edge.source, edge.target):
+            continue
+        neighbor = edge.target if edge.source == anchor else edge.source
+        if neighbor not in nodes:
+            nodes.append(neighbor)
+        if len(nodes) >= 6:
+            break
+    if other not in nodes:
+        nodes.append(other)
+    return theme, nodes, cross
+
+
+theme, nodes, cross = choose_slice(graph)
+selected = set(nodes)
+same_edges = []
+cross_edges = []
+for edge in graph.edges():
+    if edge.source not in selected or edge.target not in selected:
+        continue
+    if graph.is_cross_theme(edge.source, edge.target):
+        cross_edges.append((edge.source, edge.target, edge.relation))
+    else:
+        same_edges.append((edge.source, edge.target))
+
+drawing = nx.Graph()
+drawing.add_nodes_from(nodes)
+drawing.add_edges_from((left, right) for left, right in same_edges)
+drawing.add_edges_from((left, right) for left, right, _relation in cross_edges)
+position = nx.spring_layout(drawing, seed=3, k=2.4)
+colors = ["#1565c0" if graph.theme_of(word) == theme else "#c62828" for word in drawing.nodes]
+
+plt.figure(figsize=(8, 6))
+nx.draw_networkx_nodes(drawing, position, node_color=colors, node_size=1600)
+nx.draw_networkx_labels(drawing, position, font_size=9, font_color="white")
+nx.draw_networkx_edges(drawing, position, edgelist=same_edges, width=1.6, edge_color="#5c6b7a")
+if cross_edges:
+    nx.draw_networkx_edges(
+        drawing,
+        position,
+        edgelist=[(left, right) for left, right, _relation in cross_edges],
+        width=2.4,
+        edge_color="#c62828",
+    )
+    nx.draw_networkx_edge_labels(
+        drawing,
+        position,
+        edge_labels={(left, right): relation for left, right, relation in cross_edges},
+        font_color="#c62828",
+    )
+plt.title(f"Same-theme edges in “{theme}”, cross-theme edge in red")
+plt.axis("off")
+plt.tight_layout()
+figures = project_root() / "figures"
+figures.mkdir(exist_ok=True)
+output = figures / "graph_slice.png"
+plt.savefig(output, dpi=150)
+plt.show()
+print(output)
+if cross is not None:
+    print(
+        f"cross edge: {cross.source} ({graph.theme_of(cross.source)}) — "
+        f"{cross.target} ({graph.theme_of(cross.target)}) [{cross.relation}]"
+    )
+"""
+        ),
+    ]
+)
+
+hand_check = notebook(
+    [
+        md(
+            """# Hand check on eight words
+
+Friendly words: koer, kass, hobune. Enemy: hunt, sai. Neutral: vihm, lumi. Assassin: madu.
+
+`loom` touches the three friendly words (weight 2 each), hunt, and the assassin.
+`lemmikloom` touches only koer and kass.
+`ilm` touches only the two neutral words, so both of its counts are illegal.
+
+Score = friendly sum − assassin penalty − enemy penalty − neutral penalty.
+
+Searched penalties are 10, 2, and 1. Greedy penalties are all zero.
+Ties would prefer the smaller count, then the earlier clue in Estonian alphabetical order."""
+        ),
+        code(
+            """from codenames.hand_check import hand_check_board, hand_check_graph
+from codenames.score import GREEDY_PENALTIES, SEARCH_PENALTIES
+from codenames.search import search_clues
+
+graph = hand_check_graph()
+board = hand_check_board()
+print("Board")
+for word in board.words:
+    print(f"  {word}: {board.role(word)}")
+
+
+def show(title, penalties):
+    result = search_clues(graph, board, penalties)
+    print()
+    print(title)
+    print(f"{'clue':<12} {'k':>2}  arithmetic")
+    for clue in result.legal:
+        print(f"{clue.word:<12} {clue.k:>2}  {clue.arithmetic()}")
+    winner = result.clue
+    print(f"winner: {winner.word} {winner.k}")
+    print(winner.grouped_text())
+
+
+show("Searched", SEARCH_PENALTIES)
+show("Greedy", GREEDY_PENALTIES)
+"""
+        ),
+    ]
+)
+
+one_turn = notebook(
+    [
+        md(
+            """# One turn
+
+The field operative is a person. Roles stay hidden until the guesses are in.
+The searched clue is the one that pays the assassin, enemy, and neutral penalties.
+The greedy clue only maximizes the friendly sum; the reveal still shows which dangerous words it touches.
+
+Replace the guess list with your own words, then run the later cells again."""
+        ),
+        code(
+            """from IPython.display import HTML, display
+
+from codenames.board import make_board
+from codenames.display import board_html, comparison_html, guess_html
+from codenames.graph import load_graph
+from codenames.score import GREEDY_PENALTIES
+from codenames.search import search_clues
+
+graph = load_graph()
+picked = None
+for seed in range(20):
+    candidate = make_board(graph, seed)
+    searched = search_clues(graph, candidate)
+    greedy = search_clues(graph, candidate, GREEDY_PENALTIES)
+    if (
+        searched.clue
+        and greedy.clue
+        and greedy.clue.touches_assassin
+        and not searched.clue.touches_assassin
+    ):
+        picked = (seed, candidate, searched, greedy)
+        break
+if picked is None:
+    for seed in range(20):
+        candidate = make_board(graph, seed)
+        searched = search_clues(graph, candidate)
+        if searched.clue is None:
+            continue
+        greedy = search_clues(graph, candidate, GREEDY_PENALTIES)
+        picked = (seed, candidate, searched, greedy)
+        break
+if picked is None:
+    raise RuntimeError("none of seeds 0..19 has a legal clue")
+
+seed, board, searched, greedy = picked
+print(f"seed {seed}")
+print(f"legal (clue, count) pairs: {searched.legal_count}")
+print(f"searched scan: {searched.seconds * 1000:.2f} ms")
+clue = searched.clue
+print(f"clue: {clue.word} {clue.k}")
+display(HTML(board_html(board, reveal=False)))
+"""
+        ),
+        md("Type the words you want to uncover. The list below is only a starting example: the friendly words the searched clue counted."),
+        code(
+            """guesses = list(searched.clue.counted_friendly)
+guesses
+"""
+        ),
+        code(
+            """display(HTML(guess_html(board, guesses)))
+"""
+        ),
+        md("Reveal the roles, the greedy clue, and both neighbor lists. A star marks a friendly word that was counted in the sum."),
+        code(
+            """display(HTML(board_html(board, reveal=True)))
+display(HTML(comparison_html(searched.clue, greedy.clue)))
+"""
+        ),
+    ]
+)
+
+experiment = notebook(
+    [
+        md(
+            """# Twenty seeded boards
+
+For each seed the table records the searched clue and the greedy clue, whether each touches the assassin, how many friendly words it covers, how many `(clue, count)` pairs were legal, and the measured search time.
+
+The two poster counts are how often the greedy clue touches the assassin while the searched clue does not, and how often the searched clue still covers at least two friendly words."""
+        ),
+        code(
+            """from codenames.experiment import format_summary, run_experiment
+from codenames.graph import load_graph
+
+report = run_experiment(load_graph(), seeds=range(20))
+print(format_summary(report))
+"""
+        ),
+    ]
+)
+
+for name, book in (
+    ("graph_slice.ipynb", graph_slice),
+    ("hand_check.ipynb", hand_check),
+    ("one_turn.ipynb", one_turn),
+    ("experiment.ipynb", experiment),
+):
+    path = ROOT / name
+    nbf.write(book, path)
+    print(path)

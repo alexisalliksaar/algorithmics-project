@@ -1,0 +1,2898 @@
+{
+  "nodes": [
+    {
+      "id": "aed",
+      "theme": "kodu",
+      "pos": "n",
+      "synset": "aed.n.03",
+      "gloss": "köögivilju"
+    },
+    {
+      "id": "aken",
+      "theme": "kodu",
+      "pos": "n",
+      "synset": "aken.n.01",
+      "gloss": "valgus"
+    },
+    {
+      "id": "amet",
+      "theme": "töö",
+      "pos": "n",
+      "synset": "amet.n.02",
+      "gloss": "töö"
+    },
+    {
+      "id": "auto",
+      "theme": "transport",
+      "pos": "n",
+      "synset": "auto.n.01",
+      "gloss": "mootorsõiduk"
+    },
+    {
+      "id": "buss",
+      "theme": "transport",
+      "pos": "n",
+      "synset": "autobuss.n.01",
+      "gloss": "sõitjad"
+    },
+    {
+      "id": "eksam",
+      "theme": "kool",
+      "pos": "n",
+      "synset": "eksam.n.01",
+      "gloss": "teadmised"
+    },
+    {
+      "id": "giid",
+      "theme": "reis",
+      "pos": "n",
+      "synset": "ekskursioonijuht.n.01",
+      "gloss": "ekskursioon"
+    },
+    {
+      "id": "hammas",
+      "theme": "keha",
+      "pos": "n",
+      "synset": "hammas.n.01",
+      "gloss": "suu"
+    },
+    {
+      "id": "hobune",
+      "theme": "loomad",
+      "pos": "n",
+      "synset": "hobu.n.01",
+      "gloss": "kabjaline"
+    },
+    {
+      "id": "hotell",
+      "theme": "reis",
+      "pos": "n",
+      "synset": "hotell.n.01",
+      "gloss": "ööbimine"
+    },
+    {
+      "id": "hunt",
+      "theme": "loomad",
+      "pos": "n",
+      "synset": "hunt.n.01",
+      "gloss": "metsik"
+    },
+    {
+      "id": "ilm",
+      "theme": "ilm",
+      "pos": "n",
+      "synset": "ilm.n.01",
+      "gloss": "atmosfäär"
+    },
+    {
+      "id": "jaam",
+      "theme": "transport",
+      "pos": "n",
+      "synset": "jaam.n.01",
+      "gloss": "peatus"
+    },
+    {
+      "id": "jalg",
+      "theme": "keha",
+      "pos": "n",
+      "synset": "alajäse.n.01",
+      "gloss": "jäse"
+    },
+    {
+      "id": "jalgpall",
+      "theme": "sport",
+      "pos": "n",
+      "synset": "jalgpall.n.02",
+      "gloss": "pallimäng"
+    },
+    {
+      "id": "jalgratas",
+      "theme": "transport",
+      "pos": "n",
+      "synset": "jalgratas.n.01",
+      "gloss": "kaks ratast"
+    },
+    {
+      "id": "juust",
+      "theme": "toit",
+      "pos": "n",
+      "synset": "juust.n.01",
+      "gloss": "piim"
+    },
+    {
+      "id": "jõgi",
+      "theme": "loodus",
+      "pos": "n",
+      "synset": "jõgi.n.01",
+      "gloss": "vooluvesi"
+    },
+    {
+      "id": "järv",
+      "theme": "loodus",
+      "pos": "n",
+      "synset": "järv.n.01",
+      "gloss": "veekogu"
+    },
+    {
+      "id": "kahvel",
+      "theme": "köök",
+      "pos": "n",
+      "synset": "kahvel.n.01",
+      "gloss": "söömine"
+    },
+    {
+      "id": "kampsun",
+      "theme": "riided",
+      "pos": "n",
+      "synset": "džemper.n.01",
+      "gloss": "kootud"
+    },
+    {
+      "id": "karu",
+      "theme": "loomad",
+      "pos": "n",
+      "synset": "karu.n.01",
+      "gloss": "imetajad"
+    },
+    {
+      "id": "kass",
+      "theme": "loomad",
+      "pos": "n",
+      "synset": "kass.n.01",
+      "gloss": "näugub"
+    },
+    {
+      "id": "katus",
+      "theme": "kodu",
+      "pos": "n",
+      "synset": "katus.n.01",
+      "gloss": "maja"
+    },
+    {
+      "id": "keha",
+      "theme": "keha",
+      "pos": "n",
+      "synset": "keha.n.04",
+      "gloss": "organism"
+    },
+    {
+      "id": "king",
+      "theme": "riided",
+      "pos": "n",
+      "synset": "king.n.01",
+      "gloss": "jalats"
+    },
+    {
+      "id": "kitarr",
+      "theme": "muusika",
+      "pos": "n",
+      "synset": "kitarr.n.01",
+      "gloss": "keelpill"
+    },
+    {
+      "id": "klaas",
+      "theme": "köök",
+      "pos": "n",
+      "synset": "joogiklaas.n.01",
+      "gloss": "joomiseks"
+    },
+    {
+      "id": "klassiruum",
+      "theme": "kool",
+      "pos": "n",
+      "synset": "ainekabinet.n.01",
+      "gloss": "kooliruum"
+    },
+    {
+      "id": "klaver",
+      "theme": "muusika",
+      "pos": "n",
+      "synset": "klaver.n.01",
+      "gloss": "vildiga"
+    },
+    {
+      "id": "kleit",
+      "theme": "riided",
+      "pos": "n",
+      "synset": "kleit.n.01",
+      "gloss": "rõivas"
+    },
+    {
+      "id": "kodu",
+      "theme": "kodu",
+      "pos": "n",
+      "synset": "kodu.n.01",
+      "gloss": "elukoht"
+    },
+    {
+      "id": "koduloom",
+      "theme": "loomad",
+      "pos": "n",
+      "synset": "koduloom.n.01",
+      "gloss": "inimene peab"
+    },
+    {
+      "id": "koer",
+      "theme": "loomad",
+      "pos": "n",
+      "synset": "kodukoer.n.01",
+      "gloss": "hundist"
+    },
+    {
+      "id": "kohver",
+      "theme": "reis",
+      "pos": "n",
+      "synset": "kohver.n.01",
+      "gloss": "pakkimine"
+    },
+    {
+      "id": "kolleeg",
+      "theme": "töö",
+      "pos": "n",
+      "synset": "kaastöötaja.n.01",
+      "gloss": "töökaaslane"
+    },
+    {
+      "id": "kontor",
+      "theme": "töö",
+      "pos": "n",
+      "synset": "kontor.n.02",
+      "gloss": "ruum"
+    },
+    {
+      "id": "kontsert",
+      "theme": "muusika",
+      "pos": "n",
+      "synset": "kontsert.n.01",
+      "gloss": "etteaste"
+    },
+    {
+      "id": "kool",
+      "theme": "kool",
+      "pos": "n",
+      "synset": "kool.n.01",
+      "gloss": "õppimine"
+    },
+    {
+      "id": "koosolek",
+      "theme": "töö",
+      "pos": "n",
+      "synset": "istung.n.01",
+      "gloss": "arutelu"
+    },
+    {
+      "id": "korvpall",
+      "theme": "sport",
+      "pos": "n",
+      "synset": "korvpall.n.02",
+      "gloss": "pallimäng"
+    },
+    {
+      "id": "kõrv",
+      "theme": "keha",
+      "pos": "n",
+      "synset": "kõrv.n.01",
+      "gloss": "kuulmine"
+    },
+    {
+      "id": "käsi",
+      "theme": "keha",
+      "pos": "n",
+      "synset": "käelaba.n.01",
+      "gloss": "jäse"
+    },
+    {
+      "id": "köök",
+      "theme": "köök",
+      "pos": "n",
+      "synset": "köök.n.01",
+      "gloss": "toiduvalmistamine"
+    },
+    {
+      "id": "laev",
+      "theme": "transport",
+      "pos": "n",
+      "synset": "alus.n.03",
+      "gloss": "veesõiduk"
+    },
+    {
+      "id": "lammas",
+      "theme": "loomad",
+      "pos": "n",
+      "synset": "kodulammas.n.01",
+      "gloss": "vill"
+    },
+    {
+      "id": "laul",
+      "theme": "muusika",
+      "pos": "n",
+      "synset": "laul.n.02",
+      "gloss": "hääl"
+    },
+    {
+      "id": "lehm",
+      "theme": "loomad",
+      "pos": "n",
+      "synset": "lehm.n.02",
+      "gloss": "piim"
+    },
+    {
+      "id": "leib",
+      "theme": "toit",
+      "pos": "n",
+      "synset": "leib.n.01",
+      "gloss": "taignast"
+    },
+    {
+      "id": "lennuk",
+      "theme": "transport",
+      "pos": "n",
+      "synset": "aeroplaan.n.01",
+      "gloss": "õhk"
+    },
+    {
+      "id": "leping",
+      "theme": "töö",
+      "pos": "n",
+      "synset": "kontraht.n.01",
+      "gloss": "kokkulepe"
+    },
+    {
+      "id": "liha",
+      "theme": "toit",
+      "pos": "n",
+      "synset": "liha.n.01",
+      "gloss": "loom"
+    },
+    {
+      "id": "lill",
+      "theme": "loodus",
+      "pos": "n",
+      "synset": "lill.n.01",
+      "gloss": "õis"
+    },
+    {
+      "id": "loodus",
+      "theme": "loodus",
+      "pos": "n",
+      "synset": "loodus.n.01",
+      "gloss": "keskkond"
+    },
+    {
+      "id": "loom",
+      "theme": "loomad",
+      "pos": "n",
+      "synset": "koduloom.n.01",
+      "gloss": "elusolend"
+    },
+    {
+      "id": "lumi",
+      "theme": "ilm",
+      "pos": "n",
+      "synset": "lumi.n.02",
+      "gloss": "talv"
+    },
+    {
+      "id": "lusikas",
+      "theme": "köök",
+      "pos": "n",
+      "synset": "lusikas.n.01",
+      "gloss": "söömine"
+    },
+    {
+      "id": "maakaart",
+      "theme": "reis",
+      "pos": "n",
+      "synset": "kaart.n.03",
+      "gloss": "maa-ala"
+    },
+    {
+      "id": "maantee",
+      "theme": "transport",
+      "pos": "n",
+      "synset": "maantee.n.01",
+      "gloss": "sõidutee"
+    },
+    {
+      "id": "maja",
+      "theme": "kodu",
+      "pos": "n",
+      "synset": "elamu.n.01",
+      "gloss": "elamiseks"
+    },
+    {
+      "id": "mantel",
+      "theme": "riided",
+      "pos": "n",
+      "synset": "mantel.n.01",
+      "gloss": "pealisrõivas"
+    },
+    {
+      "id": "meeskond",
+      "theme": "sport",
+      "pos": "n",
+      "synset": "meeskond.n.02",
+      "gloss": "mängijad"
+    },
+    {
+      "id": "meloodia",
+      "theme": "muusika",
+      "pos": "n",
+      "synset": "meloodia.n.01",
+      "gloss": "viis"
+    },
+    {
+      "id": "meri",
+      "theme": "loodus",
+      "pos": "n",
+      "synset": "meri.n.01",
+      "gloss": "maismaasse"
+    },
+    {
+      "id": "mets",
+      "theme": "loodus",
+      "pos": "n",
+      "synset": "mets.n.01",
+      "gloss": "puud"
+    },
+    {
+      "id": "muna",
+      "theme": "toit",
+      "pos": "n",
+      "synset": "muna.n.02",
+      "gloss": "kana"
+    },
+    {
+      "id": "muusika",
+      "theme": "muusika",
+      "pos": "n",
+      "synset": "helikunst.n.01",
+      "gloss": "helid"
+    },
+    {
+      "id": "muusikariist",
+      "theme": "muusika",
+      "pos": "n",
+      "synset": "instrument.n.03",
+      "gloss": "pill"
+    },
+    {
+      "id": "mägi",
+      "theme": "loodus",
+      "pos": "n",
+      "synset": "mägi.n.01",
+      "gloss": "kõrgendik"
+    },
+    {
+      "id": "müts",
+      "theme": "riided",
+      "pos": "n",
+      "synset": "müts.n.01",
+      "gloss": "peakate"
+    },
+    {
+      "id": "nina",
+      "theme": "keha",
+      "pos": "n",
+      "synset": "nina.n.01",
+      "gloss": "haistmine"
+    },
+    {
+      "id": "noot",
+      "theme": "muusika",
+      "pos": "n",
+      "synset": "noot.n.01",
+      "gloss": "kestusega"
+    },
+    {
+      "id": "nuga",
+      "theme": "köök",
+      "pos": "n",
+      "synset": "lauanuga.n.01",
+      "gloss": "lõikab"
+    },
+    {
+      "id": "pagas",
+      "theme": "reis",
+      "pos": "n",
+      "synset": "pagas.n.01",
+      "gloss": "kohver"
+    },
+    {
+      "id": "palk",
+      "theme": "töö",
+      "pos": "n",
+      "synset": "ametipalk.n.01",
+      "gloss": "tasu"
+    },
+    {
+      "id": "pall",
+      "theme": "sport",
+      "pos": "n",
+      "synset": "pall.n.02",
+      "gloss": "mäng"
+    },
+    {
+      "id": "pann",
+      "theme": "köök",
+      "pos": "n",
+      "synset": "pann.n.01",
+      "gloss": "praadimine"
+    },
+    {
+      "id": "pass",
+      "theme": "reis",
+      "pos": "n",
+      "synset": "pass.n.01",
+      "gloss": "reisidokument"
+    },
+    {
+      "id": "pea",
+      "theme": "keha",
+      "pos": "n",
+      "synset": "kolu.n.01",
+      "gloss": "meeleorganitega"
+    },
+    {
+      "id": "piim",
+      "theme": "toit",
+      "pos": "n",
+      "synset": "piim.n.03",
+      "gloss": "lehm"
+    },
+    {
+      "id": "pilet",
+      "theme": "reis",
+      "pos": "n",
+      "synset": "pilet.n.01",
+      "gloss": "lubatäht"
+    },
+    {
+      "id": "pilv",
+      "theme": "ilm",
+      "pos": "n",
+      "synset": "pilv.n.01",
+      "gloss": "veepiiskade"
+    },
+    {
+      "id": "pliiats",
+      "theme": "kool",
+      "pos": "n",
+      "synset": "pliiats.n.01",
+      "gloss": "kirjutusvahend"
+    },
+    {
+      "id": "pliit",
+      "theme": "köök",
+      "pos": "n",
+      "synset": "pliit.n.01",
+      "gloss": "kuumutamine"
+    },
+    {
+      "id": "pott",
+      "theme": "köök",
+      "pos": "n",
+      "synset": "pott.n.03",
+      "gloss": "keeta"
+    },
+    {
+      "id": "puhkus",
+      "theme": "reis",
+      "pos": "n",
+      "synset": "puhe.n.02",
+      "gloss": "vaba aeg"
+    },
+    {
+      "id": "puu",
+      "theme": "loodus",
+      "pos": "n",
+      "synset": "puu.n.01",
+      "gloss": "taim"
+    },
+    {
+      "id": "päike",
+      "theme": "ilm",
+      "pos": "n",
+      "synset": "Päike.n.01",
+      "gloss": "galaktika"
+    },
+    {
+      "id": "püksid",
+      "theme": "riided",
+      "pos": "n",
+      "synset": "püks.n.01",
+      "gloss": "jalad"
+    },
+    {
+      "id": "raamat",
+      "theme": "kool",
+      "pos": "n",
+      "synset": "köide.n.03",
+      "gloss": "köide"
+    },
+    {
+      "id": "reis",
+      "theme": "reis",
+      "pos": "n",
+      "synset": "reis.n.02",
+      "gloss": "minemine"
+    },
+    {
+      "id": "reisija",
+      "theme": "reis",
+      "pos": "n",
+      "synset": "reisija.n.01",
+      "gloss": "sõitja"
+    },
+    {
+      "id": "rohi",
+      "theme": "loodus",
+      "pos": "n",
+      "synset": "rohi.n.01",
+      "gloss": "taim"
+    },
+    {
+      "id": "rong",
+      "theme": "transport",
+      "pos": "n",
+      "synset": "raudteerong.n.01",
+      "gloss": "vagun"
+    },
+    {
+      "id": "rõivas",
+      "theme": "riided",
+      "pos": "n",
+      "synset": "riietusese.n.01",
+      "gloss": "kantakse"
+    },
+    {
+      "id": "sademed",
+      "theme": "ilm",
+      "pos": "n",
+      "synset": "sade.n.02",
+      "gloss": "taevast"
+    },
+    {
+      "id": "sai",
+      "theme": "toit",
+      "pos": "n",
+      "synset": "sai.n.01",
+      "gloss": "nisujahu"
+    },
+    {
+      "id": "seelik",
+      "theme": "riided",
+      "pos": "n",
+      "synset": "kördik.n.01",
+      "gloss": "rõivas"
+    },
+    {
+      "id": "siga",
+      "theme": "loomad",
+      "pos": "n",
+      "synset": "kodusiga.n.01",
+      "gloss": "koduloom"
+    },
+    {
+      "id": "silm",
+      "theme": "keha",
+      "pos": "n",
+      "synset": "silm.n.01",
+      "gloss": "nägemisorgan"
+    },
+    {
+      "id": "sokk",
+      "theme": "riided",
+      "pos": "n",
+      "synset": "sokk.n.01",
+      "gloss": "jalats"
+    },
+    {
+      "id": "sport",
+      "theme": "sport",
+      "pos": "n",
+      "synset": "ala.n.09",
+      "gloss": "võistlus"
+    },
+    {
+      "id": "staadion",
+      "theme": "sport",
+      "pos": "n",
+      "synset": "staadion.n.01",
+      "gloss": "võistluspaik"
+    },
+    {
+      "id": "supp",
+      "theme": "toit",
+      "pos": "n",
+      "synset": "supp.n.01",
+      "gloss": "vedel toit"
+    },
+    {
+      "id": "suu",
+      "theme": "keha",
+      "pos": "n",
+      "synset": "karp.n.04",
+      "gloss": "häälikud"
+    },
+    {
+      "id": "suusk",
+      "theme": "sport",
+      "pos": "n",
+      "synset": "lumelaud.n.02",
+      "gloss": "lumi"
+    },
+    {
+      "id": "sõiduk",
+      "theme": "transport",
+      "pos": "n",
+      "synset": "liiklusvahend.n.01",
+      "gloss": "sõidab"
+    },
+    {
+      "id": "särk",
+      "theme": "riided",
+      "pos": "n",
+      "synset": "pluus.n.01",
+      "gloss": "ülakeha"
+    },
+    {
+      "id": "söögiriist",
+      "theme": "köök",
+      "pos": "n",
+      "synset": "söögiriist.n.01",
+      "gloss": "söömine"
+    },
+    {
+      "id": "süda",
+      "theme": "keha",
+      "pos": "n",
+      "synset": "süda.n.01",
+      "gloss": "elund veri"
+    },
+    {
+      "id": "tahvel",
+      "theme": "kool",
+      "pos": "n",
+      "synset": "tahvel.n.01",
+      "gloss": "klass"
+    },
+    {
+      "id": "taldrik",
+      "theme": "köök",
+      "pos": "n",
+      "synset": "taldrik.n.01",
+      "gloss": "nõu"
+    },
+    {
+      "id": "toiduaine",
+      "theme": "toit",
+      "pos": "n",
+      "synset": "toiduaine.n.01",
+      "gloss": "toit"
+    },
+    {
+      "id": "toit",
+      "theme": "toit",
+      "pos": "n",
+      "synset": "pala.n.03",
+      "gloss": "süüakse"
+    },
+    {
+      "id": "tool",
+      "theme": "kodu",
+      "pos": "n",
+      "synset": "tool.n.01",
+      "gloss": "iste"
+    },
+    {
+      "id": "torm",
+      "theme": "ilm",
+      "pos": "n",
+      "synset": "maru.n.02",
+      "gloss": "tugev tuul"
+    },
+    {
+      "id": "tramm",
+      "theme": "transport",
+      "pos": "n",
+      "synset": "tramm.n.01",
+      "gloss": "ühissõiduk"
+    },
+    {
+      "id": "trepp",
+      "theme": "kodu",
+      "pos": "n",
+      "synset": "trepp.n.01",
+      "gloss": "astmed"
+    },
+    {
+      "id": "trumm",
+      "theme": "muusika",
+      "pos": "n",
+      "synset": "membranofon.n.01",
+      "gloss": "löökpill"
+    },
+    {
+      "id": "tuba",
+      "theme": "kodu",
+      "pos": "n",
+      "synset": "ruum.n.02",
+      "gloss": "ruum"
+    },
+    {
+      "id": "tuul",
+      "theme": "ilm",
+      "pos": "n",
+      "synset": "tuul.n.01",
+      "gloss": "õhk"
+    },
+    {
+      "id": "töö",
+      "theme": "töö",
+      "pos": "n",
+      "synset": "töö.n.03",
+      "gloss": "tegevus"
+    },
+    {
+      "id": "töökoht",
+      "theme": "töö",
+      "pos": "n",
+      "synset": "amet.n.02",
+      "gloss": "amet"
+    },
+    {
+      "id": "udu",
+      "theme": "ilm",
+      "pos": "n",
+      "synset": "udu.n.01",
+      "gloss": "nähtavus"
+    },
+    {
+      "id": "ujumine",
+      "theme": "sport",
+      "pos": "n",
+      "synset": "ujumine.n.01",
+      "gloss": "veekogu"
+    },
+    {
+      "id": "uks",
+      "theme": "kodu",
+      "pos": "n",
+      "synset": "uks.n.01",
+      "gloss": "ava"
+    },
+    {
+      "id": "vesi",
+      "theme": "loodus",
+      "pos": "n",
+      "synset": "vesi.n.02",
+      "gloss": "vedelik"
+    },
+    {
+      "id": "vihik",
+      "theme": "kool",
+      "pos": "n",
+      "synset": "heft.n.01",
+      "gloss": "kirjutamine"
+    },
+    {
+      "id": "vihm",
+      "theme": "ilm",
+      "pos": "n",
+      "synset": "vihm.n.01",
+      "gloss": "langev vesi"
+    },
+    {
+      "id": "viiul",
+      "theme": "muusika",
+      "pos": "n",
+      "synset": "viiul.n.01",
+      "gloss": "poogen"
+    },
+    {
+      "id": "voodi",
+      "theme": "kodu",
+      "pos": "n",
+      "synset": "ase.n.01",
+      "gloss": "magamine"
+    },
+    {
+      "id": "või",
+      "theme": "toit",
+      "pos": "n",
+      "synset": "või.n.01",
+      "gloss": "piimarasv"
+    },
+    {
+      "id": "võistlus",
+      "theme": "sport",
+      "pos": "n",
+      "synset": "võiduajamine.n.02",
+      "gloss": "sport"
+    },
+    {
+      "id": "võrkpall",
+      "theme": "sport",
+      "pos": "n",
+      "synset": "vollepall.n.01",
+      "gloss": "pallimäng"
+    },
+    {
+      "id": "õpetaja",
+      "theme": "kool",
+      "pos": "n",
+      "synset": "pedagoog.n.01",
+      "gloss": "õpetab"
+    },
+    {
+      "id": "õpilane",
+      "theme": "kool",
+      "pos": "n",
+      "synset": "õpilane.n.01",
+      "gloss": "õpib"
+    },
+    {
+      "id": "õppetund",
+      "theme": "kool",
+      "pos": "n",
+      "synset": "koolitund.n.01",
+      "gloss": "koolis"
+    },
+    {
+      "id": "äike",
+      "theme": "ilm",
+      "pos": "n",
+      "synset": "kõu.n.01",
+      "gloss": "välk"
+    },
+    {
+      "id": "ülemus",
+      "theme": "töö",
+      "pos": "n",
+      "synset": "ülemus.n.02",
+      "gloss": "juht"
+    },
+    {
+      "id": "ülesanne",
+      "theme": "töö",
+      "pos": "n",
+      "synset": "operatsioon.n.01",
+      "gloss": "töö"
+    }
+  ],
+  "edges": [
+    {
+      "source": "aed",
+      "target": "lill",
+      "weight": 1,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "aken",
+      "target": "klaas",
+      "weight": 1,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "amet",
+      "target": "töökoht",
+      "weight": 3,
+      "relation": "synonym",
+      "source_synset": "amet.n.02",
+      "target_synset": "amet.n.02"
+    },
+    {
+      "source": "auto",
+      "target": "buss",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "auto",
+      "target": "maantee",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "auto",
+      "target": "tramm",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "buss",
+      "target": "tramm",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "eksam",
+      "target": "õpilane",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "giid",
+      "target": "reisija",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "hammas",
+      "target": "suu",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "hobune",
+      "target": "kass",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "hobune",
+      "target": "koduloom",
+      "weight": 2,
+      "relation": "hypernym",
+      "source_synset": "hobu.n.01",
+      "target_synset": "koduloom.n.01"
+    },
+    {
+      "source": "hobune",
+      "target": "koer",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "hobune",
+      "target": "lammas",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "hobune",
+      "target": "loom",
+      "weight": 2,
+      "relation": "hypernym",
+      "source_synset": "hobu.n.01",
+      "target_synset": "koduloom.n.01"
+    },
+    {
+      "source": "hobune",
+      "target": "siga",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "hotell",
+      "target": "maja",
+      "weight": 1,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "hunt",
+      "target": "karu",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "ilm",
+      "target": "lumi",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "ilm",
+      "target": "pilv",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "ilm",
+      "target": "päike",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "ilm",
+      "target": "torm",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "ilm",
+      "target": "udu",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "ilm",
+      "target": "vihm",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "ilm",
+      "target": "äike",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "jalg",
+      "target": "käsi",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "jalgpall",
+      "target": "korvpall",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "jalgpall",
+      "target": "pall",
+      "weight": 2,
+      "relation": "hypernym",
+      "source_synset": "jalgpall.n.02",
+      "target_synset": "pall.n.02"
+    },
+    {
+      "source": "jalgpall",
+      "target": "võrkpall",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "jalgratas",
+      "target": "sõiduk",
+      "weight": 2,
+      "relation": "hypernym",
+      "source_synset": "jalgratas.n.01",
+      "target_synset": "liiklusvahend.n.01"
+    },
+    {
+      "source": "juust",
+      "target": "piim",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "juust",
+      "target": "või",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "jõgi",
+      "target": "järv",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kahvel",
+      "target": "lusikas",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kahvel",
+      "target": "nuga",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kahvel",
+      "target": "söögiriist",
+      "weight": 2,
+      "relation": "hypernym",
+      "source_synset": "kahvel.n.01",
+      "target_synset": "söögiriist.n.01"
+    },
+    {
+      "source": "kampsun",
+      "target": "kleit",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kampsun",
+      "target": "püksid",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kampsun",
+      "target": "rõivas",
+      "weight": 2,
+      "relation": "hypernym",
+      "source_synset": "džemper.n.01",
+      "target_synset": "riietusese.n.01"
+    },
+    {
+      "source": "kampsun",
+      "target": "seelik",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kampsun",
+      "target": "sokk",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kampsun",
+      "target": "särk",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kass",
+      "target": "koduloom",
+      "weight": 2,
+      "relation": "hypernym",
+      "source_synset": "kass.n.01",
+      "target_synset": "koduloom.n.01"
+    },
+    {
+      "source": "kass",
+      "target": "koer",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kass",
+      "target": "lammas",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kass",
+      "target": "loom",
+      "weight": 2,
+      "relation": "hypernym",
+      "source_synset": "kass.n.01",
+      "target_synset": "koduloom.n.01"
+    },
+    {
+      "source": "kass",
+      "target": "siga",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "keha",
+      "target": "hammas",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "keha",
+      "target": "jalg",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "keha",
+      "target": "kõrv",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "keha",
+      "target": "käsi",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "keha",
+      "target": "nina",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "keha",
+      "target": "pea",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "keha",
+      "target": "silm",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "keha",
+      "target": "suu",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "keha",
+      "target": "süda",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "king",
+      "target": "jalg",
+      "weight": 1,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "king",
+      "target": "sokk",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kitarr",
+      "target": "klaver",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "klaas",
+      "target": "vesi",
+      "weight": 1,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kleit",
+      "target": "püksid",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kleit",
+      "target": "rõivas",
+      "weight": 2,
+      "relation": "hypernym",
+      "source_synset": "kleit.n.01",
+      "target_synset": "riietusese.n.01"
+    },
+    {
+      "source": "kleit",
+      "target": "seelik",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kleit",
+      "target": "sokk",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kleit",
+      "target": "särk",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kodu",
+      "target": "aed",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kodu",
+      "target": "aken",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kodu",
+      "target": "katus",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kodu",
+      "target": "maja",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kodu",
+      "target": "tool",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kodu",
+      "target": "trepp",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kodu",
+      "target": "tuba",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kodu",
+      "target": "uks",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kodu",
+      "target": "voodi",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "koduloom",
+      "target": "loom",
+      "weight": 3,
+      "relation": "synonym",
+      "source_synset": "koduloom.n.01",
+      "target_synset": "koduloom.n.01"
+    },
+    {
+      "source": "koer",
+      "target": "koduloom",
+      "weight": 2,
+      "relation": "hypernym",
+      "source_synset": "kodukoer.n.01",
+      "target_synset": "koduloom.n.01"
+    },
+    {
+      "source": "koer",
+      "target": "lammas",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "koer",
+      "target": "loom",
+      "weight": 2,
+      "relation": "hypernym",
+      "source_synset": "kodukoer.n.01",
+      "target_synset": "koduloom.n.01"
+    },
+    {
+      "source": "koer",
+      "target": "siga",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kohver",
+      "target": "pagas",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kolleeg",
+      "target": "ülemus",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kontor",
+      "target": "koosolek",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kool",
+      "target": "eksam",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kool",
+      "target": "klassiruum",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kool",
+      "target": "pliiats",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kool",
+      "target": "raamat",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kool",
+      "target": "tahvel",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kool",
+      "target": "vihik",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kool",
+      "target": "õpetaja",
+      "weight": 1,
+      "relation": "involved_agent",
+      "source_synset": "kool.n.01",
+      "target_synset": "pedagoog.n.01"
+    },
+    {
+      "source": "kool",
+      "target": "õpilane",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kool",
+      "target": "õppetund",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "korvpall",
+      "target": "pall",
+      "weight": 2,
+      "relation": "hypernym",
+      "source_synset": "korvpall.n.02",
+      "target_synset": "pall.n.02"
+    },
+    {
+      "source": "korvpall",
+      "target": "võrkpall",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "köök",
+      "target": "kahvel",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "köök",
+      "target": "klaas",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "köök",
+      "target": "lusikas",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "köök",
+      "target": "nuga",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "köök",
+      "target": "pann",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "köök",
+      "target": "pliit",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "köök",
+      "target": "pott",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "köök",
+      "target": "söögiriist",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "köök",
+      "target": "taldrik",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "laev",
+      "target": "lennuk",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "lammas",
+      "target": "koduloom",
+      "weight": 2,
+      "relation": "hypernym",
+      "source_synset": "kodulammas.n.01",
+      "target_synset": "koduloom.n.01"
+    },
+    {
+      "source": "lammas",
+      "target": "loom",
+      "weight": 2,
+      "relation": "hypernym",
+      "source_synset": "kodulammas.n.01",
+      "target_synset": "koduloom.n.01"
+    },
+    {
+      "source": "lammas",
+      "target": "siga",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "laul",
+      "target": "kontsert",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "leib",
+      "target": "sai",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "lennuk",
+      "target": "reis",
+      "weight": 1,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "liha",
+      "target": "loom",
+      "weight": 1,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "liha",
+      "target": "muna",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "liha",
+      "target": "toiduaine",
+      "weight": 2,
+      "relation": "hypernym",
+      "source_synset": "liha.n.01",
+      "target_synset": "toiduaine.n.01"
+    },
+    {
+      "source": "liha",
+      "target": "toit",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "lill",
+      "target": "rohi",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "loodus",
+      "target": "jõgi",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "loodus",
+      "target": "järv",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "loodus",
+      "target": "lill",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "loodus",
+      "target": "meri",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "loodus",
+      "target": "mets",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "loodus",
+      "target": "mägi",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "loodus",
+      "target": "puu",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "loodus",
+      "target": "rohi",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "loodus",
+      "target": "vesi",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "loom",
+      "target": "hunt",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "loom",
+      "target": "karu",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "loom",
+      "target": "lehm",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "lumi",
+      "target": "sademed",
+      "weight": 2,
+      "relation": "hypernym",
+      "source_synset": "lumi.n.02",
+      "target_synset": "sade.n.02"
+    },
+    {
+      "source": "lumi",
+      "target": "vihm",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "lusikas",
+      "target": "nuga",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "lusikas",
+      "target": "söögiriist",
+      "weight": 2,
+      "relation": "hypernym",
+      "source_synset": "lusikas.n.01",
+      "target_synset": "söögiriist.n.01"
+    },
+    {
+      "source": "maja",
+      "target": "katus",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "mantel",
+      "target": "müts",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "meeskond",
+      "target": "võistlus",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "meloodia",
+      "target": "muusika",
+      "weight": 2,
+      "relation": "hypernym",
+      "source_synset": "meloodia.n.01",
+      "target_synset": "helikunst.n.01"
+    },
+    {
+      "source": "meri",
+      "target": "laev",
+      "weight": 1,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "meri",
+      "target": "ujumine",
+      "weight": 1,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "meri",
+      "target": "vesi",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "mets",
+      "target": "hunt",
+      "weight": 1,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "muna",
+      "target": "toiduaine",
+      "weight": 2,
+      "relation": "hypernym",
+      "source_synset": "muna.n.02",
+      "target_synset": "toiduaine.n.01"
+    },
+    {
+      "source": "muna",
+      "target": "toit",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "muusika",
+      "target": "kitarr",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "muusika",
+      "target": "klaver",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "muusika",
+      "target": "kontsert",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "muusika",
+      "target": "laul",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "muusika",
+      "target": "muusikariist",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "muusika",
+      "target": "noot",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "muusika",
+      "target": "trumm",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "muusika",
+      "target": "viiul",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "nina",
+      "target": "suu",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "noot",
+      "target": "laul",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "nuga",
+      "target": "söögiriist",
+      "weight": 2,
+      "relation": "hypernym",
+      "source_synset": "lauanuga.n.01",
+      "target_synset": "söögiriist.n.01"
+    },
+    {
+      "source": "palk",
+      "target": "amet",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "pea",
+      "target": "suu",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "piim",
+      "target": "lehm",
+      "weight": 1,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "piim",
+      "target": "või",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "pilet",
+      "target": "buss",
+      "weight": 1,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "pilet",
+      "target": "pass",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "pilv",
+      "target": "udu",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "pliiats",
+      "target": "vihik",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "pliit",
+      "target": "pott",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "pott",
+      "target": "pann",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "puu",
+      "target": "mets",
+      "weight": 2,
+      "relation": "holo_part",
+      "source_synset": "puu.n.01",
+      "target_synset": "mets.n.01"
+    },
+    {
+      "source": "päike",
+      "target": "pilv",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "püksid",
+      "target": "rõivas",
+      "weight": 2,
+      "relation": "hypernym",
+      "source_synset": "püks.n.01",
+      "target_synset": "riietusese.n.01"
+    },
+    {
+      "source": "püksid",
+      "target": "seelik",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "püksid",
+      "target": "sokk",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "püksid",
+      "target": "särk",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "raamat",
+      "target": "vihik",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "reis",
+      "target": "giid",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "reis",
+      "target": "hotell",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "reis",
+      "target": "kohver",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "reis",
+      "target": "maakaart",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "reis",
+      "target": "pagas",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "reis",
+      "target": "pass",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "reis",
+      "target": "pilet",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "reis",
+      "target": "puhkus",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "reis",
+      "target": "reisija",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "rong",
+      "target": "jaam",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "rong",
+      "target": "reis",
+      "weight": 1,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "rõivas",
+      "target": "king",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "rõivas",
+      "target": "mantel",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "rõivas",
+      "target": "müts",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "sademed",
+      "target": "ilm",
+      "weight": 2,
+      "relation": "hypernym",
+      "source_synset": "sade.n.02",
+      "target_synset": "ilm.n.01"
+    },
+    {
+      "source": "sademed",
+      "target": "tuul",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "seelik",
+      "target": "rõivas",
+      "weight": 2,
+      "relation": "hypernym",
+      "source_synset": "kördik.n.01",
+      "target_synset": "riietusese.n.01"
+    },
+    {
+      "source": "seelik",
+      "target": "sokk",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "seelik",
+      "target": "särk",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "siga",
+      "target": "koduloom",
+      "weight": 2,
+      "relation": "hypernym",
+      "source_synset": "kodusiga.n.01",
+      "target_synset": "koduloom.n.01"
+    },
+    {
+      "source": "siga",
+      "target": "loom",
+      "weight": 2,
+      "relation": "hypernym",
+      "source_synset": "kodusiga.n.01",
+      "target_synset": "koduloom.n.01"
+    },
+    {
+      "source": "silm",
+      "target": "kõrv",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "sokk",
+      "target": "rõivas",
+      "weight": 2,
+      "relation": "hypernym",
+      "source_synset": "sokk.n.01",
+      "target_synset": "riietusese.n.01"
+    },
+    {
+      "source": "sokk",
+      "target": "särk",
+      "weight": 1,
+      "relation": "cohyponym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "sport",
+      "target": "jalgpall",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "sport",
+      "target": "korvpall",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "sport",
+      "target": "meeskond",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "sport",
+      "target": "pall",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "sport",
+      "target": "staadion",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "sport",
+      "target": "suusk",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "sport",
+      "target": "ujumine",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "sport",
+      "target": "võistlus",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "sport",
+      "target": "võrkpall",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "staadion",
+      "target": "võistlus",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "supp",
+      "target": "lusikas",
+      "weight": 1,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "supp",
+      "target": "toit",
+      "weight": 2,
+      "relation": "hypernym",
+      "source_synset": "supp.n.01",
+      "target_synset": "pala.n.03"
+    },
+    {
+      "source": "suusk",
+      "target": "lumi",
+      "weight": 1,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "sõiduk",
+      "target": "auto",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "sõiduk",
+      "target": "buss",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "sõiduk",
+      "target": "jaam",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "sõiduk",
+      "target": "laev",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "sõiduk",
+      "target": "lennuk",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "sõiduk",
+      "target": "maantee",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "sõiduk",
+      "target": "rong",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "sõiduk",
+      "target": "tramm",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "särk",
+      "target": "rõivas",
+      "weight": 2,
+      "relation": "hypernym",
+      "source_synset": "pluus.n.01",
+      "target_synset": "riietusese.n.01"
+    },
+    {
+      "source": "taldrik",
+      "target": "klaas",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "toiduaine",
+      "target": "toit",
+      "weight": 2,
+      "relation": "holo_substance",
+      "source_synset": "toiduaine.n.01",
+      "target_synset": "pala.n.03"
+    },
+    {
+      "source": "toit",
+      "target": "juust",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "toit",
+      "target": "leib",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "toit",
+      "target": "piim",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "toit",
+      "target": "sai",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "toit",
+      "target": "või",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "tuul",
+      "target": "ilm",
+      "weight": 2,
+      "relation": "hypernym",
+      "source_synset": "tuul.n.01",
+      "target_synset": "ilm.n.01"
+    },
+    {
+      "source": "tuul",
+      "target": "torm",
+      "weight": 2,
+      "relation": "holonym",
+      "source_synset": "tuul.n.01",
+      "target_synset": "maru.n.02"
+    },
+    {
+      "source": "töö",
+      "target": "amet",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "töö",
+      "target": "kolleeg",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "töö",
+      "target": "kontor",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "töö",
+      "target": "koosolek",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "töö",
+      "target": "leping",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "töö",
+      "target": "palk",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "töö",
+      "target": "töökoht",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "töö",
+      "target": "ülemus",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "uks",
+      "target": "aken",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "vesi",
+      "target": "vihm",
+      "weight": 1,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "vihm",
+      "target": "sademed",
+      "weight": 2,
+      "relation": "hypernym",
+      "source_synset": "vihm.n.01",
+      "target_synset": "sade.n.02"
+    },
+    {
+      "source": "vihm",
+      "target": "äike",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "voodi",
+      "target": "tool",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "võrkpall",
+      "target": "pall",
+      "weight": 2,
+      "relation": "hypernym",
+      "source_synset": "vollepall.n.01",
+      "target_synset": "pall.n.02"
+    },
+    {
+      "source": "õpetaja",
+      "target": "õpilane",
+      "weight": 2,
+      "relation": "hand",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "ülesanne",
+      "target": "töö",
+      "weight": 2,
+      "relation": "hypernym",
+      "source_synset": "operatsioon.n.01",
+      "target_synset": "töö.n.03"
+    }
+  ]
+}

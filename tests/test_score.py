@@ -1,0 +1,138 @@
+from codenames.board import ASSASSIN, ENEMY, FRIENDLY, NEUTRAL, Board
+from codenames.graph import Edge, Node, WordGraph
+from codenames.score import (
+    ASSASSIN_PENALTY,
+    ASSOCIATIVE_WEIGHT,
+    ENEMY_PENALTY,
+    GREEDY_PENALTIES,
+    MAX_FRIENDLY_SUM,
+    NEUTRAL_PENALTY,
+    SEARCH_PENALTIES,
+    SYNONYM_WEIGHT,
+    TAXONOMIC_WEIGHT,
+    estonian_key,
+    relation_weight,
+)
+from codenames.search import search_clues
+
+
+def test_penalties_have_the_required_order():
+    assert NEUTRAL_PENALTY < ENEMY_PENALTY < ASSASSIN_PENALTY
+    assert ASSASSIN_PENALTY > MAX_FRIENDLY_SUM
+    assert SEARCH_PENALTIES.assassin == ASSASSIN_PENALTY
+    assert GREEDY_PENALTIES == type(GREEDY_PENALTIES)(0, 0, 0)
+
+
+def test_relation_weights():
+    assert relation_weight("synonym") == SYNONYM_WEIGHT
+    assert relation_weight("hypernym") == TAXONOMIC_WEIGHT
+    assert relation_weight("has_hyperonym") == TAXONOMIC_WEIGHT
+    assert relation_weight("has_xpos_hyponym") == TAXONOMIC_WEIGHT
+    assert relation_weight("mero_part") == TAXONOMIC_WEIGHT
+    assert relation_weight("has_holo_member") == TAXONOMIC_WEIGHT
+    assert relation_weight("involved_agent") == ASSOCIATIVE_WEIGHT
+    assert relation_weight("causes") == ASSOCIATIVE_WEIGHT
+    assert relation_weight("is_caused_by") == ASSOCIATIVE_WEIGHT
+    assert relation_weight("fuzzynym") == ASSOCIATIVE_WEIGHT
+    assert relation_weight("be_in_state") == ASSOCIATIVE_WEIGHT
+    assert relation_weight("state_of") == ASSOCIATIVE_WEIGHT
+    assert relation_weight("antonym") is None
+    assert relation_weight("instance_hyponym") is None
+    assert relation_weight("belongs_to_class") is None
+    assert relation_weight("similar") is None
+
+
+def test_estonian_alphabet_order():
+    assert sorted(["tamm", "žett", "šokk", "saabas", "zebra"], key=estonian_key) == [
+        "saabas",
+        "šokk",
+        "zebra",
+        "žett",
+        "tamm",
+    ]
+    assert sorted(["üks", "õun", "äri", "ölg"], key=estonian_key) == ["õun", "äri", "ölg", "üks"]
+
+
+def test_assassin_penalty_beats_a_perfect_friendly_sum():
+    graph, board = _two_clue_board()
+    result = search_clues(graph, board, SEARCH_PENALTIES)
+    assert result.clue is not None
+    assert (result.clue.word, result.clue.k, result.clue.score) == ("üksik", 1, 2)
+    by_pair = {(clue.word, clue.k): clue.score for clue in result.legal}
+    assert by_pair[("katab", 3)] == 9 - ASSASSIN_PENALTY
+    assert by_pair[("ohutu", 2)] == 2
+    assert ("üksik", 2) not in by_pair
+    assert ("üksik", 3) not in by_pair
+
+
+def test_smaller_k_wins_a_score_tie():
+    nodes = [
+        Node("mets", "loodus", "n", "", ""),
+        Node("puu", "loodus", "n", "", ""),
+        Node("f1", "loodus", "n", "", ""),
+        Node("f2", "loodus", "n", "", ""),
+        Node("f3", "loodus", "n", "", ""),
+        Node("f4", "loodus", "n", "", ""),
+        Node("f5", "loodus", "n", "", ""),
+    ]
+    edges = [
+        Edge("mets", "f1", 2, "hypernym"),
+        Edge("mets", "f2", 2, "hypernym"),
+        Edge("puu", "f3", 2, "hypernym"),
+        Edge("puu", "f4", 1, "fuzzynym"),
+        Edge("puu", "f5", 1, "fuzzynym"),
+    ]
+    graph = WordGraph(nodes, edges)
+    roles = {word: FRIENDLY for word in ("f1", "f2", "f3", "f4", "f5")}
+    board = Board(words=tuple(roles), roles=roles, seed=0)
+    result = search_clues(graph, board)
+    assert result.clue is not None
+    assert (result.clue.word, result.clue.k, result.clue.score) == ("mets", 2, 4)
+    scores = {(clue.word, clue.k): clue.score for clue in result.legal}
+    assert scores[("puu", 3)] == 4
+    assert scores[("puu", 2)] == 3
+
+
+def test_alphabetical_clue_wins_the_next_tie():
+    nodes = [Node(word, "toit", "n", "", "") for word in ("apelsin", "banaan", "f1", "f2", "f3", "f4")]
+    edges = [
+        Edge("apelsin", "f1", 2, "hypernym"),
+        Edge("apelsin", "f2", 2, "hypernym"),
+        Edge("banaan", "f3", 2, "hypernym"),
+        Edge("banaan", "f4", 2, "hypernym"),
+    ]
+    graph = WordGraph(nodes, edges)
+    roles = {word: FRIENDLY for word in ("f1", "f2", "f3", "f4")}
+    board = Board(words=tuple(roles), roles=roles, seed=0)
+    result = search_clues(graph, board)
+    assert result.clue is not None
+    assert (result.clue.word, result.clue.k) == ("apelsin", 2)
+
+
+def test_greedy_still_reports_the_assassin():
+    graph, board = _two_clue_board()
+    greedy = search_clues(graph, board, GREEDY_PENALTIES)
+    assert greedy.clue is not None
+    assert greedy.clue.word == "katab"
+    assert greedy.clue.k == 3
+    assert greedy.clue.score == 9
+    assert greedy.clue.touches_assassin
+    assert greedy.clue.links_for(ASSASSIN)[0].word == "x"
+
+
+def _two_clue_board():
+    friendly = ("a1", "a2", "a3", "b1", "b2")
+    nodes = [Node(word, "teema", "n", "", "") for word in ("katab", "ohutu", "üksik", *friendly, "x")]
+    edges = [
+        Edge("katab", "a1", 3, "synonym"),
+        Edge("katab", "a2", 3, "synonym"),
+        Edge("katab", "a3", 3, "synonym"),
+        Edge("katab", "x", 2, "hypernym"),
+        Edge("ohutu", "b1", 1, "fuzzynym"),
+        Edge("ohutu", "b2", 1, "fuzzynym"),
+        Edge("üksik", "a1", 2, "hypernym"),
+    ]
+    roles = {word: FRIENDLY for word in friendly}
+    roles["x"] = ASSASSIN
+    board = Board(words=tuple(roles), roles=roles, seed=0)
+    return WordGraph(nodes, edges), board
