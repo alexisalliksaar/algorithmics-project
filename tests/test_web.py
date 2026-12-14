@@ -60,3 +60,49 @@ def test_language_validation():
         turn({"lang": "fr", "seed": 0})
     with pytest.raises(ValueError):
         turn({"lang": "en", "seed": 0, "guesses": ["nina", "kõrv", "lehm"]})
+
+
+def test_strategies_share_board_and_preserve_turn():
+    base = {"lang": "en", "seed": 1042}
+    balanced = turn(base)
+    assert (balanced["clue"], balanced["k"]) == ("ocean", 3)
+    for strategy in ("greedy", "balanced", "strict"):
+        req = dict(base, strategy=strategy)
+        board = turn(req)
+        assert board["words"] == balanced["words"]
+        reveal = turn(dict(req, guesses=list(board["words"][:board["k"]])))
+        top = reveal["analyses"][strategy]["top"]
+        assert (top[0]["word"], top[0]["k"]) == (board["clue"], board["k"])
+        assert len({c["word"] for c in top}) == len(top) == 5
+        assert [c["score"] for c in top] == sorted((c["score"] for c in top), reverse=True)
+        assert reveal["reverse_words"] <= reveal["full_words"]
+        assert reveal["reverse_edges"] < reveal["full_edges"]
+        assert reveal["targets"] == top[0]["counted_friendly"]
+    assert (board["clue"], board["k"]) != ("ocean", 3)
+    with pytest.raises(ValueError):
+        turn(dict(base, strategy="unknown"))
+
+
+@pytest.mark.parametrize("language", ["en", "et"])
+def test_reverse_reproduces_every_pair(language):
+    from codenames.board import make_board
+    from codenames.score import GREEDY_PENALTIES, SEARCH_PENALTIES
+    from codenames.search import search_clues
+    from web.server import GRAPHS, MOST_CONNECTED_TEN
+
+    graph = GRAPHS[language]
+    et = language == "et"
+    for seed in range(20):
+        board = (make_board(graph, seed, estonian=True) if et else
+                 make_board(graph, seed, themes=MOST_CONNECTED_TEN, even=False))
+        for penalties, strict in [(GREEDY_PENALTIES, False), (SEARCH_PENALTIES, False),
+                                  (SEARCH_PENALTIES, True), (GREEDY_PENALTIES, True)]:
+            args = dict(estonian=et, strict=strict, weight_cap=None if et else 5)
+            full = search_clues(graph, board, penalties, **args)
+            reverse = search_clues(graph, board, penalties, reverse=True, **args)
+            assert full.legal == reverse.legal
+            assert full.clue == reverse.clue
+            if strict:
+                for clue in reverse.legal:
+                    danger = max((x.weight for x in clue.links if x.role != "friendly"), default=0)
+                    assert all(x.weight > danger for x in clue.links if x.word in clue.counted_friendly)

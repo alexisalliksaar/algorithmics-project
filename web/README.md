@@ -31,7 +31,7 @@ check that your current directory contains both `web/` and `codenames/`.
 
 1. Open [board 904](http://127.0.0.1:8000/?seed=904) or click the board number and enter 904.
 2. Select the number of cards shown next to the clue and confirm your guesses.
-3. Click **Explore clues**. Select **Greedy** or **Penalized** and click a word in the graph to inspect its relationship to the clue.
+3. Click **Explore clues**. Select **Greedy** or **Balanced** and click a word in the graph to inspect its relationship to the clue.
 4. Lower **Assassin** from 10 to 0. The penalized choice changes from **giid · 1** to **pilet · 2**. Select **Reset** to restore the defaults.
 
 Sliders change the comparison after the turn. Your original clue, guesses
@@ -102,3 +102,24 @@ for language, graph in [("et", load_graph(estonian_graph_path())), ("en", load_g
             pairs.update(combinations(linked, 2))
         print(language, expanded, len(pairs))
 ```
+
+## Strategies and search performance
+
+Choose **Greedy**, **Balanced** (default), or **Strict margin** above the cards.
+Changing strategy resets the picks on the same board. Try
+[English 1042](http://127.0.0.1:8000/?lang=en&seed=1042&strategy=strict).
+Greedy maximises friendly strength. Balanced applies the language-specific
+penalties and eligibility rules. Strict margin also requires each counted
+target to outweigh every non-friendly card using raw weights, even with
+all sliders at zero.
+
+After guessing, choose a strategy in the clue lab. Click any of its top five
+distinct words to inspect the best count, score and graph for that word.
+The original board and targets stay fixed. Scores use different objectives
+across strategies.
+
+Gameplay uses reverse search. It collects neighbours of friendly cards, then
+attaches risk links from the remaining cards. The performance table compares
+this with a full scan under the selected strategy. Links visited count adjacency
+entries. The server checks equality of the complete legal lists and reports
+median search time over five runs per method, excluding rendering and HTTP.

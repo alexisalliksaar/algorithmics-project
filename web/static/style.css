@@ -135,3 +135,41 @@ dialog button[aria-label]{float:right;font-size:26px;padding:0}
  .brand{font-size:20px}
  .brand svg{width:26px}
 }
+#strategies{display:flex;background:var(--paper);border:var(--line);border-radius:14px;gap:3px;padding:3px}
+#strategies button,#ranking button{transition:transform .15s;border:0;box-shadow:none;background:none;border-radius:9px;padding:6px 15px}
+#strategies button[aria-pressed=true]{background:var(--ink);color:var(--yellow)}
+#choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+#choices b{grid-row:2;font-size:20px}
+#choices small,#choices span{grid-column:1/3}
+#ranking{margin:10px 0 16px}
+#ranking button{width:100%;display:flex;justify-content:start;padding:7px 10px}
+#ranking button[aria-pressed=true]{background:var(--yellow)}
+#ranking b{margin-left:auto}
+#ranking span{font-size:14px;opacity:.7}
+#formula{font-size:16px;text-align:center;margin-bottom:12px}
+.benchmark{padding:20px;background:var(--paper);border:var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.benchmark table{width:100%;text-align:left;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.benchmark th,.benchmark td{border-top:1px solid #c4ddcf;padding:10px 5px}
+.benchmark td:last-child{width:35%}
+.benchmark td div{padding:6px;background:linear-gradient(to right,var(--yellow) var(--width),transparent var(--width))}
+.benchmark tr+tr div{background:linear-gradient(to right,#85e0b0 var(--width),transparent var(--width))}
+.benchmark p{font-size:15px;color:#405f56}
+@media(max-width:800px){
+ #choices{grid-template-columns:1fr;gap:10px}
+ #choices button{padding:12px}
+ #choices strong{font-size:20px}
+ .controls{display:contents}
+ .workbench{display:flex;flex-direction:column;gap:8px}
+ #network{order:1;margin:8px 0}
+ .controls .toolbar,#sliders,#penalty-note{order:2}
+ #ranking{margin:0;background:var(--paper);border:var(--line);padding:5px;border-radius:12px}
+ .benchmark{padding:12px}
+ .benchmark table{font-size:13px}
+ .benchmark td:last-child{white-space:nowrap;width:auto}
+ #strategies button{padding:6px;font-size:13px}
+}
+@media(max-width:420px){
+ #strategies button{font-size:12px;padding:6px 4px}
+ #seed{padding:2px;font-size:12px}
+ .toolbar:has(#strategies){flex-wrap:wrap}
+}

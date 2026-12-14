@@ -5,12 +5,13 @@ from dataclasses import asdict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from mimetypes import guess_type
 from pathlib import Path
+from statistics import median
 
-from codenames.board import make_board
+from codenames.board import FRIENDLY, make_board
 from codenames.experiment import MOST_CONNECTED_TEN
 from codenames.graph import estonian_graph_path, load_graph
 from codenames.score import GREEDY_PENALTIES, SEARCH_PENALTIES, WEIGHT_CAP, Penalties
-from codenames.search import search_clues
+from codenames.search import ranking_key, search_clues
 
 STATIC = Path(__file__).parent / "static"
 GRAPHS = {"et": load_graph(estonian_graph_path()), "en": load_graph()}
@@ -34,12 +35,16 @@ def turn(request):
     else:
         board = make_board(graph, request["seed"], themes=MOST_CONNECTED_TEN, even=False)
 
-    def scan(penalties):
-        return search_clues(graph, board, penalties, None if estonian else WEIGHT_CAP,
-                            estonian=estonian)
+    strategy = request.get("strategy", "balanced")
+    if strategy not in ("greedy", "balanced", "strict"):
+        raise ValueError("Choose Greedy, Balanced or Strict margin.")
 
-    default = scan(SEARCH_PENALTIES)
-    original = default.clue
+    def scan(name, penalties, reverse=True):
+        return search_clues(graph, board, GREEDY_PENALTIES if name == "greedy" else penalties,
+                            None if estonian else WEIGHT_CAP, estonian=estonian,
+                            strict=name == "strict", reverse=reverse)
+
+    original = scan(strategy, SEARCH_PENALTIES).clue
     if original is None:
         raise ValueError("No legal clues. Try another board.")
     if "guesses" not in request:
@@ -57,14 +62,44 @@ def turn(request):
     ):
         raise ValueError("Invalid penalties.")
     penalties = Penalties(**weights)
-    result = default if penalties == SEARCH_PENALTIES else scan(penalties)
-    greedy = scan(GREEDY_PENALTIES)
-    # English target eligibility can exclude the greedy pair altogether.
-    baseline = next((c.score for c in result.legal
-                     if (c.word, c.k) == (greedy.clue.word, greedy.clue.k)), None)
-    return dict(greedy_adjusted=baseline, roles=dict(board.roles), targets=original.counted_friendly,
-                greedy=asdict(greedy.clue), penalized=asdict(result.clue),
-                legal=result.legal_count, ms=round(result.seconds * 1000, 2))
+    analyses = {}
+    for name in ("greedy", "balanced", "strict"):
+        timings = {False: [], True: []}
+        runs = {}
+        for i in range(5):
+            for reverse in (bool(i % 2), not bool(i % 2)):
+                runs[reverse] = scan(name, penalties, reverse)
+                timings[reverse].append(runs[reverse].seconds * 1000)
+        if runs[False].legal != runs[True].legal:
+            raise RuntimeError("Search methods returned different legal pairs")
+        ranked = sorted(runs[True].legal, key=lambda c: ranking_key(c, estonian))
+        # Show the best count for each distinct clue word.
+        unique = {}
+        for clue in ranked:
+            unique.setdefault(clue.word, clue)
+        analyses[name] = dict(
+            top=[asdict(c) for c in list(unique.values())[:5]],
+            legal=len(ranked),
+            full_ms=median(timings[False]), reverse_ms=median(timings[True]),
+        )
+        if name == "greedy":
+            greedy = runs[True].clue
+        elif name == "balanced":
+            baseline = next((c.score for c in ranked
+                             if (c.word, c.k) == (greedy.word, greedy.k)), None)
+
+    full = [w for w in graph.words() if w not in board.roles]
+    reverse_words = {n.word for w in board.words_with_role(FRIENDLY)
+                     for n in graph.neighbors(w) if n.word not in board.roles}
+    def winner(name):
+        top = analyses[name]["top"]
+        return top[0] if top else None
+
+    return dict(roles=dict(board.roles), targets=original.counted_friendly,
+                greedy=winner("greedy"), penalized=winner("balanced"), greedy_adjusted=baseline,
+                analyses=analyses, full_words=len(full), reverse_words=len(reverse_words),
+                full_edges=sum(len(graph.neighbors(w)) for w in full),
+                reverse_edges=sum(len(graph.neighbors(w)) for w in board.words))
 
 
 class Handler(BaseHTTPRequestHandler):

@@ -5,6 +5,13 @@ const symbols = {friendly:'✓', enemy:'×', neutral:'–', assassin:'☠'};
 const colors = {friendly:'#85e0b0', enemy:'#ff9e86', neutral:'#e0e0d6', assassin:'#243832'};
 const params = new URLSearchParams(location.search);
 let lang = params.get('lang') === 'en' ? 'en' : 'et';
+const names = {greedy:'Greedy', balanced:'Balanced', strict:'Strict margin'};
+const descriptions = {
+  greedy:'Maximise friendly strength. This strategy ignores penalties.',
+  balanced:'Reward strong friendly links and deduct penalties for risks.',
+  strict:'Apply Balanced rules and require every target to outweigh every non-friendly card, including neutrals, using raw weights.'
+};
+let strategy = Object.hasOwn(names, params.get('strategy')) ? params.get('strategy') : 'balanced';
 const fmt = value => String(Number(value.toFixed(3)));
 let seed, game, guesses, result, weights, active, pending = false;
 let revision = 0, timer;
@@ -23,12 +30,12 @@ function errorMessage(error) {
   $('error').textContent = error?.message || '';
 }
 
-async function start(number, language = lang) {
+async function start(number, language = lang, mode = strategy) {
   if (pending) return;
   pending = true;
   errorMessage();
   try {
-    const data = await request({seed:number, lang:language});
+    const data = await request({seed:number, lang:language, strategy:mode});
     clearTimeout(timer);
     revision++;
     game = data;
@@ -43,14 +50,18 @@ async function start(number, language = lang) {
       'Multipliers apply to link weights capped at 5. Unless all sliders are zero, targets must outweigh every enemy link and reach 3× the assassin link using raw weights.';
     guesses = [];
     result = null;
-    active = 'penalized';
+    strategy = active = mode;
+    for (const button of $('strategies').children)
+      button.setAttribute('aria-pressed',button.dataset.mode === strategy);
+    $('clue-label').textContent = names[strategy] + ' clue';
     weights = {...game.defaults};
-    history.replaceState(null, '', '?seed=' + seed + '&lang=' + lang);
+    history.replaceState(null, '', '?seed=' + seed + '&lang=' + lang + '&strategy=' + strategy);
     $('seed').textContent = 'Board #' + seed;
     $('word').textContent = game.clue;
     $('word').style.fontSize = game.clue.length > 7 ? (7 / game.clue.length) + 'em' : '';
     $('count').textContent = game.k;
-    $('prompt').textContent = game.k === 1 ? 'Find the related word' : 'Find the related words';
+    $('prompt').hidden = true;
+    $('strategies').hidden = false;
     $('lab').hidden = $('legend').hidden = true;
     $('board').replaceChildren(...game.words.map(word => {
       const card = document.createElement('button');
@@ -90,10 +101,12 @@ $('confirm').onclick = async () => {
   pending = true;
   errorMessage();
   try {
-    result = await request({seed, lang, guesses});
+    result = await request({seed, lang, strategy, guesses});
     const hits = guesses.filter(w => result.roles[w] === 'friendly').length;
     const lost = guesses.some(w => result.roles[w] === 'assassin');
     $('progress').textContent = lost ? 'Assassin found!' : hits === game.k ? 'Perfect turn!' : 'So close!';
+    $('prompt').hidden = false;
+    $('strategies').hidden = true;
     $('prompt').textContent = hits + ' of ' + game.k + ' friendly · Your picks in purple';
     $('confirm').innerHTML = 'Explore clues <span>↓</span>';
     Array.from($('board').children).forEach((card,i) => {
@@ -134,7 +147,7 @@ function rescore() {
   $('stats').textContent = 'Recalculating…';
   timer = setTimeout(async () => {
     try {
-      const updated = await request({seed, lang, guesses, penalties:weights});
+      const updated = await request({seed, lang, strategy, guesses, penalties:weights});
       if (revision !== current) return;
       result = updated;
       compare();
@@ -145,32 +158,65 @@ function rescore() {
 }
 
 function compare() {
-  $('stats').textContent = result.legal + ' legal pairs · ' + result.ms + ' ms';
-  $('choices').replaceChildren(...['greedy','penalized'].map(key => {
-    const c = result[key];
+  $('choices').replaceChildren(...Object.entries(names).map(([key,title]) => {
+    const c = result.analyses[key].top[0];
     const button = document.createElement('button');
     button.setAttribute('aria-pressed',key === active);
-    button.innerHTML = '<small>' + key + '</small><strong>' + c.word + ' · ' + c.k +
-      '</strong><span>' + fmt(c.friendly_sum) + ' friendly − ' + fmt(c.assassin_penalty) + ' assassin − ' +
-      fmt(c.enemy_penalty) + ' enemy − ' + fmt(c.neutral_penalty) + ' neutral</span><b>' + fmt(c.score) + '</b>';
+    button.innerHTML = '<small>' + title + '</small>' + (c ?
+      '<strong>' + c.word + ' · ' + c.k + '</strong><b>' + fmt(c.score) + '</b>' +
+      '<span>' + c.counted_friendly.join(', ') + '</span>' : '<strong>No legal clue</strong>');
     button.onclick = () => {
       active = key;
       for (const other of $('choices').children) other.setAttribute('aria-pressed',other === button);
+      showStrategy();
+    };
+    return button;
+  }));
+  showStrategy();
+}
+
+function showStrategy() {
+  const data = result.analyses[active];
+  $('stats').textContent = names[active] + ' · ' + data.legal + ' legal pairs';
+  const base = result.penalized;
+  const greedy = result.greedy;
+  let why = descriptions[active];
+  if (active === 'balanced' && base && greedy) {
+    if (result.greedy_adjusted === null) why += ' The greedy choice fails the target weight rules.';
+    else if (base.word !== greedy.word || base.k !== greedy.k) {
+      why += ' With penalties, ' + greedy.word + ' · ' + greedy.k + ' scores ' +
+        fmt(result.greedy_adjusted) + '.';
+      if (Math.abs(base.score - result.greedy_adjusted) < 1e-9)
+        why += ' ' + base.word + ' wins on ' + (base.k < greedy.k ? 'fewer targets.' : 'alphabetical order.');
+    }
+  }
+  $('reason').textContent = why;
+  $('ranking').replaceChildren(...data.top.map((c,index) => {
+    const button = document.createElement('button');
+    button.innerHTML = '<span>' + (index + 1) + '</span><strong>' + c.word + ' · ' +
+      c.k + '</strong><b>' + fmt(c.score) + '</b>';
+    button.onclick = () => {
+      for (const item of $('ranking').children) item.setAttribute('aria-pressed',item === button);
+      $('formula').textContent = fmt(c.friendly_sum) + ' friendly − ' + fmt(c.assassin_penalty) +
+        ' assassin − ' + fmt(c.enemy_penalty) + ' enemy − ' + fmt(c.neutral_penalty) +
+        ' neutral = ' + fmt(c.score);
       draw(c);
     };
     return button;
   }));
-  draw(result[active]);
-  const {greedy, penalized, greedy_adjusted} = result;
-  const same = greedy.word === penalized.word && greedy.k === penalized.k;
-  const explanation = same ? 'Both methods agree on ' + greedy.word + ' · ' + greedy.k + '.' :
-    greedy_adjusted === null ? greedy.word + ' · ' + greedy.k + ' fails the English target weight rules.' :
-    'With penalties, ' + greedy.word + ' scores ' + fmt(greedy_adjusted) + '. ' +
-    (Math.abs(greedy_adjusted - penalized.score) > 1e-9 ?
-      penalized.word + ' wins by ' + fmt(penalized.score - greedy_adjusted) + ' points.' :
-      penalized.word + ' wins the tie on ' +
-      (penalized.k < greedy.k ? 'fewer targets.' : 'alphabetical order.'));
-  $('reason').textContent = explanation + ' Links show associations, not predictions of your guesses.';
+  $('network').hidden = !data.top.length;
+  if (data.top.length) $('ranking').firstChild.click();
+  else $('ranking').textContent = 'No eligible clues on this board.';
+  $('performance').replaceChildren(...['full','reverse'].map(method => {
+    const row = document.createElement('tr');
+    const ms = data[method + '_ms'];
+    const fraction = ms / Math.max(data.full_ms, data.reverse_ms, 0.000001);
+    row.innerHTML = '<th>' + (method === 'full' ? 'Full scan' : 'Reverse') + '</th><td>' +
+      result[method + '_words'] + '</td><td>' + result[method + '_edges'] +
+      '</td><td><div style="--width:' + fraction * 100 + '%">' + ms.toFixed(3) + ' ms</div></td>';
+    return row;
+  }));
+  $('speed').textContent = names[active] + ' · Same ' + data.legal + ' legal pairs';
 }
 
 function draw(clue) {
@@ -222,6 +268,14 @@ for (const button of $('languages').children) {
   button.onclick = () => {
     if (button.dataset.lang !== lang) start(seed ?? 0, button.dataset.lang);
   };
+}
+for (const [mode, title] of Object.entries(names)) {
+  const button = document.createElement('button');
+  button.dataset.mode = mode;
+  button.textContent = title;
+  button.title = descriptions[mode];
+  button.onclick = () => { if (mode !== strategy) start(seed,lang,mode); };
+  $('strategies').append(button);
 }
 const initial = Number(params.get('seed'));
 start(Number.isInteger(initial) && initial >= 0 && initial <= 999999 ? initial : 0);
