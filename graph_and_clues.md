@@ -1,6 +1,6 @@
 # How the graph is built and how clues are chosen
 
-Search reads the play graph in `data/graph.json`. A clue is a word from that graph that is not on the board, together with a count `k` of friendly cards. The searched clue and the greedy clue use the same scan. They differ only in the penalties subtracted from the friendly sum.
+Search reads the play graph in `data/graph.json`. A clue is a word from that graph that is not on the board, together with a count `k` of friendly cards. The scan scores every such word and every legal count, then keeps the winner. It is one pass over the candidates and their neighbor lists. The searched clue and the greedy clue are that same pass. The searched clue counts a friendly neighbor only when it is strictly heavier than the heaviest enemy edge and at least three times the heaviest assassin edge, then subtracts a penalty for every assassin, enemy, and neutral neighbor. The greedy clue sets those penalties to zero and may count any friendly neighbor.
 
 ## The lexicon
 
