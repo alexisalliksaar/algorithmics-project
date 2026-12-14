@@ -7,12 +7,13 @@ from mimetypes import guess_type
 from pathlib import Path
 
 from codenames.board import make_board
-from codenames.graph import load_graph
-from codenames.score import GREEDY_PENALTIES, SEARCH_PENALTIES, Penalties
+from codenames.experiment import MOST_CONNECTED_TEN
+from codenames.graph import estonian_graph_path, load_graph
+from codenames.score import GREEDY_PENALTIES, SEARCH_PENALTIES, WEIGHT_CAP, Penalties
 from codenames.search import search_clues
 
 STATIC = Path(__file__).parent / "static"
-GRAPH = load_graph()
+GRAPHS = {"et": load_graph(estonian_graph_path()), "en": load_graph()}
 LIMITS = {"assassin": 20, "enemy": 10, "neutral": 10}
 
 
@@ -23,8 +24,22 @@ def valid_number(value, maximum):
 def turn(request):
     if not isinstance(request, dict) or not valid_number(request.get("seed"), 999999):
         raise ValueError("Choose a board number from 0 to 999999.")
-    board = make_board(GRAPH, request["seed"])
-    original = search_clues(GRAPH, board).clue
+    language = request.get("lang", "et")
+    if language not in ("et", "en"):
+        raise ValueError("Choose Estonian or English.")
+    graph = GRAPHS[language]
+    estonian = language == "et"
+    if estonian:
+        board = make_board(graph, request["seed"], estonian=True)
+    else:
+        board = make_board(graph, request["seed"], themes=MOST_CONNECTED_TEN, even=False)
+
+    def scan(penalties):
+        return search_clues(graph, board, penalties, None if estonian else WEIGHT_CAP,
+                            estonian=estonian)
+
+    default = scan(SEARCH_PENALTIES)
+    original = default.clue
     if original is None:
         raise ValueError("No legal clues. Try another board.")
     if "guesses" not in request:
@@ -41,11 +56,13 @@ def turn(request):
         not valid_number(weights[key], limit) for key, limit in LIMITS.items()
     ):
         raise ValueError("Invalid penalties.")
-    result = search_clues(GRAPH, board, Penalties(**weights))
-    greedy = search_clues(GRAPH, board, GREEDY_PENALTIES)
-    baseline = next(c for c in result.legal
-                    if (c.word, c.k) == (greedy.clue.word, greedy.clue.k))
-    return dict(greedy_adjusted=baseline.score, roles=dict(board.roles), targets=original.counted_friendly,
+    penalties = Penalties(**weights)
+    result = default if penalties == SEARCH_PENALTIES else scan(penalties)
+    greedy = scan(GREEDY_PENALTIES)
+    # English target eligibility can exclude the greedy pair altogether.
+    baseline = next((c.score for c in result.legal
+                     if (c.word, c.k) == (greedy.clue.word, greedy.clue.k)), None)
+    return dict(greedy_adjusted=baseline, roles=dict(board.roles), targets=original.counted_friendly,
                 greedy=asdict(greedy.clue), penalized=asdict(result.clue),
                 legal=result.legal_count, ms=round(result.seconds * 1000, 2))
 

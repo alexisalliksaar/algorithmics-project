@@ -3,6 +3,9 @@ import {select, linkHorizontal} from './vendor/d3.js';
 const $ = id => document.getElementById(id);
 const symbols = {friendly:'✓', enemy:'×', neutral:'–', assassin:'☠'};
 const colors = {friendly:'#85e0b0', enemy:'#ff9e86', neutral:'#e0e0d6', assassin:'#243832'};
+const params = new URLSearchParams(location.search);
+let lang = params.get('lang') === 'en' ? 'en' : 'et';
+const fmt = value => String(Number(value.toFixed(3)));
 let seed, game, guesses, result, weights, active, pending = false;
 let revision = 0, timer;
 
@@ -20,21 +23,29 @@ function errorMessage(error) {
   $('error').textContent = error?.message || '';
 }
 
-async function start(number) {
+async function start(number, language = lang) {
   if (pending) return;
   pending = true;
   errorMessage();
   try {
-    const data = await request({seed:number});
+    const data = await request({seed:number, lang:language});
     clearTimeout(timer);
     revision++;
     game = data;
     seed = number;
+    lang = language;
+    $('word').lang = $('board').lang = lang;
+    for (const button of $('languages').children) {
+      button.setAttribute('aria-pressed', button.dataset.lang === lang);
+    }
+    $('penalty-note').textContent = lang === 'et' ?
+      'Points deducted per linked card. Greedy ignores all penalties.' :
+      'Multipliers apply to link weights capped at 5. Unless all sliders are zero, targets must outweigh every enemy link and reach 3× the assassin link using raw weights.';
     guesses = [];
     result = null;
     active = 'penalized';
     weights = {...game.defaults};
-    history.replaceState(null, '', '?seed=' + seed);
+    history.replaceState(null, '', '?seed=' + seed + '&lang=' + lang);
     $('seed').textContent = 'Board #' + seed;
     $('word').textContent = game.clue;
     $('word').style.fontSize = game.clue.length > 7 ? (7 / game.clue.length) + 'em' : '';
@@ -44,7 +55,7 @@ async function start(number) {
     $('board').replaceChildren(...game.words.map(word => {
       const card = document.createElement('button');
       card.className = 'card';
-      card.style.setProperty('--size', 167 / word.length + 'cqi');
+      card.style.setProperty('--size', 158 / word.length + 'cqi');
       card.innerHTML = '<strong>' + word + '</strong><i></i><em></em>';
       card.onclick = () => {
         if (result || pending) return;
@@ -79,7 +90,7 @@ $('confirm').onclick = async () => {
   pending = true;
   errorMessage();
   try {
-    result = await request({seed, guesses});
+    result = await request({seed, lang, guesses});
     const hits = guesses.filter(w => result.roles[w] === 'friendly').length;
     const lost = guesses.some(w => result.roles[w] === 'assassin');
     $('progress').textContent = lost ? 'Assassin found!' : hits === game.k ? 'Perfect turn!' : 'So close!';
@@ -123,7 +134,7 @@ function rescore() {
   $('stats').textContent = 'Recalculating…';
   timer = setTimeout(async () => {
     try {
-      const updated = await request({seed, guesses, penalties:weights});
+      const updated = await request({seed, lang, guesses, penalties:weights});
       if (revision !== current) return;
       result = updated;
       compare();
@@ -140,8 +151,8 @@ function compare() {
     const button = document.createElement('button');
     button.setAttribute('aria-pressed',key === active);
     button.innerHTML = '<small>' + key + '</small><strong>' + c.word + ' · ' + c.k +
-      '</strong><span>' + c.friendly_sum + ' friendly − ' + c.assassin_penalty + ' assassin − ' +
-      c.enemy_penalty + ' enemy − ' + c.neutral_penalty + ' neutral</span><b>' + c.score + '</b>';
+      '</strong><span>' + fmt(c.friendly_sum) + ' friendly − ' + fmt(c.assassin_penalty) + ' assassin − ' +
+      fmt(c.enemy_penalty) + ' enemy − ' + fmt(c.neutral_penalty) + ' neutral</span><b>' + fmt(c.score) + '</b>';
     button.onclick = () => {
       active = key;
       for (const other of $('choices').children) other.setAttribute('aria-pressed',other === button);
@@ -153,11 +164,12 @@ function compare() {
   const {greedy, penalized, greedy_adjusted} = result;
   const same = greedy.word === penalized.word && greedy.k === penalized.k;
   const explanation = same ? 'Both methods agree on ' + greedy.word + ' · ' + greedy.k + '.' :
-    'With penalties, ' + greedy.word + ' scores ' + greedy_adjusted + '. ' +
-    (greedy_adjusted !== penalized.score ?
-      penalized.word + ' wins by ' + (penalized.score - greedy_adjusted) + ' points.' :
+    greedy_adjusted === null ? greedy.word + ' · ' + greedy.k + ' fails the English target weight rules.' :
+    'With penalties, ' + greedy.word + ' scores ' + fmt(greedy_adjusted) + '. ' +
+    (Math.abs(greedy_adjusted - penalized.score) > 1e-9 ?
+      penalized.word + ' wins by ' + fmt(penalized.score - greedy_adjusted) + ' points.' :
       penalized.word + ' wins the tie on ' +
-      (penalized.k < greedy.k ? 'fewer targets.' : 'Estonian alphabetical order.'));
+      (penalized.k < greedy.k ? 'fewer targets.' : 'alphabetical order.'));
   $('reason').textContent = explanation + ' Links show associations, not predictions of your guesses.';
 }
 
@@ -172,21 +184,21 @@ function draw(clue) {
     const y = height * (i + .5) / clue.links.length;
     const node = select(this);
     node.append('path').attr('d',curve({source:[142,height/2],target:[273,y]}))
-      .attr('fill','none').attr('stroke','#547168').attr('stroke-width',d.weight * 2);
+      .attr('fill','none').attr('stroke','#547168').attr('stroke-width',Math.max(1, Math.min(d.weight, 5) * 1.6));
     node.append('rect').attr('x',273).attr('y',y-22).attr('width',175).attr('height',44)
       .attr('rx',11).attr('stroke','#192d29').attr('stroke-width',2).attr('fill',colors[d.role]);
     node.append('text').attr('x',360).attr('y',y).attr('fill',d.role === 'assassin' ? 'white' : '#192d29')
       .text((clue.counted_friendly.includes(d.word) ? '★ ' : '') + d.word);
-    node.append('circle').attr('cx',208).attr('cy',(height/2+y)/2).attr('r',13).attr('fill','#fffcf2');
-    node.append('text').attr('x',208).attr('y',(height/2+y)/2).text(d.weight);
+    node.append('circle').attr('cx',208).attr('cy',(height/2+y)/2).attr('r',14).attr('fill','#fffcf2');
+    node.append('text').attr('x',208).attr('y',(height/2+y)/2).style('font-size','12px').text(fmt(Math.min(5,d.weight)));
   });
   svg.append('rect').attr('x',2).attr('y',height/2-26).attr('width',140).attr('height',52)
     .attr('rx',13).attr('stroke','#192d29').attr('stroke-width',2).attr('fill','#ffda59');
-  svg.append('text').attr('x',72).attr('y',height/2).text(clue.word + ' · ' + clue.k);
+  svg.append('text').attr('x',72).attr('y',height/2).style('font-size', Math.min(17, 210/(clue.word.length + 4)) + 'px').text(clue.word + ' · ' + clue.k);
   function inspect(event,d) {
     rows.attr('opacity',link => link === d ? 1 : .45);
     const relation = d.relation === 'hand' ? 'manual link' : d.relation.replaceAll('_',' ');
-    $('detail').textContent = clue.word + ' → ' + d.word + ' · ' + d.role + ' · ' + relation + ' · weight ' + d.weight;
+    $('detail').textContent = clue.word + ' → ' + d.word + ' · ' + d.role + ' · ' + relation + ' · weight ' + d.weight + (d.weight > 5 ? ' (scores as 5)' : '');
   }
   rows.on('pointerenter focus click',inspect).on('keydown',(e,d) => {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inspect(e,d); }
@@ -206,5 +218,10 @@ $('jump').onsubmit = e => {
   $('chooser').close();
   start(Number($('jump').querySelector('input').value));
 };
-const initial = Number(new URLSearchParams(location.search).get('seed'));
+for (const button of $('languages').children) {
+  button.onclick = () => {
+    if (button.dataset.lang !== lang) start(seed ?? 0, button.dataset.lang);
+  };
+}
+const initial = Number(params.get('seed'));
 start(Number.isInteger(initial) && initial >= 0 && initial <= 999999 ? initial : 0);

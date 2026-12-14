@@ -46,3 +46,59 @@ and score stay fixed. Greedy always ignores penalties.
 
 With the [development dependencies](../README.md#setup) installed, run
 `python -m pytest tests/test_web.py` from the repository root.
+
+## English boards
+
+Choose **English · ConceptNet** in the header or open
+[English board 23](http://127.0.0.1:8000/?lang=en&seed=23).
+Switching modes starts a fresh turn with the same seed. The URL records
+both settings. Old links without a language still open Estonian boards.
+
+- **Eesti** uses the archived Estonian Wordnet graph with manual links,
+  the original balanced board generator and fixed deductions per linked card.
+- **English** uses the filtered ConceptNet graph and the notebook's random
+  draw from ten themes. Extra graph words can be clues but never cards.
+  Scores cap individual weights at 5. Select a link to see its raw weight.
+  With any nonzero penalty, a target's raw weight must exceed every enemy
+  link and be at least three times the assassin link. Set all sliders to
+  zero to match greedy. Try board 34 to see a filtered greedy choice.
+
+The two modes use different vocabularies, sampling and scoring rules.
+Identical seeds do not produce translated boards or a controlled comparison.
+
+## How many word pairs share a clue?
+
+[Estonian Wordnet](https://cl.ut.ee/ressursid/teksaurus/index-en.html)
+connects sets of synonyms through lexical and semantic relations.
+[ConceptNet](https://github.com/commonsense/conceptnet5/wiki/Relations)
+also records everyday associations such as typical locations and uses.
+
+Each checked-in vocabulary contains 140 board words, giving 9,730 unordered
+pairs. Count a pair once if any third word links to both words, ignoring
+roles, other board cards, link weights and sampling restrictions.
+
+| Available clue words and links | Pairs with a shared clue |
+| --- | ---: |
+| Estonian without manual links | 81 |
+| Estonian including manual links | 697 |
+| English using only the 140 lexicon words as clues | 3,709 |
+| English including 584 extra clue words | 6,539 |
+
+These counts describe the project's graph extracts. They do not measure
+human guessing accuracy or isolate language from graph construction.
+To reproduce them, run this Python code from the repository root.
+
+```python
+from itertools import combinations
+from codenames.graph import load_graph, estonian_graph_path
+
+for language, graph in [("et", load_graph(estonian_graph_path())), ("en", load_graph())]:
+    cards = {w for w in graph.words() if graph.node(w).in_lexicon}
+    for expanded in (False, True):
+        pairs = set()
+        for clue in graph.words() if expanded else cards:
+            linked = sorted(n.word for n in graph.neighbors(clue)
+                            if n.word in cards and (expanded or n.relation != "hand"))
+            pairs.update(combinations(linked, 2))
+        print(language, expanded, len(pairs))
+```

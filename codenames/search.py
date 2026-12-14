@@ -7,13 +7,13 @@ from dataclasses import dataclass
 
 from codenames.board import ASSASSIN, ENEMY, FRIENDLY, NEUTRAL, ROLES, Board
 from codenames.graph import WordGraph
-from codenames.score import SEARCH_PENALTIES, Penalties, estonian_key
+from codenames.score import SEARCH_PENALTIES, Penalties, estonian_key, format_number, sort_key
 
 
 @dataclass(frozen=True)
 class BoardLink:
     word: str
-    weight: int
+    weight: float
     relation: str
     role: str
 
@@ -22,11 +22,11 @@ class BoardLink:
 class ScoredClue:
     word: str
     k: int
-    score: int
-    friendly_sum: int
-    assassin_penalty: int
-    enemy_penalty: int
-    neutral_penalty: int
+    score: float
+    friendly_sum: float
+    assassin_penalty: float
+    enemy_penalty: float
+    neutral_penalty: float
     counted_friendly: tuple[str, ...]
     links: tuple[BoardLink, ...]
 
@@ -39,8 +39,9 @@ class ScoredClue:
 
     def arithmetic(self) -> str:
         return (
-            f"{self.friendly_sum} - {self.assassin_penalty} - {self.enemy_penalty} "
-            f"- {self.neutral_penalty} = {self.score}"
+            f"{format_number(self.friendly_sum)} - {format_number(self.assassin_penalty)} "
+            f"- {format_number(self.enemy_penalty)} - {format_number(self.neutral_penalty)} "
+            f"= {format_number(self.score)}"
         )
 
     def grouped_text(self) -> str:
@@ -49,7 +50,7 @@ class ScoredClue:
             parts = []
             for link in self.links_for(role):
                 counted = " *" if link.word in self.counted_friendly else ""
-                parts.append(f"{link.word} ({link.weight}{counted})")
+                parts.append(f"{link.word} ({format_number(link.weight)}{counted})")
             shown = ", ".join(parts) if parts else "—"
             lines.append(f"{role}: {shown}")
         return "\n".join(lines)
@@ -63,9 +64,31 @@ class ScanResult:
     legal: tuple[ScoredClue, ...]
 
 
-def legal_clues(graph: WordGraph, board: Board, penalties: Penalties) -> tuple[ScoredClue, ...]:
-    """Every legal (clue, k) pair. k is 1, 2, or 3 and needs that many friendly neighbors."""
+def scoring_weight(weight: float, cap: float | None) -> float:
+    """Weight used in the score. ``cap`` limits one edge; ``None`` leaves it unchanged."""
 
+    if cap is None:
+        return weight
+    return min(weight, cap)
+
+
+def legal_clues(
+    graph: WordGraph,
+    board: Board,
+    penalties: Penalties,
+    weight_cap: float | None = None,
+    *, estonian: bool = False,
+) -> tuple[ScoredClue, ...]:
+    """Every legal (clue, k) pair. k is 1, 2, or 3 and needs that many friendly neighbors.
+
+    ``weight_cap`` limits each edge before it is added to the friendly sum or to
+    a penalty. The stored link still carries the graph weight. Greedy search,
+    with every penalty at zero, may count any friendly neighbor. The optimal
+    search counts a friendly neighbor only when its weight is strictly above
+    the heaviest enemy link and at least three times the heaviest assassin link.
+    """
+
+    word_key = estonian_key if estonian else sort_key
     on_board = set(board.words)
     found: list[ScoredClue] = []
     for clue in graph.words():
@@ -78,17 +101,27 @@ def legal_clues(graph: WordGraph, board: Board, penalties: Penalties) -> tuple[S
             role = board.role(neighbor.word)
             grouped[role].append(BoardLink(neighbor.word, neighbor.weight, neighbor.relation, role))
         for role in ROLES:
-            grouped[role].sort(key=lambda link: (-link.weight, estonian_key(link.word)))
+            grouped[role].sort(
+                key=lambda link: (-scoring_weight(link.weight, weight_cap), word_key(link.word))
+            )
         friendly = grouped[FRIENDLY]
-        enemy_penalty = len(grouped[ENEMY]) * penalties.enemy
-        neutral_penalty = len(grouped[NEUTRAL]) * penalties.neutral
-        assassin_penalty = penalties.assassin if grouped[ASSASSIN] else 0
+        if estonian:
+            # Original Wordnet rules charge per linked card, without a weight gate.
+            countable = friendly
+            enemy_penalty = penalties.enemy * len(grouped[ENEMY])
+            neutral_penalty = penalties.neutral * len(grouped[NEUTRAL])
+            assassin_penalty = penalties.assassin * len(grouped[ASSASSIN])
+        else:
+            countable = _countable_friendly(friendly, grouped[ENEMY], grouped[ASSASSIN], penalties)
+            enemy_penalty = penalties.enemy * _weight_sum(grouped[ENEMY], weight_cap)
+            neutral_penalty = penalties.neutral * _weight_sum(grouped[NEUTRAL], weight_cap)
+            assassin_penalty = penalties.assassin * _weight_sum(grouped[ASSASSIN], weight_cap)
         links = tuple(link for role in ROLES for link in grouped[role])
         for k in (1, 2, 3):
-            if len(friendly) < k:
+            if len(countable) < k:
                 continue
-            counted_links = friendly[:k]
-            friendly_sum = sum(link.weight for link in counted_links)
+            counted_links = countable[:k]
+            friendly_sum = _weight_sum(counted_links, weight_cap)
             found.append(
                 ScoredClue(
                     word=clue,
@@ -109,6 +142,8 @@ def search_clues(
     graph: WordGraph,
     board: Board,
     penalties: Penalties = SEARCH_PENALTIES,
+    weight_cap: float | None = None,
+    *, estonian: bool = False,
 ) -> ScanResult:
     """Pick the legal clue with the best score, then the smaller k, then the earlier lemma.
 
@@ -117,11 +152,41 @@ def search_clues(
     """
 
     start = time.perf_counter()
-    legal = legal_clues(graph, board, penalties)
+    legal = legal_clues(graph, board, penalties, weight_cap, estonian=estonian)
     seconds = time.perf_counter() - start
-    clue = min(legal, key=_rank) if legal else None
+    word_key = estonian_key if estonian else sort_key
+    clue = min(legal, key=lambda c: (-c.score, c.k, word_key(c.word)), default=None)
     return ScanResult(clue=clue, legal_count=len(legal), seconds=seconds, legal=legal)
 
 
-def _rank(clue: ScoredClue) -> tuple[int, int, tuple[int, ...]]:
-    return (-clue.score, clue.k, estonian_key(clue.word))
+def _countable_friendly(
+    friendly: list[BoardLink],
+    enemies: list[BoardLink],
+    assassins: list[BoardLink],
+    penalties: Penalties,
+) -> list[BoardLink]:
+    """Friendlies the clue may count, heaviest first.
+
+    Greedy search counts every friendly neighbor. The optimal search keeps a
+    friendly link only when it is strictly heavier than the heaviest enemy
+    link, and at least three times the heaviest assassin link. A clue that
+    wanted k = 3 then says 2 when the third friendly weight fails either test.
+    """
+
+    if penalties.assassin == 0 and penalties.enemy == 0 and penalties.neutral == 0:
+        return friendly
+    enemy_weight = max((link.weight for link in enemies), default=None)
+    assassin_weight = max((link.weight for link in assassins), default=None)
+    assassin_bar = None if assassin_weight is None else 3 * assassin_weight
+    kept: list[BoardLink] = []
+    for link in friendly:
+        if enemy_weight is not None and link.weight <= enemy_weight:
+            continue
+        if assassin_bar is not None and link.weight < assassin_bar:
+            continue
+        kept.append(link)
+    return kept
+
+
+def _weight_sum(links: list[BoardLink], weight_cap: float | None) -> float:
+    return sum(scoring_weight(link.weight, weight_cap) for link in links)

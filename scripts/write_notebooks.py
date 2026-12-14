@@ -1,7 +1,9 @@
-"""Write the four demonstration notebooks. Run once from the project root."""
+"""Write the demonstration notebooks. Run once from the project root."""
+
+import sys
+from pathlib import Path
 
 import nbformat as nbf
-from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent / "notebooks"
 ROOT.mkdir(exist_ok=True)
@@ -26,7 +28,7 @@ graph_slice = notebook(
         md(
             """# A slice of the word graph
 
-Same-theme edges are drawn in gray. One cross-theme edge, taken from Estonian Wordnet, is drawn in red and labeled with the relation. The picture is saved to `figures/graph_slice.png`."""
+Same-theme edges are drawn in gray. One cross-theme edge, taken from ConceptNet, is drawn in red and labeled with the relation. The picture is saved to `figures/graph_slice.png`."""
         ),
         code(
             """from pathlib import Path
@@ -44,12 +46,16 @@ def choose_slice(graph):
     if not cross_edges:
         raise RuntimeError("the graph has no cross-theme edge")
 
-    def richness(word):
-        members = set(graph.words_in_theme(graph.theme_of(word)))
-        return sum(1 for edge in graph.edges() if edge.source in members and edge.target in members)
+    richness = {theme: 0 for theme in graph.themes()}
+    for edge in graph.edges():
+        if graph.theme_of(edge.source) == graph.theme_of(edge.target):
+            richness[graph.theme_of(edge.source)] += 1
 
-    cross = max(cross_edges, key=lambda edge: richness(edge.source) + richness(edge.target))
-    anchor = max((cross.source, cross.target), key=richness)
+    def theme_richness(word):
+        return richness[graph.theme_of(word)]
+
+    cross = max(cross_edges, key=lambda edge: theme_richness(edge.source) + theme_richness(edge.target))
+    anchor = max((cross.source, cross.target), key=theme_richness)
     other = cross.target if anchor == cross.source else cross.source
     theme = graph.theme_of(anchor)
     nodes = [anchor]
@@ -129,16 +135,16 @@ hand_check = notebook(
         md(
             """# Hand check on eight words
 
-Friendly words: koer, kass, hobune. Enemy: hunt, sai. Neutral: vihm, lumi. Assassin: madu.
+Friendly words: dog, cat, horse. Enemy: wolf, bread. Neutral: rain, snow. Assassin: snake.
 
-`loom` touches the three friendly words (weight 2 each), hunt, and the assassin.
-`lemmikloom` touches only koer and kass.
-`ilm` touches only the two neutral words, so both of its counts are illegal.
+`animal` touches the three friendly words (weight 2 each), wolf, and the assassin.
+`pet` touches only dog and cat.
+`weather` touches only the two neutral words, so both of its counts are illegal.
 
-Score = friendly sum − assassin penalty − enemy penalty − neutral penalty.
+Score = friendly sum − assassin factor × assassin edge − enemy factor × each enemy edge − neutral factor × each neutral edge.
 
-Searched penalties are 10, 2, and 1. Greedy penalties are all zero.
-Ties would prefer the smaller count, then the earlier clue in Estonian alphabetical order."""
+The factors are 10, 2, and 1, the non-friendly factor x = 1. Every edge on this board weighs 2, so those subtractions are 20, 4, and 2. Greedy factors are all zero.
+Ties would prefer the smaller count, then alphabetical order."""
         ),
         code(
             """from codenames.hand_check import hand_check_board, hand_check_graph
@@ -177,7 +183,7 @@ one_turn = notebook(
             """# One turn
 
 The field operative is a person. Roles stay hidden until the guesses are in.
-The searched clue is the one that pays the assassin, enemy, and neutral penalties.
+The board is a random draw from the ten most connected themes, the same baseline as the experiment. The searched clue uses the non-friendly factor x = 1: a neutral edge costs its weight, an enemy costs twice that, and the assassin costs ten times. Each edge contributes at most 5.
 The greedy clue only maximizes the friendly sum; the reveal still shows which dangerous words it touches.
 
 Replace the guess list with your own words, then run the later cells again."""
@@ -187,16 +193,18 @@ Replace the guess list with your own words, then run the later cells again."""
 
 from codenames.board import make_board
 from codenames.display import board_html, comparison_html, guess_html
+from codenames.experiment import MOST_CONNECTED_TEN
 from codenames.graph import load_graph
-from codenames.score import GREEDY_PENALTIES
+from codenames.score import GREEDY_PENALTIES, SEARCH_PENALTIES, WEIGHT_CAP
 from codenames.search import search_clues
 
 graph = load_graph()
+penalties = SEARCH_PENALTIES
 picked = None
 for seed in range(20):
-    candidate = make_board(graph, seed)
-    searched = search_clues(graph, candidate)
-    greedy = search_clues(graph, candidate, GREEDY_PENALTIES)
+    candidate = make_board(graph, seed, themes=MOST_CONNECTED_TEN, even=False)
+    searched = search_clues(graph, candidate, penalties, WEIGHT_CAP)
+    greedy = search_clues(graph, candidate, GREEDY_PENALTIES, WEIGHT_CAP)
     if (
         searched.clue
         and greedy.clue
@@ -207,11 +215,11 @@ for seed in range(20):
         break
 if picked is None:
     for seed in range(20):
-        candidate = make_board(graph, seed)
-        searched = search_clues(graph, candidate)
+        candidate = make_board(graph, seed, themes=MOST_CONNECTED_TEN, even=False)
+        searched = search_clues(graph, candidate, penalties, WEIGHT_CAP)
         if searched.clue is None:
             continue
-        greedy = search_clues(graph, candidate, GREEDY_PENALTIES)
+        greedy = search_clues(graph, candidate, GREEDY_PENALTIES, WEIGHT_CAP)
         picked = (seed, candidate, searched, greedy)
         break
 if picked is None:
@@ -248,29 +256,67 @@ display(HTML(comparison_html(searched.clue, greedy.clue)))
 experiment = notebook(
     [
         md(
-            """# Twenty seeded boards
+            """# Ten themes, non-friendly factor 1
 
-For each seed the table records the searched clue and the greedy clue, whether each touches the assassin, how many friendly words it covers, how many `(clue, count)` pairs were legal, and the measured search time.
+Each board draws 25 lexicon words at random from the ten most connected themes: animals, body, clothes, food, home, kitchen, music, nature, school, and weather. A theme may contribute no cards. The seeds are 23–42, the first block of 20 in which at least three greedy clues touch the assassin. This is the baseline for the game and for the comparison with the greedy clue.
 
-The two poster counts are how often the greedy clue touches the assassin while the searched clue does not, and how often the searched clue still covers at least two friendly words."""
+The searched clue uses the non-friendly factor x = 1. A neutral edge costs 1 times its weight, an enemy costs 2, and the assassin costs 10. The second table halves x from that baseline. For each seed the first table records the searched clue and the greedy clue, the heaviest assassin, enemy, and neutral edges, the sum of the friendly words it counts, whether the two clues differ, and the measured search time. The two counts are how often the greedy clue touches the assassin while the searched clue does not, and how often the searched clue still covers at least two friendly words. Each edge contributes at most 5. The graph still stores the ConceptNet weight."""
         ),
         code(
-            """from codenames.experiment import format_summary, run_experiment
+            """from codenames.experiment import (
+    MOST_CONNECTED_TEN,
+    format_factor_analysis,
+    format_summary,
+    run_experiment,
+    run_factor_analysis,
+)
 from codenames.graph import load_graph
+from codenames.score import WEIGHT_CAP
 
-report = run_experiment(load_graph(), seeds=range(20))
+graph = load_graph()
+report = run_experiment(
+    graph, seeds=range(23, 43), weight_cap=WEIGHT_CAP, themes=MOST_CONNECTED_TEN, even=False
+)
 print(format_summary(report))
+print()
+print(
+    format_factor_analysis(
+        run_factor_analysis(
+            graph, seeds=range(23, 43), weight_cap=WEIGHT_CAP, themes=MOST_CONNECTED_TEN, even=False
+        )
+    )
+)
+"""
+        ),
+        md(
+            """# Seven lexicon themes
+
+Each board below is drawn from 7 of the 14 lexicon themes, chosen by the seed. A theme then contributes three or four cards, so more of the words share an edge. Each edge contributes at most 5, the same cap as the twenty-board table. When a weight is above 5, the line shows the capped value, then the original weight.
+
+`sum` is the capped total of the friendly words the clue counts. Under each clue, the friendly, assassin, enemy, and neutral neighbors are listed with the weight of the edge that reaches them. A star marks a friendly word counted in the sum. The counts above the boards are how often each clue says 1, 2, or 3, and how often the greedy clue has an assassin, enemy, or neutral neighbor."""
+        ),
+        code(
+            """from codenames.experiment import format_connected, run_connected_experiment
+from codenames.graph import load_graph
+from codenames.score import WEIGHT_CAP
+
+graph = load_graph()
+print(format_connected(run_connected_experiment(graph, seeds=range(20), weight_cap=WEIGHT_CAP)))
 """
         ),
     ]
 )
 
-for name, book in (
+books = (
     ("graph_slice.ipynb", graph_slice),
     ("hand_check.ipynb", hand_check),
     ("one_turn.ipynb", one_turn),
     ("experiment.ipynb", experiment),
-):
+)
+chosen = set(sys.argv[1:])
+for name, book in books:
+    if chosen and name not in chosen:
+        continue
     path = ROOT / name
     nbf.write(book, path)
     print(path)

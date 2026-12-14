@@ -1,4 +1,4 @@
-"""Clue score constants and the Estonian sort used to break ties."""
+"""Clue score constants, tie-break order, and penalties scaled to a graph."""
 
 from __future__ import annotations
 
@@ -13,11 +13,26 @@ MAX_EDGE_WEIGHT = SYNONYM_WEIGHT
 MAX_TARGETS = 3
 MAX_FRIENDLY_SUM = MAX_TARGETS * MAX_EDGE_WEIGHT
 
-# Larger than any friendly sum (at most 3 * 3). One enemy hit is smaller
-# than that, and one neutral hit is smaller still.
-ASSASSIN_PENALTY = 10
-ENEMY_PENALTY = 2
-NEUTRAL_PENALTY = 1
+# Each penalty is this factor times the weight of the edge to that card.
+# These are the non-friendly factor x = 1: a neutral edge costs 1 times its
+# weight, an enemy costs 2, and the assassin costs 10. One assassin edge
+# outweighs three friendly edges of the same weight.
+NEUTRAL_FACTOR = 1
+ENEMY_FACTOR = 2
+ASSASSIN_FACTOR = 10
+
+# The factor sweep uses one multiplier x on every non-friendly edge.
+# Neutral costs x, an enemy costs 2x, and the assassin costs 10x.
+# x = 1 is the baseline above. The sweep starts there and halves four times.
+NEUTRAL_RATIO = 1
+ENEMY_RATIO = 2
+ASSASSIN_RATIO = 10
+NON_FRIENDLY_FACTORS = tuple(1 / 2**i for i in range(5))
+
+# One ConceptNet edge can weigh far more than a typical link. The capped
+# experiment limits how much of that weight enters the score. The graph itself
+# keeps the original weight.
+WEIGHT_CAP = 5
 
 # Estonian dictionary order: š, z, ž sit before t, and õ, ä, ö, ü at the end.
 # x and y are foreign letters placed after ü. The key does not use a locale,
@@ -51,13 +66,47 @@ _ASSOCIATIVE = {
 class Penalties:
     """Subtracted from the friendly sum. Greedy search uses all zeros."""
 
-    assassin: int
-    enemy: int
-    neutral: int
+    assassin: float
+    enemy: float
+    neutral: float
 
 
-SEARCH_PENALTIES = Penalties(ASSASSIN_PENALTY, ENEMY_PENALTY, NEUTRAL_PENALTY)
+SEARCH_PENALTIES = Penalties(ASSASSIN_FACTOR, ENEMY_FACTOR, NEUTRAL_FACTOR)
 GREEDY_PENALTIES = Penalties(0, 0, 0)
+
+
+def penalties_for(assassin_factor: float = ASSASSIN_FACTOR) -> Penalties:
+    """Weight factors for one assassin multiplier. Enemy and neutral stay fixed."""
+
+    return Penalties(float(assassin_factor), ENEMY_FACTOR, NEUTRAL_FACTOR)
+
+
+def non_friendly_penalties(factor: float) -> Penalties:
+    """Neutral costs ``factor``, an enemy costs twice that, the assassin ten times."""
+
+    scale = float(factor)
+    return Penalties(ASSASSIN_RATIO * scale, ENEMY_RATIO * scale, NEUTRAL_RATIO * scale)
+
+
+def sort_key(word: str) -> str:
+    """Alphabetical order for English lemmas. Case does not matter."""
+
+    return word.casefold()
+
+
+def format_factor(value: float) -> str:
+    """Short decimal for a halved multiplier, so 0.03125 is not rounded away."""
+
+    return f"{float(value):.10f}".rstrip("0").rstrip(".")
+
+
+def format_number(value: float) -> str:
+    """Render a whole-valued weight as an integer and keep a short decimal otherwise."""
+
+    number = float(value)
+    if abs(number - round(number)) < 1e-9:
+        return str(int(round(number)))
+    return f"{number:.4f}".rstrip("0").rstrip(".")
 
 
 def estonian_key(word: str) -> tuple[int, ...]:
