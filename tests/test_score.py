@@ -1,25 +1,25 @@
 from codenames.board import ASSASSIN, ENEMY, FRIENDLY, NEUTRAL, Board
 from codenames.graph import Edge, Node, WordGraph
 from codenames.score import (
-    ASSASSIN_PENALTY,
+    ASSASSIN_FACTOR,
     ASSOCIATIVE_WEIGHT,
-    ENEMY_PENALTY,
+    ENEMY_FACTOR,
     GREEDY_PENALTIES,
-    MAX_FRIENDLY_SUM,
-    NEUTRAL_PENALTY,
+    NEUTRAL_FACTOR,
     SEARCH_PENALTIES,
     SYNONYM_WEIGHT,
     TAXONOMIC_WEIGHT,
     estonian_key,
+    penalties_for,
     relation_weight,
 )
 from codenames.search import search_clues
 
 
-def test_penalties_have_the_required_order():
-    assert NEUTRAL_PENALTY < ENEMY_PENALTY < ASSASSIN_PENALTY
-    assert ASSASSIN_PENALTY > MAX_FRIENDLY_SUM
-    assert SEARCH_PENALTIES.assassin == ASSASSIN_PENALTY
+def test_penalty_factors_have_the_required_order():
+    assert NEUTRAL_FACTOR < 1 < ENEMY_FACTOR < ASSASSIN_FACTOR
+    assert ASSASSIN_FACTOR > 3
+    assert SEARCH_PENALTIES == penalties_for()
     assert GREEDY_PENALTIES == type(GREEDY_PENALTIES)(0, 0, 0)
 
 
@@ -42,6 +42,24 @@ def test_relation_weights():
     assert relation_weight("similar") is None
 
 
+def test_a_heavier_enemy_edge_costs_more():
+    nodes = [Node(word, "theme", "n", "", "") for word in ("light", "heavy", "friend", "foe")]
+    edges = [
+        Edge("light", "friend", 4, "RelatedTo"),
+        Edge("light", "foe", 1, "RelatedTo"),
+        Edge("heavy", "friend", 4, "RelatedTo"),
+        Edge("heavy", "foe", 3, "RelatedTo"),
+    ]
+    roles = {"friend": FRIENDLY, "foe": ENEMY}
+    board = Board(words=tuple(roles), roles=roles, seed=0)
+    result = search_clues(WordGraph(nodes, edges), board)
+    assert result.clue is not None
+    assert result.clue.word == "light"
+    scores = {(clue.word, clue.k): clue.score for clue in result.legal}
+    assert scores[("light", 1)] == 4 - ENEMY_FACTOR * 1
+    assert scores[("heavy", 1)] == 4 - ENEMY_FACTOR * 3
+
+
 def test_estonian_alphabet_order():
     assert sorted(["tamm", "žett", "šokk", "saabas", "zebra"], key=estonian_key) == [
         "saabas",
@@ -59,7 +77,7 @@ def test_assassin_penalty_beats_a_perfect_friendly_sum():
     assert result.clue is not None
     assert (result.clue.word, result.clue.k, result.clue.score) == ("üksik", 1, 2)
     by_pair = {(clue.word, clue.k): clue.score for clue in result.legal}
-    assert by_pair[("katab", 3)] == 9 - ASSASSIN_PENALTY
+    assert by_pair[("katab", 3)] == 9 - ASSASSIN_FACTOR * 2
     assert by_pair[("ohutu", 2)] == 2
     assert ("üksik", 2) not in by_pair
     assert ("üksik", 3) not in by_pair
@@ -107,6 +125,14 @@ def test_alphabetical_clue_wins_the_next_tie():
     result = search_clues(graph, board)
     assert result.clue is not None
     assert (result.clue.word, result.clue.k) == ("apelsin", 2)
+
+
+def test_assassin_factor_can_change_the_winner():
+    graph, board = _two_clue_board()
+    low = search_clues(graph, board, penalties_for(1))
+    high = search_clues(graph, board, penalties_for(ASSASSIN_FACTOR))
+    assert low.clue is not None and low.clue.word == "katab"
+    assert high.clue is not None and high.clue.word == "üksik"
 
 
 def test_greedy_still_reports_the_assassin():

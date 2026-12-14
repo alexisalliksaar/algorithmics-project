@@ -7,7 +7,16 @@ from dataclasses import dataclass
 
 from codenames.board import make_board
 from codenames.graph import WordGraph
-from codenames.score import GREEDY_PENALTIES, SEARCH_PENALTIES
+from codenames.score import (
+    ASSASSIN_FACTORS,
+    ENEMY_FACTOR,
+    GREEDY_PENALTIES,
+    NEUTRAL_FACTOR,
+    SEARCH_PENALTIES,
+    Penalties,
+    format_number,
+    penalties_for,
+)
 from codenames.search import search_clues
 
 
@@ -49,11 +58,15 @@ class ExperimentReport:
         return sum(1 for turn in self.turns if turn.searched_friendly >= 2)
 
 
-def run_experiment(graph: WordGraph, seeds: Iterable[int] = range(20)) -> ExperimentReport:
+def run_experiment(
+    graph: WordGraph,
+    seeds: Iterable[int] = range(20),
+    penalties: Penalties = SEARCH_PENALTIES,
+) -> ExperimentReport:
     turns: list[TurnRecord] = []
     for seed in seeds:
         board = make_board(graph, seed)
-        searched = search_clues(graph, board, SEARCH_PENALTIES)
+        searched = search_clues(graph, board, penalties)
         greedy = search_clues(graph, board, GREEDY_PENALTIES)
         if searched.legal_count != greedy.legal_count:
             raise RuntimeError(f"seed {seed}: penalties changed which clues are legal")
@@ -74,6 +87,64 @@ def run_experiment(graph: WordGraph, seeds: Iterable[int] = range(20)) -> Experi
             )
         )
     return ExperimentReport(tuple(turns))
+
+
+@dataclass(frozen=True)
+class FactorRecord:
+    """One assassin factor on the same boards. Enemy and neutral factors stay fixed."""
+
+    assassin_factor: float
+    avoids_assassin: int
+    covers_at_least_two: int
+    differs_from_greedy: int
+    boards: int
+
+
+def run_factor_analysis(
+    graph: WordGraph,
+    factors: Iterable[float] = ASSASSIN_FACTORS,
+    seeds: Iterable[int] = range(20),
+) -> tuple[FactorRecord, ...]:
+    """Rescore the boards at each assassin factor."""
+
+    seed_list = tuple(seeds)
+    rows: list[FactorRecord] = []
+    for factor in factors:
+        report = run_experiment(graph, seed_list, penalties_for(factor))
+        differs = sum(
+            1
+            for turn in report.turns
+            if (turn.searched_clue, turn.searched_k) != (turn.greedy_clue, turn.greedy_k)
+        )
+        rows.append(
+            FactorRecord(
+                assassin_factor=float(factor),
+                avoids_assassin=report.greedy_hits_assassin_searched_does_not,
+                covers_at_least_two=report.searched_covers_at_least_two,
+                differs_from_greedy=differs,
+                boards=len(report.turns),
+            )
+        )
+    return tuple(rows)
+
+
+def format_factor_analysis(rows: Iterable[FactorRecord]) -> str:
+    header = (
+        f"{'factor':>6}  {'avoids assassin':>16}  {'covers at least 2':>18}  {'differs':>7}"
+    )
+    lines = [
+        f"Enemy factor {format_number(ENEMY_FACTOR)}, neutral factor {format_number(NEUTRAL_FACTOR)}. "
+        "Only the assassin factor changes.",
+        header,
+    ]
+    for row in rows:
+        lines.append(
+            f"{format_number(row.assassin_factor):>6}  "
+            f"{row.avoids_assassin:>7} / {row.boards:<7}  "
+            f"{row.covers_at_least_two:>9} / {row.boards:<7}  "
+            f"{row.differs_from_greedy:>3} / {row.boards}"
+        )
+    return "\n".join(lines)
 
 
 def format_summary(report: ExperimentReport) -> str:

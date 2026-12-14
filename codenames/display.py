@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from codenames.board import ROLES, Board
+from codenames.score import format_number
 from codenames.search import ScoredClue
 
 _COLORS = {
@@ -45,14 +46,14 @@ def clue_html(title: str, clue: ScoredClue | None) -> str:
             parts = []
             for link in links:
                 star = " *" if link.word in clue.counted_friendly else ""
-                parts.append(f"{_escape(link.word)} ({link.weight}{star})")
+                parts.append(f"{_escape(link.word)} ({format_number(link.weight)}{star})")
             body = ", ".join(parts)
         else:
             body = "—"
         groups.append(f"<li><b>{role}</b>: {body}</li>")
     return (
         f"<h3>{_escape(title)}</h3>"
-        f"<p><b>{_escape(clue.word)}</b> {clue.k} &nbsp; score {clue.score}<br>"
+        f"<p><b>{_escape(clue.word)}</b> {clue.k} &nbsp; score {format_number(clue.score)}<br>"
         f"<code>{_escape(clue.arithmetic())}</code></p>"
         f"<ul>{''.join(groups)}</ul>"
         "<p style='color:#555'>* counted in the friendly sum</p>"

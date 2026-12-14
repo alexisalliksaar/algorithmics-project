@@ -26,7 +26,7 @@ graph_slice = notebook(
         md(
             """# A slice of the word graph
 
-Same-theme edges are drawn in gray. One cross-theme edge, taken from Estonian Wordnet, is drawn in red and labeled with the relation. The picture is saved to `figures/graph_slice.png`."""
+Same-theme edges are drawn in gray. One cross-theme edge, taken from ConceptNet, is drawn in red and labeled with the relation. The picture is saved to `figures/graph_slice.png`."""
         ),
         code(
             """from pathlib import Path
@@ -44,12 +44,16 @@ def choose_slice(graph):
     if not cross_edges:
         raise RuntimeError("the graph has no cross-theme edge")
 
-    def richness(word):
-        members = set(graph.words_in_theme(graph.theme_of(word)))
-        return sum(1 for edge in graph.edges() if edge.source in members and edge.target in members)
+    richness = {theme: 0 for theme in graph.themes()}
+    for edge in graph.edges():
+        if graph.theme_of(edge.source) == graph.theme_of(edge.target):
+            richness[graph.theme_of(edge.source)] += 1
 
-    cross = max(cross_edges, key=lambda edge: richness(edge.source) + richness(edge.target))
-    anchor = max((cross.source, cross.target), key=richness)
+    def theme_richness(word):
+        return richness[graph.theme_of(word)]
+
+    cross = max(cross_edges, key=lambda edge: theme_richness(edge.source) + theme_richness(edge.target))
+    anchor = max((cross.source, cross.target), key=theme_richness)
     other = cross.target if anchor == cross.source else cross.source
     theme = graph.theme_of(anchor)
     nodes = [anchor]
@@ -129,16 +133,16 @@ hand_check = notebook(
         md(
             """# Hand check on eight words
 
-Friendly words: koer, kass, hobune. Enemy: hunt, sai. Neutral: vihm, lumi. Assassin: madu.
+Friendly words: dog, cat, horse. Enemy: wolf, bread. Neutral: rain, snow. Assassin: snake.
 
-`loom` touches the three friendly words (weight 2 each), hunt, and the assassin.
-`lemmikloom` touches only koer and kass.
-`ilm` touches only the two neutral words, so both of its counts are illegal.
+`animal` touches the three friendly words (weight 2 each), wolf, and the assassin.
+`pet` touches only dog and cat.
+`weather` touches only the two neutral words, so both of its counts are illegal.
 
-Score = friendly sum − assassin penalty − enemy penalty − neutral penalty.
+Score = friendly sum − assassin factor × assassin edge − enemy factor × each enemy edge − neutral factor × each neutral edge.
 
-Searched penalties are 10, 2, and 1. Greedy penalties are all zero.
-Ties would prefer the smaller count, then the earlier clue in Estonian alphabetical order."""
+The factors are 5, 2, and 0.5. Every edge on this board weighs 2, so those subtractions are 10, 4, and 1. Greedy factors are all zero.
+Ties would prefer the smaller count, then alphabetical order."""
         ),
         code(
             """from codenames.hand_check import hand_check_board, hand_check_graph
@@ -188,14 +192,15 @@ Replace the guess list with your own words, then run the later cells again."""
 from codenames.board import make_board
 from codenames.display import board_html, comparison_html, guess_html
 from codenames.graph import load_graph
-from codenames.score import GREEDY_PENALTIES
+from codenames.score import GREEDY_PENALTIES, SEARCH_PENALTIES
 from codenames.search import search_clues
 
 graph = load_graph()
+penalties = SEARCH_PENALTIES
 picked = None
 for seed in range(20):
     candidate = make_board(graph, seed)
-    searched = search_clues(graph, candidate)
+    searched = search_clues(graph, candidate, penalties)
     greedy = search_clues(graph, candidate, GREEDY_PENALTIES)
     if (
         searched.clue
@@ -208,7 +213,7 @@ for seed in range(20):
 if picked is None:
     for seed in range(20):
         candidate = make_board(graph, seed)
-        searched = search_clues(graph, candidate)
+        searched = search_clues(graph, candidate, penalties)
         if searched.clue is None:
             continue
         greedy = search_clues(graph, candidate, GREEDY_PENALTIES)
@@ -252,14 +257,17 @@ experiment = notebook(
 
 For each seed the table records the searched clue and the greedy clue, whether each touches the assassin, how many friendly words it covers, how many `(clue, count)` pairs were legal, and the measured search time.
 
-The two poster counts are how often the greedy clue touches the assassin while the searched clue does not, and how often the searched clue still covers at least two friendly words."""
+The two poster counts are how often the greedy clue touches the assassin while the searched clue does not, and how often the searched clue still covers at least two friendly words. The second table repeats those counts at several assassin factors. Enemy and neutral factors stay fixed."""
         ),
         code(
-            """from codenames.experiment import format_summary, run_experiment
+            """from codenames.experiment import format_factor_analysis, format_summary, run_experiment, run_factor_analysis
 from codenames.graph import load_graph
 
-report = run_experiment(load_graph(), seeds=range(20))
+graph = load_graph()
+report = run_experiment(graph, seeds=range(20))
 print(format_summary(report))
+print()
+print(format_factor_analysis(run_factor_analysis(graph, seeds=range(20))))
 """
         ),
     ]

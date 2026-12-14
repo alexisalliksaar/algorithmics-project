@@ -1,213 +1,213 @@
 {
   "themes": [
     {
-      "id": "loomad",
+      "id": "animals",
       "words": [
-        {"lemma": "loom", "pos": "n", "gloss": "elusolend"},
-        {"lemma": "koduloom", "pos": "n", "gloss": "inimene peab"},
-        {"lemma": "koer", "pos": "n", "gloss": "hundist"},
-        {"lemma": "kass", "pos": "n", "gloss": "näugub"},
-        {"lemma": "hobune", "pos": "n", "gloss": "kabjaline"},
-        {"lemma": "lehm", "pos": "n", "gloss": "piim"},
-        {"lemma": "siga", "pos": "n", "gloss": "koduloom"},
-        {"lemma": "lammas", "pos": "n", "gloss": "vill"},
-        {"lemma": "hunt", "pos": "n", "gloss": "metsik"},
-        {"lemma": "karu", "pos": "n", "gloss": "imetajad"}
+        {"lemma": "animal", "pos": "n", "gloss": "living being"},
+        {"lemma": "livestock", "pos": "n", "gloss": "kept by people"},
+        {"lemma": "dog", "pos": "n", "gloss": "barks"},
+        {"lemma": "cat", "pos": "n", "gloss": "meows"},
+        {"lemma": "horse", "pos": "n", "gloss": "hoofed"},
+        {"lemma": "cow", "pos": "n", "gloss": "milk"},
+        {"lemma": "pig", "pos": "n", "gloss": "farm animal"},
+        {"lemma": "sheep", "pos": "n", "gloss": "wool"},
+        {"lemma": "wolf", "pos": "n", "gloss": "wild"},
+        {"lemma": "bear", "pos": "n", "gloss": "mammal"}
       ]
     },
     {
-      "id": "köök",
+      "id": "kitchen",
       "words": [
-        {"lemma": "köök", "pos": "n", "gloss": "toiduvalmistamine"},
-        {"lemma": "söögiriist", "pos": "n", "gloss": "söömine"},
-        {"lemma": "nuga", "pos": "n", "gloss": "lõikab"},
-        {"lemma": "kahvel", "pos": "n", "gloss": "söömine"},
-        {"lemma": "lusikas", "pos": "n", "gloss": "söömine"},
-        {"lemma": "taldrik", "pos": "n", "gloss": "nõu"},
-        {"lemma": "pott", "pos": "n", "gloss": "keeta"},
-        {"lemma": "pann", "pos": "n", "gloss": "praadimine"},
-        {"lemma": "klaas", "pos": "n", "gloss": "joomiseks"},
-        {"lemma": "pliit", "pos": "n", "gloss": "kuumutamine"}
+        {"lemma": "kitchen", "pos": "n", "gloss": "cooking"},
+        {"lemma": "utensil", "pos": "n", "gloss": "eating tool"},
+        {"lemma": "knife", "pos": "n", "gloss": "cuts"},
+        {"lemma": "fork", "pos": "n", "gloss": "eating"},
+        {"lemma": "spoon", "pos": "n", "gloss": "eating"},
+        {"lemma": "plate", "pos": "n", "gloss": "dish"},
+        {"lemma": "pot", "pos": "n", "gloss": "boiling"},
+        {"lemma": "pan", "pos": "n", "gloss": "frying"},
+        {"lemma": "glass", "pos": "n", "gloss": "drinking"},
+        {"lemma": "stove", "pos": "n", "gloss": "heating"}
       ]
     },
     {
-      "id": "ilm",
+      "id": "weather",
       "words": [
-        {"lemma": "ilm", "pos": "n", "gloss": "atmosfäär"},
-        {"lemma": "sademed", "pos": "n", "gloss": "taevast"},
-        {"lemma": "vihm", "pos": "n", "gloss": "langev vesi"},
-        {"lemma": "lumi", "pos": "n", "gloss": "talv"},
-        {"lemma": "tuul", "pos": "n", "gloss": "õhk"},
-        {"lemma": "päike", "pos": "n", "gloss": "galaktika"},
-        {"lemma": "pilv", "pos": "n", "gloss": "veepiiskade"},
-        {"lemma": "äike", "pos": "n", "gloss": "välk"},
-        {"lemma": "udu", "pos": "n", "gloss": "nähtavus"},
-        {"lemma": "torm", "pos": "n", "gloss": "tugev tuul"}
+        {"lemma": "weather", "pos": "n", "gloss": "atmosphere"},
+        {"lemma": "precipitation", "pos": "n", "gloss": "from the sky"},
+        {"lemma": "rain", "pos": "n", "gloss": "falling water"},
+        {"lemma": "snow", "pos": "n", "gloss": "winter"},
+        {"lemma": "wind", "pos": "n", "gloss": "air"},
+        {"lemma": "sun", "pos": "n", "gloss": "daylight"},
+        {"lemma": "cloud", "pos": "n", "gloss": "water droplets"},
+        {"lemma": "thunder", "pos": "n", "gloss": "storm sound"},
+        {"lemma": "fog", "pos": "n", "gloss": "visibility"},
+        {"lemma": "storm", "pos": "n", "gloss": "strong wind"}
       ]
     },
     {
-      "id": "kool",
+      "id": "school",
       "words": [
-        {"lemma": "kool", "pos": "n", "gloss": "õppimine"},
-        {"lemma": "õpetaja", "pos": "n", "gloss": "õpetab"},
-        {"lemma": "õpilane", "pos": "n", "gloss": "õpib"},
-        {"lemma": "klassiruum", "pos": "n", "gloss": "kooliruum"},
-        {"lemma": "raamat", "pos": "n", "gloss": "köide"},
-        {"lemma": "vihik", "pos": "n", "gloss": "kirjutamine"},
-        {"lemma": "pliiats", "pos": "n", "gloss": "kirjutusvahend"},
-        {"lemma": "tahvel", "pos": "n", "gloss": "klass"},
-        {"lemma": "eksam", "pos": "n", "gloss": "teadmised"},
-        {"lemma": "õppetund", "pos": "n", "gloss": "koolis"}
+        {"lemma": "school", "pos": "n", "gloss": "learning"},
+        {"lemma": "teacher", "pos": "n", "gloss": "teaches"},
+        {"lemma": "student", "pos": "n", "gloss": "learns"},
+        {"lemma": "classroom", "pos": "n", "gloss": "school room"},
+        {"lemma": "book", "pos": "n", "gloss": "bound pages"},
+        {"lemma": "notebook", "pos": "n", "gloss": "writing"},
+        {"lemma": "pencil", "pos": "n", "gloss": "writing tool"},
+        {"lemma": "blackboard", "pos": "n", "gloss": "classroom"},
+        {"lemma": "exam", "pos": "n", "gloss": "knowledge"},
+        {"lemma": "lesson", "pos": "n", "gloss": "at school"}
       ]
     },
     {
-      "id": "muusika",
+      "id": "music",
       "words": [
-        {"lemma": "muusika", "pos": "n", "gloss": "helid"},
-        {"lemma": "laul", "pos": "n", "gloss": "hääl"},
-        {"lemma": "muusikariist", "pos": "n", "gloss": "pill"},
-        {"lemma": "kitarr", "pos": "n", "gloss": "keelpill"},
-        {"lemma": "klaver", "pos": "n", "gloss": "vildiga"},
-        {"lemma": "trumm", "pos": "n", "gloss": "löökpill"},
-        {"lemma": "viiul", "pos": "n", "gloss": "poogen"},
-        {"lemma": "noot", "pos": "n", "gloss": "kestusega"},
-        {"lemma": "kontsert", "pos": "n", "gloss": "etteaste"},
-        {"lemma": "meloodia", "pos": "n", "gloss": "viis"}
+        {"lemma": "music", "pos": "n", "gloss": "sounds"},
+        {"lemma": "song", "pos": "n", "gloss": "voice"},
+        {"lemma": "instrument", "pos": "n", "gloss": "played"},
+        {"lemma": "guitar", "pos": "n", "gloss": "strings"},
+        {"lemma": "piano", "pos": "n", "gloss": "keys"},
+        {"lemma": "drum", "pos": "n", "gloss": "percussion"},
+        {"lemma": "violin", "pos": "n", "gloss": "bow"},
+        {"lemma": "note", "pos": "n", "gloss": "duration"},
+        {"lemma": "concert", "pos": "n", "gloss": "performance"},
+        {"lemma": "melody", "pos": "n", "gloss": "tune"}
       ]
     },
     {
-      "id": "reis",
+      "id": "travel",
       "words": [
-        {"lemma": "reis", "pos": "n", "gloss": "minemine"},
-        {"lemma": "reisija", "pos": "n", "gloss": "sõitja"},
-        {"lemma": "pilet", "pos": "n", "gloss": "lubatäht"},
-        {"lemma": "hotell", "pos": "n", "gloss": "ööbimine"},
-        {"lemma": "kohver", "pos": "n", "gloss": "pakkimine"},
-        {"lemma": "maakaart", "pos": "n", "gloss": "maa-ala"},
-        {"lemma": "pass", "pos": "n", "gloss": "reisidokument"},
-        {"lemma": "giid", "pos": "n", "gloss": "ekskursioon"},
-        {"lemma": "puhkus", "pos": "n", "gloss": "vaba aeg"},
-        {"lemma": "pagas", "pos": "n", "gloss": "kohver"}
+        {"lemma": "travel", "pos": "n", "gloss": "going"},
+        {"lemma": "traveler", "pos": "n", "gloss": "passenger"},
+        {"lemma": "ticket", "pos": "n", "gloss": "permission"},
+        {"lemma": "hotel", "pos": "n", "gloss": "overnight"},
+        {"lemma": "suitcase", "pos": "n", "gloss": "packing"},
+        {"lemma": "map", "pos": "n", "gloss": "area"},
+        {"lemma": "passport", "pos": "n", "gloss": "travel document"},
+        {"lemma": "guide", "pos": "n", "gloss": "tour"},
+        {"lemma": "vacation", "pos": "n", "gloss": "free time"},
+        {"lemma": "luggage", "pos": "n", "gloss": "bags"}
       ]
     },
     {
       "id": "sport",
       "words": [
-        {"lemma": "sport", "pos": "n", "gloss": "võistlus"},
-        {"lemma": "pall", "pos": "n", "gloss": "mäng"},
-        {"lemma": "jalgpall", "pos": "n", "gloss": "pallimäng"},
-        {"lemma": "korvpall", "pos": "n", "gloss": "pallimäng"},
-        {"lemma": "võrkpall", "pos": "n", "gloss": "pallimäng"},
-        {"lemma": "ujumine", "pos": "n", "gloss": "veekogu"},
-        {"lemma": "suusk", "pos": "n", "gloss": "lumi"},
-        {"lemma": "võistlus", "pos": "n", "gloss": "sport"},
-        {"lemma": "meeskond", "pos": "n", "gloss": "mängijad"},
-        {"lemma": "staadion", "pos": "n", "gloss": "võistluspaik"}
+        {"lemma": "sport", "pos": "n", "gloss": "contest"},
+        {"lemma": "ball", "pos": "n", "gloss": "game"},
+        {"lemma": "soccer", "pos": "n", "gloss": "ball game"},
+        {"lemma": "basketball", "pos": "n", "gloss": "ball game"},
+        {"lemma": "volleyball", "pos": "n", "gloss": "ball game"},
+        {"lemma": "swimming", "pos": "n", "gloss": "water"},
+        {"lemma": "ski", "pos": "n", "gloss": "snow"},
+        {"lemma": "competition", "pos": "n", "gloss": "sport"},
+        {"lemma": "team", "pos": "n", "gloss": "players"},
+        {"lemma": "stadium", "pos": "n", "gloss": "venue"}
       ]
     },
     {
-      "id": "riided",
+      "id": "clothes",
       "words": [
-        {"lemma": "rõivas", "pos": "n", "gloss": "kantakse"},
-        {"lemma": "särk", "pos": "n", "gloss": "ülakeha"},
-        {"lemma": "püksid", "pos": "n", "gloss": "jalad"},
-        {"lemma": "seelik", "pos": "n", "gloss": "rõivas"},
-        {"lemma": "kleit", "pos": "n", "gloss": "rõivas"},
-        {"lemma": "mantel", "pos": "n", "gloss": "pealisrõivas"},
-        {"lemma": "king", "pos": "n", "gloss": "jalats"},
-        {"lemma": "sokk", "pos": "n", "gloss": "jalats"},
-        {"lemma": "müts", "pos": "n", "gloss": "peakate"},
-        {"lemma": "kampsun", "pos": "n", "gloss": "kootud"}
+        {"lemma": "clothing", "pos": "n", "gloss": "worn"},
+        {"lemma": "shirt", "pos": "n", "gloss": "upper body"},
+        {"lemma": "pants", "pos": "n", "gloss": "legs"},
+        {"lemma": "skirt", "pos": "n", "gloss": "garment"},
+        {"lemma": "dress", "pos": "n", "gloss": "garment"},
+        {"lemma": "coat", "pos": "n", "gloss": "outerwear"},
+        {"lemma": "shoe", "pos": "n", "gloss": "footwear"},
+        {"lemma": "sock", "pos": "n", "gloss": "footwear"},
+        {"lemma": "hat", "pos": "n", "gloss": "headwear"},
+        {"lemma": "sweater", "pos": "n", "gloss": "knitted"}
       ]
     },
     {
-      "id": "kodu",
+      "id": "home",
       "words": [
-        {"lemma": "kodu", "pos": "n", "gloss": "elukoht"},
-        {"lemma": "maja", "pos": "n", "gloss": "elamiseks"},
-        {"lemma": "tuba", "pos": "n", "gloss": "ruum"},
-        {"lemma": "uks", "pos": "n", "gloss": "ava"},
-        {"lemma": "aken", "pos": "n", "gloss": "valgus"},
-        {"lemma": "voodi", "pos": "n", "gloss": "magamine"},
-        {"lemma": "tool", "pos": "n", "gloss": "iste"},
-        {"lemma": "katus", "pos": "n", "gloss": "maja"},
-        {"lemma": "trepp", "pos": "n", "gloss": "astmed"},
-        {"lemma": "aed", "pos": "n", "gloss": "köögivilju"}
+        {"lemma": "home", "pos": "n", "gloss": "residence"},
+        {"lemma": "house", "pos": "n", "gloss": "living"},
+        {"lemma": "room", "pos": "n", "gloss": "space"},
+        {"lemma": "door", "pos": "n", "gloss": "opening"},
+        {"lemma": "window", "pos": "n", "gloss": "light"},
+        {"lemma": "bed", "pos": "n", "gloss": "sleeping"},
+        {"lemma": "chair", "pos": "n", "gloss": "seat"},
+        {"lemma": "roof", "pos": "n", "gloss": "house"},
+        {"lemma": "stairs", "pos": "n", "gloss": "steps"},
+        {"lemma": "garden", "pos": "n", "gloss": "plants"}
       ]
     },
     {
-      "id": "loodus",
+      "id": "nature",
       "words": [
-        {"lemma": "loodus", "pos": "n", "gloss": "keskkond"},
-        {"lemma": "mets", "pos": "n", "gloss": "puud"},
-        {"lemma": "puu", "pos": "n", "gloss": "taim"},
-        {"lemma": "lill", "pos": "n", "gloss": "õis"},
-        {"lemma": "rohi", "pos": "n", "gloss": "taim"},
-        {"lemma": "jõgi", "pos": "n", "gloss": "vooluvesi"},
-        {"lemma": "järv", "pos": "n", "gloss": "veekogu"},
-        {"lemma": "meri", "pos": "n", "gloss": "maismaasse"},
-        {"lemma": "mägi", "pos": "n", "gloss": "kõrgendik"},
-        {"lemma": "vesi", "pos": "n", "gloss": "vedelik"}
+        {"lemma": "nature", "pos": "n", "gloss": "environment"},
+        {"lemma": "forest", "pos": "n", "gloss": "trees"},
+        {"lemma": "tree", "pos": "n", "gloss": "plant"},
+        {"lemma": "flower", "pos": "n", "gloss": "bloom"},
+        {"lemma": "grass", "pos": "n", "gloss": "plant"},
+        {"lemma": "river", "pos": "n", "gloss": "flowing water"},
+        {"lemma": "lake", "pos": "n", "gloss": "body of water"},
+        {"lemma": "sea", "pos": "n", "gloss": "salt water"},
+        {"lemma": "mountain", "pos": "n", "gloss": "height"},
+        {"lemma": "water", "pos": "n", "gloss": "liquid"}
       ]
     },
     {
       "id": "transport",
       "words": [
-        {"lemma": "sõiduk", "pos": "n", "gloss": "sõidab"},
-        {"lemma": "auto", "pos": "n", "gloss": "mootorsõiduk"},
-        {"lemma": "buss", "pos": "n", "gloss": "sõitjad"},
-        {"lemma": "rong", "pos": "n", "gloss": "vagun"},
-        {"lemma": "lennuk", "pos": "n", "gloss": "õhk"},
-        {"lemma": "laev", "pos": "n", "gloss": "veesõiduk"},
-        {"lemma": "jalgratas", "pos": "n", "gloss": "kaks ratast"},
-        {"lemma": "tramm", "pos": "n", "gloss": "ühissõiduk"},
-        {"lemma": "maantee", "pos": "n", "gloss": "sõidutee"},
-        {"lemma": "jaam", "pos": "n", "gloss": "peatus"}
+        {"lemma": "vehicle", "pos": "n", "gloss": "travels"},
+        {"lemma": "car", "pos": "n", "gloss": "motor vehicle"},
+        {"lemma": "bus", "pos": "n", "gloss": "riders"},
+        {"lemma": "train", "pos": "n", "gloss": "cars"},
+        {"lemma": "airplane", "pos": "n", "gloss": "air"},
+        {"lemma": "ship", "pos": "n", "gloss": "water vehicle"},
+        {"lemma": "bicycle", "pos": "n", "gloss": "two wheels"},
+        {"lemma": "tram", "pos": "n", "gloss": "public vehicle"},
+        {"lemma": "highway", "pos": "n", "gloss": "road"},
+        {"lemma": "station", "pos": "n", "gloss": "stop"}
       ]
     },
     {
-      "id": "keha",
+      "id": "body",
       "words": [
-        {"lemma": "keha", "pos": "n", "gloss": "organism"},
-        {"lemma": "pea", "pos": "n", "gloss": "meeleorganitega"},
-        {"lemma": "käsi", "pos": "n", "gloss": "jäse"},
-        {"lemma": "jalg", "pos": "n", "gloss": "jäse"},
-        {"lemma": "silm", "pos": "n", "gloss": "nägemisorgan"},
-        {"lemma": "kõrv", "pos": "n", "gloss": "kuulmine"},
-        {"lemma": "nina", "pos": "n", "gloss": "haistmine"},
-        {"lemma": "suu", "pos": "n", "gloss": "häälikud"},
-        {"lemma": "süda", "pos": "n", "gloss": "elund veri"},
-        {"lemma": "hammas", "pos": "n", "gloss": "suu"}
+        {"lemma": "body", "pos": "n", "gloss": "organism"},
+        {"lemma": "head", "pos": "n", "gloss": "senses"},
+        {"lemma": "hand", "pos": "n", "gloss": "limb"},
+        {"lemma": "leg", "pos": "n", "gloss": "limb"},
+        {"lemma": "eye", "pos": "n", "gloss": "sight"},
+        {"lemma": "ear", "pos": "n", "gloss": "hearing"},
+        {"lemma": "nose", "pos": "n", "gloss": "smell"},
+        {"lemma": "mouth", "pos": "n", "gloss": "speech"},
+        {"lemma": "heart", "pos": "n", "gloss": "blood"},
+        {"lemma": "tooth", "pos": "n", "gloss": "mouth"}
       ]
     },
     {
-      "id": "toit",
+      "id": "food",
       "words": [
-        {"lemma": "toit", "pos": "n", "gloss": "süüakse"},
-        {"lemma": "toiduaine", "pos": "n", "gloss": "toit"},
-        {"lemma": "leib", "pos": "n", "gloss": "taignast"},
-        {"lemma": "sai", "pos": "n", "gloss": "nisujahu"},
-        {"lemma": "piim", "pos": "n", "gloss": "lehm"},
-        {"lemma": "juust", "pos": "n", "gloss": "piim"},
-        {"lemma": "või", "pos": "n", "gloss": "piimarasv"},
-        {"lemma": "liha", "pos": "n", "gloss": "loom"},
-        {"lemma": "muna", "pos": "n", "gloss": "kana"},
-        {"lemma": "supp", "pos": "n", "gloss": "vedel toit"}
+        {"lemma": "food", "pos": "n", "gloss": "eaten"},
+        {"lemma": "foodstuff", "pos": "n", "gloss": "food"},
+        {"lemma": "bread", "pos": "n", "gloss": "dough"},
+        {"lemma": "bun", "pos": "n", "gloss": "wheat"},
+        {"lemma": "milk", "pos": "n", "gloss": "cow"},
+        {"lemma": "cheese", "pos": "n", "gloss": "milk"},
+        {"lemma": "butter", "pos": "n", "gloss": "milk fat"},
+        {"lemma": "meat", "pos": "n", "gloss": "animal"},
+        {"lemma": "egg", "pos": "n", "gloss": "hen"},
+        {"lemma": "soup", "pos": "n", "gloss": "liquid food"}
       ]
     },
     {
-      "id": "töö",
+      "id": "work",
       "words": [
-        {"lemma": "töö", "pos": "n", "gloss": "tegevus"},
-        {"lemma": "amet", "pos": "n", "gloss": "töö"},
-        {"lemma": "palk", "pos": "n", "gloss": "tasu"},
-        {"lemma": "kontor", "pos": "n", "gloss": "ruum"},
-        {"lemma": "ülemus", "pos": "n", "gloss": "juht"},
-        {"lemma": "kolleeg", "pos": "n", "gloss": "töökaaslane"},
-        {"lemma": "koosolek", "pos": "n", "gloss": "arutelu"},
-        {"lemma": "ülesanne", "pos": "n", "gloss": "töö"},
-        {"lemma": "leping", "pos": "n", "gloss": "kokkulepe"},
-        {"lemma": "töökoht", "pos": "n", "gloss": "amet"}
+        {"lemma": "work", "pos": "n", "gloss": "activity"},
+        {"lemma": "job", "pos": "n", "gloss": "occupation"},
+        {"lemma": "salary", "pos": "n", "gloss": "pay"},
+        {"lemma": "office", "pos": "n", "gloss": "room"},
+        {"lemma": "boss", "pos": "n", "gloss": "manager"},
+        {"lemma": "colleague", "pos": "n", "gloss": "coworker"},
+        {"lemma": "meeting", "pos": "n", "gloss": "discussion"},
+        {"lemma": "task", "pos": "n", "gloss": "work"},
+        {"lemma": "contract", "pos": "n", "gloss": "agreement"},
+        {"lemma": "workplace", "pos": "n", "gloss": "job"}
       ]
     }
   ]

@@ -1,6 +1,6 @@
 # Codenames clue search
 
-Scores Estonian Codenames clues by exhaustive neighborhood search on a small Wordnet-derived word graph, and compares that search with a greedy baseline that ignores the assassin, enemy, and neutral penalties.
+Scores English Codenames clues by exhaustive neighborhood search on a ConceptNet word graph, and compares that search with a greedy baseline that ignores the assassin, enemy, and neutral penalties.
 
 Search, boards, and notebooks read `data/graph.json`. Python 3.11 or newer is required.
 
@@ -32,9 +32,8 @@ Notebooks:
 
 ## Rebuild the graph
 
-Only needed when `data/lexicon.json` or `data/hand_links.json` changes. This downloads Estonian Wordnet through EstNLTK. The play graph keeps the lexicon words. `hand_links.json` adds the theme hubs and the extra links.
+Only needed when `data/lexicon.json` changes. The script downloads the ConceptNet 5.7 assertions file into `data/conceptnet/` (about 500 MB, not committed) if it is not already there, then streams it. It writes the uncut graph to `data/graph_conceptnet_full.json`, keeping every extra word with two links of weight at least 1. The play graph, `data/graph.json`, keeps an extra word only when two of its edges weigh at least 2. Search still reads only the play graph. `graph_comparison.md` records the Estonian WordNet graph, the uncut ConceptNet graph, and the play graph.
 
 ```powershell
-python -m pip install -e ".[wordnet]"
 python scripts/build_graph.py
 ```

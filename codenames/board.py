@@ -8,7 +8,7 @@ from types import MappingProxyType
 from typing import Mapping
 
 from codenames.graph import WordGraph
-from codenames.score import estonian_key
+from codenames.score import sort_key
 
 FRIENDLY = "friendly"
 ENEMY = "enemy"
@@ -59,14 +59,16 @@ def make_board(graph: WordGraph, seed: int) -> Board:
 
 
 def _select_words(graph: WordGraph, rng: random.Random) -> list[str]:
-    by_theme: dict[str, list[str]] = {theme: [] for theme in graph.themes()}
+    by_theme: dict[str, list[str]] = {}
     for word in graph.words():
-        by_theme[graph.theme_of(word)].append(word)
+        if not graph.node(word).in_lexicon:
+            continue
+        by_theme.setdefault(graph.theme_of(word), []).append(word)
     for theme in by_theme:
-        by_theme[theme].sort(key=estonian_key)
+        by_theme[theme].sort(key=sort_key)
         rng.shuffle(by_theme[theme])
 
-    themes = list(graph.themes())
+    themes = sorted(by_theme)
     chosen: list[str] = []
     for theme in themes:
         if by_theme[theme]:

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "codenames"
 version = "0.1.0"
-description = "Exhaustive search for an Estonian Codenames clue that avoids the assassin."
+description = "Exhaustive search for an English Codenames clue that avoids the assassin."
 requires-python = ">=3.11"
 dependencies = []
 

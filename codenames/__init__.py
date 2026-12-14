@@ -1,4 +1,4 @@
-"""Exhaustive search for an Estonian Codenames clue on a word graph."""
+"""Exhaustive search for an English Codenames clue on a word graph."""
 
 from codenames.board import make_board
 from codenames.graph import load_graph

@@ -7,13 +7,13 @@ from dataclasses import dataclass
 
 from codenames.board import ASSASSIN, ENEMY, FRIENDLY, NEUTRAL, ROLES, Board
 from codenames.graph import WordGraph
-from codenames.score import SEARCH_PENALTIES, Penalties, estonian_key
+from codenames.score import SEARCH_PENALTIES, Penalties, format_number, sort_key
 
 
 @dataclass(frozen=True)
 class BoardLink:
     word: str
-    weight: int
+    weight: float
     relation: str
     role: str
 
@@ -22,11 +22,11 @@ class BoardLink:
 class ScoredClue:
     word: str
     k: int
-    score: int
-    friendly_sum: int
-    assassin_penalty: int
-    enemy_penalty: int
-    neutral_penalty: int
+    score: float
+    friendly_sum: float
+    assassin_penalty: float
+    enemy_penalty: float
+    neutral_penalty: float
     counted_friendly: tuple[str, ...]
     links: tuple[BoardLink, ...]
 
@@ -39,8 +39,9 @@ class ScoredClue:
 
     def arithmetic(self) -> str:
         return (
-            f"{self.friendly_sum} - {self.assassin_penalty} - {self.enemy_penalty} "
-            f"- {self.neutral_penalty} = {self.score}"
+            f"{format_number(self.friendly_sum)} - {format_number(self.assassin_penalty)} "
+            f"- {format_number(self.enemy_penalty)} - {format_number(self.neutral_penalty)} "
+            f"= {format_number(self.score)}"
         )
 
     def grouped_text(self) -> str:
@@ -49,7 +50,7 @@ class ScoredClue:
             parts = []
             for link in self.links_for(role):
                 counted = " *" if link.word in self.counted_friendly else ""
-                parts.append(f"{link.word} ({link.weight}{counted})")
+                parts.append(f"{link.word} ({format_number(link.weight)}{counted})")
             shown = ", ".join(parts) if parts else "—"
             lines.append(f"{role}: {shown}")
         return "\n".join(lines)
@@ -78,11 +79,11 @@ def legal_clues(graph: WordGraph, board: Board, penalties: Penalties) -> tuple[S
             role = board.role(neighbor.word)
             grouped[role].append(BoardLink(neighbor.word, neighbor.weight, neighbor.relation, role))
         for role in ROLES:
-            grouped[role].sort(key=lambda link: (-link.weight, estonian_key(link.word)))
+            grouped[role].sort(key=lambda link: (-link.weight, sort_key(link.word)))
         friendly = grouped[FRIENDLY]
-        enemy_penalty = len(grouped[ENEMY]) * penalties.enemy
-        neutral_penalty = len(grouped[NEUTRAL]) * penalties.neutral
-        assassin_penalty = penalties.assassin if grouped[ASSASSIN] else 0
+        enemy_penalty = penalties.enemy * _weight_sum(grouped[ENEMY])
+        neutral_penalty = penalties.neutral * _weight_sum(grouped[NEUTRAL])
+        assassin_penalty = penalties.assassin * _weight_sum(grouped[ASSASSIN])
         links = tuple(link for role in ROLES for link in grouped[role])
         for k in (1, 2, 3):
             if len(friendly) < k:
@@ -123,5 +124,9 @@ def search_clues(
     return ScanResult(clue=clue, legal_count=len(legal), seconds=seconds, legal=legal)
 
 
-def _rank(clue: ScoredClue) -> tuple[int, int, tuple[int, ...]]:
-    return (-clue.score, clue.k, estonian_key(clue.word))
+def _weight_sum(links: list[BoardLink]) -> float:
+    return sum(link.weight for link in links)
+
+
+def _rank(clue: ScoredClue) -> tuple[float, int, str]:
+    return (-clue.score, clue.k, sort_key(clue.word))
