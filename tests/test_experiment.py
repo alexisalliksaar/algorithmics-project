@@ -8,7 +8,7 @@ from codenames.experiment import (
     run_experiment,
     run_factor_analysis,
 )
-from codenames.score import ASSASSIN_FACTORS
+from codenames.score import NON_FRIENDLY_FACTORS, non_friendly_penalties
 from codenames.search import BoardLink, ScoredClue
 from tests.factories import theme_graph
 
@@ -34,9 +34,19 @@ def test_experiment_poster_numbers_match_the_rows():
     assert "Boards where the greedy clue touches the assassin" in text
     assert "at least two friendly words" in text
     rows = run_factor_analysis(theme_graph(), seeds=range(4))
-    assert [row.assassin_factor for row in rows] == list(ASSASSIN_FACTORS)
+    assert [row.factor for row in rows] == list(NON_FRIENDLY_FACTORS)
     assert all(row.boards == 4 for row in rows)
-    assert "Only the assassin factor changes." in format_factor_analysis(rows)
+    text = format_factor_analysis(rows)
+    assert "Neutral costs x, enemy costs 2x, assassin costs 10x." in text
+    assert "differs" in text
+    assert "mean k" in text
+    capped = run_experiment(theme_graph(), seeds=range(2), weight_cap=5)
+    assert capped.weight_cap == 5
+    assert "at most 5" in format_summary(capped)
+    assert len(run_factor_analysis(theme_graph(), seeds=range(2), weight_cap=5)) == len(NON_FRIENDLY_FACTORS)
+    assert non_friendly_penalties(0.5).assassin == 5
+    assert non_friendly_penalties(0.5).enemy == 1
+    assert non_friendly_penalties(0.5).neutral == 0.5
 
 
 def test_connected_experiment_keeps_seven_themes():

@@ -16,12 +16,19 @@ MAX_FRIENDLY_SUM = MAX_TARGETS * MAX_EDGE_WEIGHT
 # Each penalty is this factor times the weight of the edge to that card.
 # An enemy link costs more than a friendly link of the same weight. A neutral
 # link costs less. The default assassin factor is larger than 3, so one
-# assassin edge outweighs three friendly edges of the same weight. The
-# experiment also scores the other factors in ASSASSIN_FACTORS.
+# assassin edge outweighs three friendly edges of the same weight.
 NEUTRAL_FACTOR = 0.5
 ENEMY_FACTOR = 2
 ASSASSIN_FACTOR = 5
-ASSASSIN_FACTORS = (1, 2, 3, 5, 10)
+
+# The factor sweep uses one multiplier x on every non-friendly edge.
+# Neutral costs x, an enemy costs 2x, and the assassin costs 10x.
+# x = 1 reproduces the enemy factor above. The sweep starts at half of that
+# and halves four more times, so every row is below the twenty-board scan.
+NEUTRAL_RATIO = 1
+ENEMY_RATIO = 2
+ASSASSIN_RATIO = 10
+NON_FRIENDLY_FACTORS = tuple(0.5 / 2**i for i in range(5))
 
 # One ConceptNet edge can weigh far more than a typical link. The capped
 # experiment limits how much of that weight enters the score. The graph itself
@@ -75,10 +82,23 @@ def penalties_for(assassin_factor: float = ASSASSIN_FACTOR) -> Penalties:
     return Penalties(float(assassin_factor), ENEMY_FACTOR, NEUTRAL_FACTOR)
 
 
+def non_friendly_penalties(factor: float) -> Penalties:
+    """Neutral costs ``factor``, an enemy costs twice that, the assassin ten times."""
+
+    scale = float(factor)
+    return Penalties(ASSASSIN_RATIO * scale, ENEMY_RATIO * scale, NEUTRAL_RATIO * scale)
+
+
 def sort_key(word: str) -> str:
     """Alphabetical order for English lemmas. Case does not matter."""
 
     return word.casefold()
+
+
+def format_factor(value: float) -> str:
+    """Short decimal for a halved multiplier, so 0.03125 is not rounded away."""
+
+    return f"{float(value):.10f}".rstrip("0").rstrip(".")
 
 
 def format_number(value: float) -> str:

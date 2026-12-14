@@ -257,32 +257,34 @@ experiment = notebook(
 
 For each seed the table records the searched clue and the greedy clue, whether each touches the assassin, how many friendly words it covers, how many `(clue, count)` pairs were legal, and the measured search time.
 
-The two poster counts are how often the greedy clue touches the assassin while the searched clue does not, and how often the searched clue still covers at least two friendly words. The second table repeats those counts at several assassin factors. Enemy and neutral factors stay fixed."""
+The two poster counts are how often the greedy clue touches the assassin while the searched clue does not, and how often the searched clue still covers at least two friendly words. The second table rescores the same boards with one multiplier x: a neutral edge costs x, an enemy costs 2x, and the assassin costs 10x. x starts at 0.5 and each row halves it. Each role shows how often the greedy clue and the optimal clue touch a card of that role. Mean k is the average count each clue gives. Differs is how often the two clues are not the same word and count. Each edge contributes at most 5 to the friendly sum and to the penalties. The graph still stores the ConceptNet weight."""
         ),
         code(
             """from codenames.experiment import format_factor_analysis, format_summary, run_experiment, run_factor_analysis
 from codenames.graph import load_graph
+from codenames.score import WEIGHT_CAP
 
 graph = load_graph()
-report = run_experiment(graph, seeds=range(20))
+report = run_experiment(graph, seeds=range(20), weight_cap=WEIGHT_CAP)
 print(format_summary(report))
 print()
-print(format_factor_analysis(run_factor_analysis(graph, seeds=range(20))))
+print(format_factor_analysis(run_factor_analysis(graph, seeds=range(20), weight_cap=WEIGHT_CAP)))
 """
         ),
         md(
             """# Seven lexicon themes
 
-Each board below is drawn from 7 of the 14 lexicon themes, chosen by the seed. A theme then contributes three or four cards, so more of the words share an edge.
+Each board below is drawn from 7 of the 14 lexicon themes, chosen by the seed. A theme then contributes three or four cards, so more of the words share an edge. Each edge contributes at most 5, the same cap as the twenty-board table. When a weight is above 5, the line shows the capped value, then the original weight.
 
-`sum` is the total weight of the friendly words that clue counts. Under each clue, the friendly, assassin, enemy, and neutral neighbors are listed with the weight of the edge that reaches them. A star marks a friendly word counted in the sum."""
+`sum` is the capped total of the friendly words the clue counts. Under each clue, the friendly, assassin, enemy, and neutral neighbors are listed with the weight of the edge that reaches them. A star marks a friendly word counted in the sum. The counts above the boards are how often each clue says 1, 2, or 3, and how often the greedy clue has an assassin, enemy, or neutral neighbor."""
         ),
         code(
             """from codenames.experiment import format_connected, run_connected_experiment
 from codenames.graph import load_graph
+from codenames.score import WEIGHT_CAP
 
 graph = load_graph()
-print(format_connected(run_connected_experiment(graph, seeds=range(20))))
+print(format_connected(run_connected_experiment(graph, seeds=range(20), weight_cap=WEIGHT_CAP)))
 """
         ),
     ]

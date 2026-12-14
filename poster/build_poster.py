@@ -14,13 +14,18 @@ from codenames.graph import WordGraph, load_graph
 from codenames.hand_check import hand_check_board, hand_check_graph
 from codenames.score import (
     ASSASSIN_FACTOR,
+    ASSASSIN_RATIO,
     ENEMY_FACTOR,
+    ENEMY_RATIO,
     GREEDY_PENALTIES,
     NEUTRAL_FACTOR,
+    NEUTRAL_RATIO,
     SEARCH_PENALTIES,
+    WEIGHT_CAP,
+    format_factor,
     format_number,
 )
-from codenames.search import ScoredClue, search_clues
+from codenames.search import ScoredClue, scoring_weight, search_clues
 
 # Fill in before printing. An empty string leaves that line off the sheet.
 AUTHORS = "Rannar Zirk, Karl Väärtnõu, Alexis Alliksaar"
@@ -337,11 +342,11 @@ ol.refs em { color: #d5deea; font-style: italic; }
 
 def main() -> None:
     graph = load_graph()
-    report = run_experiment(graph, seeds=range(20))
-    factors = run_factor_analysis(graph, seeds=range(20))
+    report = run_experiment(graph, seeds=range(20), weight_cap=WEIGHT_CAP)
+    factors = run_factor_analysis(graph, seeds=range(20), weight_cap=WEIGHT_CAP)
     turn_board = make_board(graph, 0)
-    searched = search_clues(graph, turn_board, SEARCH_PENALTIES)
-    greedy = search_clues(graph, turn_board, GREEDY_PENALTIES)
+    searched = search_clues(graph, turn_board, SEARCH_PENALTIES, WEIGHT_CAP)
+    greedy = search_clues(graph, turn_board, GREEDY_PENALTIES, WEIGHT_CAP)
     hand_graph = hand_check_graph()
     hand_board = hand_check_board()
     hand_searched = search_clues(hand_graph, hand_board, SEARCH_PENALTIES)
@@ -398,7 +403,7 @@ def render(graph, report, turn_board, searched, greedy, hand_board, hand_searche
     </div>
     <div class="block methods">
       <h2>Methods</h2>
-      <p>The graph has {len(graph.words())} words in {len(graph.themes())} themes and {len(graph.edges())} edges, {n_cross} of them crossing a theme. {extra} of the words are outside the lexicon. They can be clues. The board is drawn from the lexicon. A clue is a graph word that is not on the board. An edge keeps its ConceptNet weight.</p>
+      <p>The graph has {len(graph.words())} words in {len(graph.themes())} themes and {len(graph.edges())} edges, {n_cross} of them crossing a theme. {extra} of the words are outside the lexicon. They can be clues. The board is drawn from the lexicon. A clue is a graph word that is not on the board. An edge keeps its ConceptNet weight. The score uses at most {format_number(WEIGHT_CAP)} of that weight. A heavier edge is shown as {format_number(WEIGHT_CAP)}, then the original weight.</p>
       <figure>
         <img src="../figures/graph_slice.png" alt="A slice of the word graph with one cross-theme edge">
         <figcaption>Figure 1. Same-theme edges in one theme. The cross-theme edge is {_escape(cross.source)} ({_escape(graph.theme_of(cross.source))}) — {_escape(cross.target)} ({_escape(graph.theme_of(cross.target))}).</figcaption>
@@ -416,7 +421,7 @@ def render(graph, report, turn_board, searched, greedy, hand_board, hand_searche
     <p>Seed 0 is a full 5×5 board. Search gives {_clue_name(searched)}. Greedy gives {_clue_name(greedy)}. {_safety(searched, greedy)}</p>
     {_board(turn_board)}
     {_legend()}
-    {_pair(searched, greedy)}
+    {_pair(searched, greedy, WEIGHT_CAP)}
     <div class="stats">
       <div><b>{report.greedy_hits_assassin_searched_does_not} / {turns}</b><span>greedy touches the assassin and search does not</span></div>
       <div><b>{report.searched_covers_at_least_two} / {turns}</b><span>search still covers at least two friendly words</span></div>
@@ -426,12 +431,12 @@ def render(graph, report, turn_board, searched, greedy, hand_board, hand_searche
 </div>
 <div class="bottom">
   {_seed_table(report)}
-  <p class="note">Assassin is whether that clue is adjacent to the assassin. The twenty searched scans take {total:.0f} ms. The counts above use assassin factor {format_number(ASSASSIN_FACTOR)}.</p>
-  <h2>Assassin factor</h2>
-  <p>Enemy and neutral factors stay at {format_number(ENEMY_FACTOR)} and {format_number(NEUTRAL_FACTOR)}. Only the assassin factor changes. A factor above 3 makes one assassin edge outweigh three friendly edges of the same weight.</p>
+  <p class="note">Assassin is whether that clue is adjacent to the assassin. The twenty searched scans take {total:.0f} ms. The counts above use assassin factor {format_number(ASSASSIN_FACTOR)}. Each edge contributes at most {format_number(WEIGHT_CAP)}.</p>
+  <h2>Non-friendly factor</h2>
+  <p>One multiplier x prices every non-friendly edge. A neutral edge costs {NEUTRAL_RATIO}x, an enemy costs {ENEMY_RATIO}x, and the assassin costs {ASSASSIN_RATIO}x. The first row uses x = {format_factor(factors[0].factor)}, so those costs are {format_number(factors[0].factor * NEUTRAL_RATIO)}, {format_number(factors[0].factor * ENEMY_RATIO)}, and {format_number(factors[0].factor * ASSASSIN_RATIO)}. The twenty-board scan uses {format_number(NEUTRAL_FACTOR)}, {format_number(ENEMY_FACTOR)}, and {format_number(ASSASSIN_FACTOR)}. Each following row halves x. Greedy penalties stay zero, so its hit counts do not change.</p>
   {_factor_table(factors)}
   <h2>Discussion</h2>
-  <p>On these twenty boards, with assassin factor {format_number(ASSASSIN_FACTOR)}, the greedy clue touches the assassin and the searched clue does not on {report.greedy_hits_assassin_searched_does_not} boards. The searched clue covers at least two friendly words on {report.searched_covers_at_least_two} boards. The factor table is how those two counts move when the assassin edge is priced differently. The eight-word board is the one whose scores are checked by hand. At this size the exhaustive scan is the right algorithm. A neural clue giver, a guesser, and a full game over many turns stay out of scope.</p>
+  <p>On these twenty boards, with assassin factor {format_number(ASSASSIN_FACTOR)} and each edge capped at {format_number(WEIGHT_CAP)}, the greedy clue touches the assassin and the searched clue does not on {report.greedy_hits_assassin_searched_does_not} boards. The searched clue covers at least two friendly words on {report.searched_covers_at_least_two} boards. {_factor_story(factors)} The eight-word board is the one whose scores are checked by hand. At this size the exhaustive scan is the right algorithm. A neural clue giver, a guesser, and a full game over many turns stay out of scope.</p>
   <h2>References</h2>
   <ol class="refs">
     <li>Chvátil, V. <em>Codenames.</em> Czech Games Edition, 2015.</li>
@@ -486,27 +491,31 @@ def _legend() -> str:
     return '<p class="key">' + "".join(parts) + "</p>"
 
 
-def _pair(searched: ScoredClue | None, greedy: ScoredClue | None) -> str:
+def _pair(
+    searched: ScoredClue | None,
+    greedy: ScoredClue | None,
+    weight_cap: float | None = None,
+) -> str:
     return (
         '<div class="pair">'
-        + _clue_card("Searched", searched)
-        + _clue_card("Greedy", greedy)
+        + _clue_card("Searched", searched, weight_cap)
+        + _clue_card("Greedy", greedy, weight_cap)
         + "</div>"
     )
 
 
-def _clue_card(title: str, clue: ScoredClue | None) -> str:
+def _clue_card(title: str, clue: ScoredClue | None, weight_cap: float | None = None) -> str:
     if clue is None:
         return f"<div><h3>{_escape(title)}</h3><p>No legal clue.</p></div>"
     return (
         f"<div><h3>{_escape(title)}</h3>"
         f'<p class="clue">{_escape(clue.word)} {clue.k}</p>'
         f'<p class="arith">{_escape(clue.arithmetic())}</p>'
-        f"{_links(clue)}</div>"
+        f"{_links(clue, weight_cap)}</div>"
     )
 
 
-def _links(clue: ScoredClue) -> str:
+def _links(clue: ScoredClue, weight_cap: float | None = None) -> str:
     items = []
     for role in ROLES:
         links = clue.links_for(role)
@@ -514,7 +523,12 @@ def _links(clue: ScoredClue) -> str:
             parts = []
             for link in links:
                 star = "*" if link.word in clue.counted_friendly else ""
-                parts.append(f"{_escape(link.word)} ({format_number(link.weight)}{star})")
+                used = scoring_weight(link.weight, weight_cap)
+                if weight_cap is not None and link.weight > weight_cap:
+                    shown = f"{format_number(used)} from {format_number(link.weight)}"
+                else:
+                    shown = format_number(link.weight)
+                parts.append(f"{_escape(link.word)} ({shown}{star})")
             body = ", ".join(parts)
         else:
             body = "—"
@@ -551,21 +565,46 @@ def _factor_table(rows) -> str:
     for row in rows:
         body.append(
             "<tr>"
-            f'<td class="num">{format_number(row.assassin_factor)}</td>'
-            f'<td class="num">{row.avoids_assassin} / {row.boards}</td>'
-            f'<td class="num">{row.covers_at_least_two} / {row.boards}</td>'
+            f'<td class="num">{format_factor(row.factor)}</td>'
+            f'<td class="num">{row.greedy_assassin} / {row.boards}</td>'
+            f'<td class="num">{row.optimal_assassin} / {row.boards}</td>'
+            f'<td class="num">{row.greedy_enemy} / {row.boards}</td>'
+            f'<td class="num">{row.optimal_enemy} / {row.boards}</td>'
+            f'<td class="num">{row.greedy_neutral} / {row.boards}</td>'
+            f'<td class="num">{row.optimal_neutral} / {row.boards}</td>'
+            f'<td class="num">{row.mean_k_optimal:.2f} / {row.mean_k_greedy:.2f}</td>'
             f'<td class="num">{row.differs_from_greedy} / {row.boards}</td>'
             "</tr>"
         )
     return (
-        '<div class="table-wrap"><table class="seeds"><thead><tr>'
-        '<th class="num">factor</th>'
-        '<th class="num">greedy hits assassin, search does not</th>'
-        '<th class="num">search covers at least two</th>'
-        '<th class="num">clue differs from greedy</th>'
+        '<div class="table-wrap"><table class="seeds factors"><thead><tr>'
+        '<th class="num">x</th>'
+        '<th class="num">greedy assassin</th>'
+        '<th class="num">optimal assassin</th>'
+        '<th class="num">greedy enemy</th>'
+        '<th class="num">optimal enemy</th>'
+        '<th class="num">greedy neutral</th>'
+        '<th class="num">optimal neutral</th>'
+        '<th class="num">mean k, optimal / greedy</th>'
+        '<th class="num">differs</th>'
         "</tr></thead><tbody>"
         + "".join(body)
         + "</tbody></table></div>"
+    )
+
+
+def _factor_story(rows) -> str:
+    first, last = rows[0], rows[-1]
+    return (
+        f"As x falls from {format_factor(first.factor)} to {format_factor(last.factor)}, "
+        f"the optimal clue differs from the greedy clue on {first.differs_from_greedy} boards, "
+        f"then on {last.differs_from_greedy}. "
+        f"Assassin hits move from {first.optimal_assassin} to {last.optimal_assassin}, "
+        f"enemy hits from {first.optimal_enemy} to {last.optimal_enemy}, "
+        f"and neutral hits from {first.optimal_neutral} to {last.optimal_neutral}. "
+        f"Its mean count moves from {first.mean_k_optimal:.2f} "
+        f"to {last.mean_k_optimal:.2f}, "
+        f"toward the greedy mean of {last.mean_k_greedy:.2f}."
     )
 
 

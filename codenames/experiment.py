@@ -8,14 +8,15 @@ from dataclasses import dataclass
 from codenames.board import ASSASSIN, ENEMY, FRIENDLY, NEUTRAL, make_board
 from codenames.graph import WordGraph
 from codenames.score import (
-    ASSASSIN_FACTORS,
-    ENEMY_FACTOR,
+    ASSASSIN_RATIO,
+    ENEMY_RATIO,
     GREEDY_PENALTIES,
-    NEUTRAL_FACTOR,
+    NON_FRIENDLY_FACTORS,
     SEARCH_PENALTIES,
     Penalties,
+    format_factor,
     format_number,
-    penalties_for,
+    non_friendly_penalties,
 )
 from codenames.search import ScoredClue, scoring_weight, search_clues
 
@@ -30,10 +31,14 @@ class TurnRecord:
     greedy_k: int | None
     greedy_friendly: int
     greedy_touches_assassin: bool
+    greedy_touches_enemy: bool
+    greedy_touches_neutral: bool
     searched_clue: str | None
     searched_k: int | None
     searched_friendly: int
     searched_touches_assassin: bool
+    searched_touches_enemy: bool
+    searched_touches_neutral: bool
     legal_count: int
     searched_seconds: float
     greedy_seconds: float
@@ -42,6 +47,7 @@ class TurnRecord:
 @dataclass(frozen=True)
 class ExperimentReport:
     turns: tuple[TurnRecord, ...]
+    weight_cap: float | None = None
 
     @property
     def greedy_hits_assassin_searched_does_not(self) -> int:
@@ -65,12 +71,15 @@ def run_experiment(
     graph: WordGraph,
     seeds: Iterable[int] = range(20),
     penalties: Penalties = SEARCH_PENALTIES,
+    weight_cap: float | None = None,
 ) -> ExperimentReport:
+    """Score each seed. ``weight_cap`` limits one edge in the friendly sum and in each penalty."""
+
     turns: list[TurnRecord] = []
     for seed in seeds:
         board = make_board(graph, seed)
-        searched = search_clues(graph, board, penalties)
-        greedy = search_clues(graph, board, GREEDY_PENALTIES)
+        searched = search_clues(graph, board, penalties, weight_cap)
+        greedy = search_clues(graph, board, GREEDY_PENALTIES, weight_cap)
         if searched.legal_count != greedy.legal_count:
             raise RuntimeError(f"seed {seed}: penalties changed which clues are legal")
         turns.append(
@@ -80,52 +89,74 @@ def run_experiment(
                 greedy_k=None if greedy.clue is None else greedy.clue.k,
                 greedy_friendly=0 if greedy.clue is None else greedy.clue.k,
                 greedy_touches_assassin=bool(greedy.clue and greedy.clue.touches_assassin),
+                greedy_touches_enemy=_touches(greedy.clue, ENEMY),
+                greedy_touches_neutral=_touches(greedy.clue, NEUTRAL),
                 searched_clue=None if searched.clue is None else searched.clue.word,
                 searched_k=None if searched.clue is None else searched.clue.k,
                 searched_friendly=0 if searched.clue is None else searched.clue.k,
                 searched_touches_assassin=bool(searched.clue and searched.clue.touches_assassin),
+                searched_touches_enemy=_touches(searched.clue, ENEMY),
+                searched_touches_neutral=_touches(searched.clue, NEUTRAL),
                 legal_count=searched.legal_count,
                 searched_seconds=searched.seconds,
                 greedy_seconds=greedy.seconds,
             )
         )
-    return ExperimentReport(tuple(turns))
+    return ExperimentReport(tuple(turns), weight_cap=weight_cap)
 
 
 @dataclass(frozen=True)
 class FactorRecord:
-    """One assassin factor on the same boards. Enemy and neutral factors stay fixed."""
+    """One non-friendly multiplier. Neutral costs x, enemy 2x, assassin 10x."""
 
-    assassin_factor: float
-    avoids_assassin: int
-    covers_at_least_two: int
+    factor: float
+    greedy_assassin: int
+    optimal_assassin: int
+    greedy_enemy: int
+    optimal_enemy: int
+    greedy_neutral: int
+    optimal_neutral: int
+    mean_k_greedy: float
+    mean_k_optimal: float
     differs_from_greedy: int
     boards: int
 
 
 def run_factor_analysis(
     graph: WordGraph,
-    factors: Iterable[float] = ASSASSIN_FACTORS,
+    factors: Iterable[float] = NON_FRIENDLY_FACTORS,
     seeds: Iterable[int] = range(20),
+    weight_cap: float | None = None,
 ) -> tuple[FactorRecord, ...]:
-    """Rescore the boards at each assassin factor."""
+    """Rescore the boards at each non-friendly multiplier.
+
+    ``weight_cap`` is the same cap as the main scan. Greedy penalties stay zero,
+    so its hit counts do not change with the multiplier.
+    """
 
     seed_list = tuple(seeds)
     rows: list[FactorRecord] = []
     for factor in factors:
-        report = run_experiment(graph, seed_list, penalties_for(factor))
+        report = run_experiment(graph, seed_list, non_friendly_penalties(factor), weight_cap)
+        turns = report.turns
         differs = sum(
             1
-            for turn in report.turns
+            for turn in turns
             if (turn.searched_clue, turn.searched_k) != (turn.greedy_clue, turn.greedy_k)
         )
         rows.append(
             FactorRecord(
-                assassin_factor=float(factor),
-                avoids_assassin=report.greedy_hits_assassin_searched_does_not,
-                covers_at_least_two=report.searched_covers_at_least_two,
+                factor=float(factor),
+                greedy_assassin=_count(turns, "greedy_touches_assassin"),
+                optimal_assassin=_count(turns, "searched_touches_assassin"),
+                greedy_enemy=_count(turns, "greedy_touches_enemy"),
+                optimal_enemy=_count(turns, "searched_touches_enemy"),
+                greedy_neutral=_count(turns, "greedy_touches_neutral"),
+                optimal_neutral=_count(turns, "searched_touches_neutral"),
+                mean_k_greedy=_mean_k(turns, "greedy_k"),
+                mean_k_optimal=_mean_k(turns, "searched_k"),
                 differs_from_greedy=differs,
-                boards=len(report.turns),
+                boards=len(turns),
             )
         )
     return tuple(rows)
@@ -133,19 +164,26 @@ def run_factor_analysis(
 
 def format_factor_analysis(rows: Iterable[FactorRecord]) -> str:
     header = (
-        f"{'factor':>6}  {'avoids assassin':>16}  {'covers at least 2':>18}  {'differs':>7}"
+        f"{'x':>8}  {'assassin':^13}  {'enemy':^13}  {'neutral':^13}  "
+        f"{'mean k':^13}  {'differs':>7}"
+    )
+    sub = (
+        f"{'':>8}  {'greedy':>6} {'optimal':>6}  {'greedy':>6} {'optimal':>6}  "
+        f"{'greedy':>6} {'optimal':>6}  {'greedy':>6} {'optimal':>6}"
     )
     lines = [
-        f"Enemy factor {format_number(ENEMY_FACTOR)}, neutral factor {format_number(NEUTRAL_FACTOR)}. "
-        "Only the assassin factor changes.",
+        f"Neutral costs x, enemy costs {ENEMY_RATIO}x, assassin costs {ASSASSIN_RATIO}x. Each row halves x.",
         header,
+        sub,
     ]
     for row in rows:
         lines.append(
-            f"{format_number(row.assassin_factor):>6}  "
-            f"{row.avoids_assassin:>7} / {row.boards:<7}  "
-            f"{row.covers_at_least_two:>9} / {row.boards:<7}  "
-            f"{row.differs_from_greedy:>3} / {row.boards}"
+            f"{format_factor(row.factor):>8}  "
+            f"{_pair(row.greedy_assassin, row.boards):>6} {_pair(row.optimal_assassin, row.boards):>6}  "
+            f"{_pair(row.greedy_enemy, row.boards):>6} {_pair(row.optimal_enemy, row.boards):>6}  "
+            f"{_pair(row.greedy_neutral, row.boards):>6} {_pair(row.optimal_neutral, row.boards):>6}  "
+            f"{row.mean_k_greedy:>6.2f} {row.mean_k_optimal:>6.2f}  "
+            f"{_pair(row.differs_from_greedy, row.boards):>7}"
         )
     return "\n".join(lines)
 
@@ -155,7 +193,10 @@ def format_summary(report: ExperimentReport) -> str:
         f"{'seed':>4}  {'searched':<16} {'k':>2}  {'assassin':<8}  "
         f"{'greedy':<16} {'k':>2}  {'assassin':<8}  {'legal':>5}  {'ms':>8}"
     )
-    lines = [header]
+    lines = []
+    if report.weight_cap is not None:
+        lines.append(f"Each edge contributes at most {format_number(report.weight_cap)}.")
+    lines.append(header)
     for turn in report.turns:
         lines.append(
             f"{turn.seed:>4}  {_cell(turn.searched_clue):<16} {_k(turn.searched_k):>2}  "
@@ -292,6 +333,25 @@ def _role_links(clue: ScoredClue, role: str, weight_cap: float | None) -> str:
             shown = format_number(link.weight)
         parts.append(f"{link.word} ({shown}{mark})")
     return ", ".join(parts)
+
+
+def _touches(clue: ScoredClue | None, role: str) -> bool:
+    return bool(clue and clue.links_for(role))
+
+
+def _count(turns: tuple[TurnRecord, ...], name: str) -> int:
+    return sum(1 for turn in turns if getattr(turn, name))
+
+
+def _mean_k(turns: tuple[TurnRecord, ...], name: str) -> float:
+    values = [getattr(turn, name) for turn in turns if getattr(turn, name) is not None]
+    if not values:
+        return 0.0
+    return sum(values) / len(values)
+
+
+def _pair(count: int, boards: int) -> str:
+    return f"{count}/{boards}"
 
 
 def _cell(word: str | None) -> str:
