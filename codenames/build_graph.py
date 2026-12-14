@@ -201,10 +201,16 @@ def edges_from_choice(lexemes, chosen, relations, cache, wordnet) -> list[Edge]:
 
 def validate_play_graph(graph: WordGraph) -> None:
     problems = []
-    isolates = [word for word in graph.words() if not graph.neighbors(word)]
+    isolates = [
+        word
+        for word in graph.words()
+        if graph.node(word).in_lexicon and not graph.neighbors(word)
+    ]
     if isolates:
         problems.append("isolated nodes: " + ", ".join(isolates))
     for theme in graph.themes():
+        if theme == "bridge":
+            continue
         members = set(graph.words_in_theme(theme))
         internal = [edge for edge in graph.edges() if edge.source in members and edge.target in members]
         if not internal:

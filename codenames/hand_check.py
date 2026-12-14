@@ -6,60 +6,64 @@ from codenames.board import ASSASSIN, ENEMY, FRIENDLY, NEUTRAL, Board
 from codenames.graph import Edge, Node, WordGraph
 
 # Board words and the three clues that are not on the board.
-# Weights are all 2 (a taxonomic Wordnet link).
+# Weights are all 2.
 #
-# loom touches koer, kass, hobune (friendly), hunt (enemy), madu (assassin).
-# lemmikloom touches koer, kass (friendly) only.
-# ilm touches vihm, lumi (neutral) only, so every k is illegal.
+# animal touches dog, cat, horse (friendly), wolf (enemy), snake (assassin).
+# pet touches dog, cat (friendly) only.
+# weather touches rain, snow (neutral) only, so every k is illegal.
 #
-# Searched penalties 10 / 2 / 1:
-#   loom k=1: 2 - 10 - 2 - 0 = -10
-#   loom k=2: 4 - 10 - 2 - 0 = -8
-#   loom k=3: 6 - 10 - 2 - 0 = -6
-#   lemmikloom k=1: 2 - 0 - 0 - 0 = 2
-#   lemmikloom k=2: 4 - 0 - 0 - 0 = 4
-# Greedy penalties are zero, so loom k=3 scores 6 and wins, still touching madu.
-# lemmikloom k=2 still beats its own k=1.
+# Every edge weighs 2, including wolf and snake. The optimal clue counts a
+# friendly word only when that edge is heavier than the heaviest enemy edge
+# and at least three times the heaviest assassin edge, so animal has no legal
+# k. pet touches neither. The baseline factors are 10, 2, and 1, so its scores are:
+#   pet k=1: 2 - 0 - 0 - 0 = 2
+#   pet k=2: 4 - 0 - 0 - 0 = 4
+# Greedy penalties are zero, so it still counts animal's three friendly words.
+# animal k=3 scores 6 and wins, still touching snake. The same arithmetic with
+# the penalties, kept for the hand check, would have been:
+#   animal k=1: 2 - 20 - 4 - 0 = -22
+#   animal k=2: 4 - 20 - 4 - 0 = -20
+#   animal k=3: 6 - 20 - 4 - 0 = -18
 
 
 def hand_check_graph() -> WordGraph:
     nodes = [
-        Node("loom", "loomad", "n", "loom.n.01", "elusolend"),
-        Node("lemmikloom", "loomad", "n", "lemmikloom.n.01", "kodus peetav"),
-        Node("ilm", "ilm", "n", "ilm.n.01", "atmosfäär"),
-        Node("koer", "loomad", "n", "koer.n.01", "haugub"),
-        Node("kass", "loomad", "n", "kass.n.01", "näugub"),
-        Node("hobune", "loomad", "n", "hobune.n.01", "kabjaline"),
-        Node("hunt", "loomad", "n", "hunt.n.01", "metsik"),
-        Node("sai", "toit", "n", "sai.n.01", "nisujahu"),
-        Node("vihm", "ilm", "n", "vihm.n.01", "sade"),
-        Node("lumi", "ilm", "n", "lumi.n.01", "sade"),
-        Node("madu", "loomad", "n", "madu.n.01", "roomaja"),
+        Node("animal", "animals", "n", "", "living being"),
+        Node("pet", "animals", "n", "", "kept at home"),
+        Node("weather", "weather", "n", "", "atmosphere"),
+        Node("dog", "animals", "n", "", "barks"),
+        Node("cat", "animals", "n", "", "meows"),
+        Node("horse", "animals", "n", "", "hoofed"),
+        Node("wolf", "animals", "n", "", "wild"),
+        Node("bread", "food", "n", "", "baked"),
+        Node("rain", "weather", "n", "", "falling water"),
+        Node("snow", "weather", "n", "", "winter"),
+        Node("snake", "animals", "n", "", "reptile"),
     ]
     edges = [
-        Edge("loom", "koer", 2, "hypernym", "loom.n.01", "koer.n.01"),
-        Edge("loom", "kass", 2, "hypernym", "loom.n.01", "kass.n.01"),
-        Edge("loom", "hobune", 2, "hypernym", "loom.n.01", "hobune.n.01"),
-        Edge("loom", "hunt", 2, "hypernym", "loom.n.01", "hunt.n.01"),
-        Edge("loom", "madu", 2, "hypernym", "loom.n.01", "madu.n.01"),
-        Edge("lemmikloom", "koer", 2, "hypernym", "lemmikloom.n.01", "koer.n.01"),
-        Edge("lemmikloom", "kass", 2, "hypernym", "lemmikloom.n.01", "kass.n.01"),
-        Edge("ilm", "vihm", 2, "hypernym", "ilm.n.01", "vihm.n.01"),
-        Edge("ilm", "lumi", 2, "hypernym", "ilm.n.01", "lumi.n.01"),
+        Edge("animal", "dog", 2, "IsA"),
+        Edge("animal", "cat", 2, "IsA"),
+        Edge("animal", "horse", 2, "IsA"),
+        Edge("animal", "wolf", 2, "IsA"),
+        Edge("animal", "snake", 2, "IsA"),
+        Edge("pet", "dog", 2, "IsA"),
+        Edge("pet", "cat", 2, "IsA"),
+        Edge("weather", "rain", 2, "IsA"),
+        Edge("weather", "snow", 2, "IsA"),
     ]
     return WordGraph(nodes, edges)
 
 
 def hand_check_board() -> Board:
-    words = ("koer", "kass", "hobune", "hunt", "sai", "vihm", "lumi", "madu")
+    words = ("dog", "cat", "horse", "wolf", "bread", "rain", "snow", "snake")
     roles = {
-        "koer": FRIENDLY,
-        "kass": FRIENDLY,
-        "hobune": FRIENDLY,
-        "hunt": ENEMY,
-        "sai": ENEMY,
-        "vihm": NEUTRAL,
-        "lumi": NEUTRAL,
-        "madu": ASSASSIN,
+        "dog": FRIENDLY,
+        "cat": FRIENDLY,
+        "horse": FRIENDLY,
+        "wolf": ENEMY,
+        "bread": ENEMY,
+        "rain": NEUTRAL,
+        "snow": NEUTRAL,
+        "snake": ASSASSIN,
     }
     return Board(words=words, roles=roles, seed=0)

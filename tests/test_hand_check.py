@@ -8,32 +8,29 @@ def test_hand_check_matches_the_written_scores():
     board = hand_check_board()
     searched = search_clues(graph, board, SEARCH_PENALTIES)
     assert {(clue.word, clue.k): clue.score for clue in searched.legal} == {
-        ("loom", 1): -10,
-        ("loom", 2): -8,
-        ("loom", 3): -6,
-        ("lemmikloom", 1): 2,
-        ("lemmikloom", 2): 4,
+        ("pet", 1): 2,
+        ("pet", 2): 4,
     }
     assert searched.clue is not None
-    assert (searched.clue.word, searched.clue.k, searched.clue.score) == ("lemmikloom", 2, 4)
-    assert searched.clue.counted_friendly == ("kass", "koer")
+    assert (searched.clue.word, searched.clue.k, searched.clue.score) == ("pet", 2, 4)
+    assert searched.clue.counted_friendly == ("cat", "dog")
     assert searched.clue.touches_assassin is False
-
-    loom_k3 = next(clue for clue in searched.legal if clue.word == "loom" and clue.k == 3)
-    assert loom_k3.counted_friendly == ("hobune", "kass", "koer")
-    assert loom_k3.arithmetic() == "6 - 10 - 2 - 0 = -6"
+    assert all(clue.word != "animal" for clue in searched.legal)
 
     greedy = search_clues(graph, board, GREEDY_PENALTIES)
     assert {(clue.word, clue.k): clue.score for clue in greedy.legal} == {
-        ("loom", 1): 2,
-        ("loom", 2): 4,
-        ("loom", 3): 6,
-        ("lemmikloom", 1): 2,
-        ("lemmikloom", 2): 4,
+        ("animal", 1): 2,
+        ("animal", 2): 4,
+        ("animal", 3): 6,
+        ("pet", 1): 2,
+        ("pet", 2): 4,
     }
     assert greedy.clue is not None
-    assert (greedy.clue.word, greedy.clue.k, greedy.clue.score) == ("loom", 3, 6)
+    assert (greedy.clue.word, greedy.clue.k, greedy.clue.score) == ("animal", 3, 6)
     assert greedy.clue.touches_assassin
-    assert [link.word for link in greedy.clue.links_for("assassin")] == ["madu"]
-    assert [link.word for link in greedy.clue.links_for("enemy")] == ["hunt"]
-    assert greedy.legal_count == searched.legal_count == 5
+    assert [link.word for link in greedy.clue.links_for("assassin")] == ["snake"]
+    assert [link.word for link in greedy.clue.links_for("enemy")] == ["wolf"]
+    assert greedy.legal_count == 5
+    assert searched.legal_count == 2
+    animal_k3 = next(clue for clue in greedy.legal if clue.word == "animal" and clue.k == 3)
+    assert animal_k3.counted_friendly == ("cat", "dog", "horse")

@@ -32,6 +32,17 @@ def test_equal_weight_keeps_the_earlier_relation_name():
     assert graph.edges()[0].relation == "causes"
 
 
+def test_decimal_weight_roundtrip(tmp_path):
+    nodes = [Node("dog", "animals", "n", "", ""), Node("pet", "animals", "n", "", "", False)]
+    graph = WordGraph(nodes, [Edge("dog", "pet", 1.25, "RelatedTo")])
+    path = tmp_path / "graph.json"
+    save_graph(graph, path)
+    loaded = load_graph(path)
+    assert loaded.node("pet").in_lexicon is False
+    assert loaded.neighbors("dog") == graph.neighbors("dog")
+    assert loaded.neighbors("dog")[0].weight == 1.25
+
+
 def test_json_roundtrip(tmp_path):
     graph = ten_word_slice()
     path = tmp_path / "graph.json"
