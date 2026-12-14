@@ -1,20 +1,47 @@
 """Local, stateless one-turn game. Start with python -m web.server."""
 import argparse
 import json
+from collections import Counter
 from dataclasses import asdict
+from functools import lru_cache
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from mimetypes import guess_type
 from pathlib import Path
 from statistics import median
 
 from codenames.board import FRIENDLY, make_board
-from codenames.experiment import MOST_CONNECTED_TEN
-from codenames.graph import estonian_graph_path, load_graph
+from codenames.experiment import MOST_CONNECTED_SEVEN, MOST_CONNECTED_TEN
+from codenames.build_conceptnet import EXTRA_FLOOR, PLAY_FLOOR, trim_extra_nodes
+from codenames.graph import conceptnet_full_path, load_graph
 from codenames.score import GREEDY_PENALTIES, SEARCH_PENALTIES, WEIGHT_CAP, Penalties
 from codenames.search import ranking_key, search_clues
 
 STATIC = Path(__file__).parent / "static"
-GRAPHS = {"et": load_graph(estonian_graph_path()), "en": load_graph()}
+GRAPHS = {"en": load_graph()}
+FULL = load_graph(conceptnet_full_path())
+BOARD_POOLS = {70: MOST_CONNECTED_SEVEN, 100: MOST_CONNECTED_TEN, 140: None}
+BASE = tuple(w for w in FULL.words() if FULL.node(w).in_lexicon)
+
+
+# An extra passes exactly when its nth strongest link reaches the floor.
+# Send a histogram so the slider can preview counts without rebuilding graphs.
+LINK_COUNTS = range(2, 6)
+EXTRA_LINKS = [FULL.neighbors(w) for w in FULL.words() if not FULL.node(w).in_lexicon]
+HISTOGRAMS = {
+    n: sorted(Counter(edges[n - 1].weight for edges in EXTRA_LINKS if len(edges) >= n).items())
+    for n in LINK_COUNTS
+}
+
+
+@lru_cache(maxsize=8)
+def english_graph(floor, links=2):
+    if links == 2 and floor == PLAY_FLOOR:
+        return GRAPHS["en"]
+    if links == 2 and floor == EXTRA_FLOOR:
+        return FULL
+    return trim_extra_nodes(FULL, floor, links)
+
+
 LIMITS = {"assassin": 20, "enemy": 10, "neutral": 10}
 
 
@@ -25,15 +52,20 @@ def valid_number(value, maximum):
 def turn(request):
     if not isinstance(request, dict) or not valid_number(request.get("seed"), 999999):
         raise ValueError("Choose a board number from 0 to 999999.")
-    language = request.get("lang", "et")
-    if language not in ("et", "en"):
-        raise ValueError("Choose Estonian or English.")
-    graph = GRAPHS[language]
-    estonian = language == "et"
-    if estonian:
-        board = make_board(graph, request["seed"], estonian=True)
-    else:
-        board = make_board(graph, request["seed"], themes=MOST_CONNECTED_TEN, even=False)
+    if request.get("lang", "en") != "en":
+        raise ValueError("Only English ConceptNet is available.")
+    floor = request.get("floor", PLAY_FLOOR)
+    links = request.get("links", 2)
+    pool = request.get("pool", 100)
+    if type(floor) not in (int, float) or not EXTRA_FLOOR <= floor <= 11:
+        raise ValueError("Choose a minimum weight from 1 to 11.")
+    if type(links) is not int or links not in LINK_COUNTS:
+        raise ValueError("Choose 2 to 5 links.")
+    if type(pool) is not int or pool not in BOARD_POOLS:
+        raise ValueError("Choose a board pool of 70, 100 or 140 words.")
+    graph = english_graph(floor, links)
+    # Keep the deal independent of how many extra clues are available.
+    board = make_board(GRAPHS["en"], request["seed"], themes=BOARD_POOLS[pool], even=False)
 
     strategy = request.get("strategy", "balanced")
     if strategy not in ("greedy", "balanced", "strict"):
@@ -41,7 +73,7 @@ def turn(request):
 
     def scan(name, penalties, reverse=True):
         return search_clues(graph, board, GREEDY_PENALTIES if name == "greedy" else penalties,
-                            None if estonian else WEIGHT_CAP, estonian=estonian,
+                            WEIGHT_CAP,
                             strict=name == "strict", reverse=reverse)
 
     original = scan(strategy, SEARCH_PENALTIES).clue
@@ -72,7 +104,7 @@ def turn(request):
                 timings[reverse].append(runs[reverse].seconds * 1000)
         if runs[False].legal != runs[True].legal:
             raise RuntimeError("Search methods returned different legal pairs")
-        ranked = sorted(runs[True].legal, key=lambda c: ranking_key(c, estonian))
+        ranked = sorted(runs[True].legal, key=ranking_key)
         # Show the best count for each distinct clue word.
         unique = {}
         for clue in ranked:
@@ -113,6 +145,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split("?")[0]
+        if path == "/api/vocabulary":
+            data = dict(base=len(BASE), histograms=HISTOGRAMS)
+            return self.send_data(200, "application/json", json.dumps(data).encode())
         file = (STATIC / ("index.html" if path == "/" else path[1:])).resolve()
         if not file.is_relative_to(STATIC.resolve()) or not file.is_file():
             return self.send_error(404)

@@ -202,8 +202,8 @@ def _assemble(
     return WordGraph(nodes, lexicon_edges + extra_edges)
 
 
-def trim_extra_nodes(graph: WordGraph, floor: float = PLAY_FLOOR) -> WordGraph:
-    """Drop an extra word unless two of its edges weigh at least ``floor``.
+def trim_extra_nodes(graph: WordGraph, floor: float = PLAY_FLOOR, min_links: int = 2) -> WordGraph:
+    """Drop an extra word unless at least ``min_links`` edges weigh at least ``floor``.
 
     Every lexicon word stays. Edges among the remaining words stay, including
     edges lighter than the floor.
@@ -217,7 +217,7 @@ def trim_extra_nodes(graph: WordGraph, floor: float = PLAY_FLOOR) -> WordGraph:
     nodes = [
         graph.node(word)
         for word in graph.words()
-        if graph.node(word).in_lexicon or strong.get(word, 0) >= 2
+        if graph.node(word).in_lexicon or strong.get(word, 0) >= min_links
     ]
     kept = {node.word for node in nodes}
     edges = [edge for edge in graph.edges() if edge.source in kept and edge.target in kept]

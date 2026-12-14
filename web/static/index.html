@@ -2,15 +2,11 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sõnaseos · Estonian &amp; English clue game</title>
+<title>Sõnaseos · English clue game</title>
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" href="/spy.svg">
 <header>
   <div class="brand"><svg viewBox="0 0 56 40" aria-hidden="true"><path d="M3 9Q14 2 28 9Q42 2 53 9L50 24Q44 40 28 28Q12 40 6 24Z" fill="#192d29"/><path d="M11 14L24 19Q13 29 11 14M45 14L32 19Q43 29 45 14" fill="#ffda59"/></svg>Sõnaseos</div>
-  <div id="languages" role="group" aria-label="Board language">
-    <button data-lang="et" aria-pressed="true">Eesti <span>Wordnet</span></button>
-    <button data-lang="en" aria-pressed="false">English <span>ConceptNet</span></button>
-  </div>
   <button id="help"><b>?</b> How to play</button>
   <button id="next"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.1M16 8h.1M12 12h.1M8 16h.1M16 16h.1" stroke-width="3"/></svg>New board</button>
 </header>
@@ -18,7 +14,7 @@
   <div id="error" role="alert" hidden></div>
   <section id="ticket">
     <img src="/spy.svg" alt="">
-    <div class="clue"><small id="clue-label">Your clue</small><h1><span id="word" lang="et">…</span> <span id="count"></span></h1></div>
+    <div class="clue"><small id="clue-label">Your clue</small><h1><span id="word">…</span> <span id="count"></span></h1></div>
     <div id="action">
       <div id="progress" aria-live="polite"></div>
       <button id="confirm" disabled>Confirm guesses <span>→</span></button>
@@ -27,9 +23,10 @@
   <div class="toolbar">
     <div id="strategies" role="group" aria-label="Clue strategy"></div>
     <h2 hidden id="prompt">Find the related words</h2>
+    <button id="vocab" hidden aria-haspopup="dialog">Vocabulary</button>
     <button id="seed" title="Choose board number"></button>
   </div>
-  <section id="board" aria-label="Word cards" lang="et"></section>
+  <section id="board" aria-label="Word cards"></section>
   <div id="legend" hidden>★ Intended target <span class="friendly">✓ Friendly</span><span class="enemy">× Enemy</span><span class="neutral">– Neutral</span><span class="assassin">☠ Assassin</span></div>
   <section id="lab" hidden>
     <div class="toolbar"><h2>Clue lab</h2><span id="stats"></span></div>
@@ -47,7 +44,7 @@
         <div id="ranking"></div>
         <div class="toolbar"><h3>Penalties</h3><button id="reset">Reset</button></div>
         <div id="sliders"></div>
-        <p id="penalty-note">Points deducted per linked card. Greedy ignores all penalties.</p>
+        <p id="penalty-note">Multipliers apply to link weights capped at 5. Unless all sliders are zero, targets must outweigh every enemy link and reach 3× the assassin link using raw weights.</p>
       </section>
     </div>
     <section class="benchmark">
@@ -61,6 +58,39 @@
     </section>
   </section>
 </main>
+<dialog id="vocab-dialog" aria-labelledby="vocab-title">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <h2 id="vocab-title">English vocabulary</h2>
+  <form id="vocab-form">
+    <label for="pool">Board word pool</label>
+    <select id="pool">
+      <option value="70">70 words · 7 themes</option>
+      <option value="100">100 words · 10 themes (default)</option>
+      <option value="140">140 words · all 14 themes</option>
+    </select>
+    <p>Each board still has 25 cards. Changing the pool deals a different board.</p>
+    <label for="links">Minimum links per extra clue</label>
+    <select id="links">
+      <option value="2">2 base words</option>
+      <option value="3">3 base words</option>
+      <option value="4">4 base words</option>
+      <option value="5">5 base words</option>
+    </select>
+    <label for="floor">Minimum weight per link</label>
+    <div class="size-row">
+      <input id="floor-range" aria-label="Minimum weight slider" type="range" min="1" max="11" step="0.1">
+      <input id="floor" type="number" min="1" max="11" step="any" required>
+    </div>
+    <div id="presets">
+      <button type="button" data-floor="1">Expanded</button>
+      <button type="button" data-floor="2">Standard</button>
+      <button type="button" data-floor="3">Selective</button>
+    </div>
+    <output id="breakdown" aria-live="polite"></output>
+    <p>Links count across all 140 base words. Qualifying clues keep their weaker links too. Changing the clue rules keeps the cards and restarts the turn.</p>
+    <button id="apply-vocab">Apply settings</button>
+  </form>
+</dialog>
 <dialog id="rules">
   <form method="dialog"><button aria-label="Close">×</button></form>
   <h2>How to play</h2>
@@ -70,13 +100,13 @@
   <li>Choose related words. Tap again to undo, then confirm the whole set.</li>
   <li>Every friendly card counts. Find all friendly picks to win. The assassin ends the turn with a loss.</li></ol>
   <p>After the reveal, compare three strategies and try changing the penalties. Stars mark the original algorithm’s intended words.</p>
-  <p>Switching language starts a new turn with the same board number. Try Eesti #904 or English #23 to see an assassin connection.</p>
+  <p>Try board #23 to see an assassin connection.</p>
 </dialog>
 <dialog id="chooser">
   <form method="dialog"><button aria-label="Close">×</button></form>
   <h2>Choose a board</h2>
   <form id="jump"><label>Board number<input type="number" min="0" max="999999" required></label><button>Play</button></form>
-  <p>Try Eesti #904 or English #23 for an assassin connection.</p>
+  <p>Try board #23 for an assassin connection.</p>
 </dialog>
 <script type="module" src="/game.js"></script>
 </html>

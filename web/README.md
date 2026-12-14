@@ -1,6 +1,6 @@
 # Sõnaseos web app
 
-Play one turn with an Estonian clue, then explore how the Python engine chose it.
+Play one turn with an English ConceptNet clue, then explore how the Python engine chose it.
 
 ## Run locally
 
@@ -29,10 +29,10 @@ check that your current directory contains both `web/` and `codenames/`.
 
 ## Try the penalty sliders
 
-1. Open [board 904](http://127.0.0.1:8000/?seed=904) or click the board number and enter 904.
+1. Open [board 23](http://127.0.0.1:8000/?seed=23) or click the board number and enter 23.
 2. Select the number of cards shown next to the clue and confirm your guesses.
 3. Click **Explore clues**. Select **Greedy** or **Balanced** and click a word in the graph to inspect its relationship to the clue.
-4. Lower **Assassin** from 10 to 0. The penalized choice changes from **giid · 1** to **pilet · 2**. Select **Reset** to restore the defaults.
+4. Set all three sliders to zero. Balanced changes from **chicken · 2** to **food · 3**. Select **Reset** to restore the defaults.
 
 Sliders change the comparison after the turn. Your original clue, guesses
 and score stay fixed. Greedy always ignores penalties.
@@ -47,26 +47,14 @@ and score stay fixed. Greedy always ignores penalties.
 With the [development dependencies](../README.md#setup) installed, run
 `python -m pytest tests/test_web.py` from the repository root.
 
-## English boards
+## ConceptNet boards
 
-Choose **English · ConceptNet** in the header or open
-[English board 23](http://127.0.0.1:8000/?lang=en&seed=23).
-Switching modes starts a fresh turn with the same seed. The URL records
-both settings. Old links without a language still open Estonian boards.
+By default, the game draws 25 cards from ten themes. Links contribute at
+most 5 points each. With any nonzero penalty, Balanced targets must outweigh
+every enemy link and reach three times the assassin link using raw weights.
+Old game URLs ignore the language parameter and open ConceptNet boards.
 
-- **Eesti** uses the archived Estonian Wordnet graph with manual links,
-  the original balanced board generator and fixed deductions per linked card.
-- **English** uses the filtered ConceptNet graph and the notebook's random
-  draw from ten themes. Extra graph words can be clues but never cards.
-  Scores cap individual weights at 5. Select a link to see its raw weight.
-  With any nonzero penalty, a target's raw weight must exceed every enemy
-  link and be at least three times the assassin link. Set all sliders to
-  zero to match greedy. Try board 34 to see a filtered greedy choice.
-
-The two modes use different vocabularies, sampling and scoring rules.
-Identical seeds do not produce translated boards or a controlled comparison.
-
-## How many word pairs share a clue?
+## Historical comparison of the archived datasets
 
 [Estonian Wordnet](https://cl.ut.ee/ressursid/teksaurus/index-en.html)
 connects sets of synonyms through lexical and semantic relations.
@@ -107,8 +95,8 @@ for language, graph in [("et", load_graph(estonian_graph_path())), ("en", load_g
 
 Choose **Greedy**, **Balanced** (default), or **Strict margin** above the cards.
 Changing strategy resets the picks on the same board. Try
-[English 1042](http://127.0.0.1:8000/?lang=en&seed=1042&strategy=strict).
-Greedy maximises friendly strength. Balanced applies the language-specific
+[English 1042](http://127.0.0.1:8000/?seed=1042&strategy=strict).
+Greedy maximises friendly strength. Balanced applies the weighted
 penalties and eligibility rules. Strict margin also requires each counted
 target to outweigh every non-friendly card using raw weights, even with
 all sliders at zero.
@@ -123,3 +111,28 @@ attaches risk links from the remaining cards. The performance table compares
 this with a full scan under the selected strategy. Links visited count adjacency
 entries. The server checks equality of the complete legal lists and reports
 median search time over five runs per method, excluding rendering and HTTP.
+
+## Choose the English vocabulary
+
+Click **Vocabulary** above the board. The board pool offers 70, 100 (default)
+or 140 words across 7, 10 or 14 themes. You always play with 25 cards.
+Changing only the clue rules keeps the same cards and roles.
+
+An extra clue qualifies if at least **links** distinct base words connect to
+it with weight at least **floor** each. The preview counts all 140 base words
+plus qualifying extras. Ties enter together. Weak links on admitted words
+remain available to scoring, including links to dangerous cards.
+
+| Preset | Minimum links | Minimum weight | Graph words |
+| --- | ---: | ---: | ---: |
+| Expanded | 2 | 1 | 4,749 |
+| Standard (default) | 2 | 2 | 724 |
+| Selective | 2 | 3 | 313 |
+
+Choose 2–5 links and a weight of 1–11. The local extract already requires
+two links of weight at least 1. A weight of 11 leaves only the base words.
+Old size URLs map to the nearest attainable two-link count.
+
+Try [English 1056](http://127.0.0.1:8000/?seed=1056&floor=1&links=2&pool=100)
+with Balanced. Compare Expanded (dairy · 3) with Standard (eye · 2).
+The URL preserves the rules and board pool.

@@ -9,7 +9,7 @@ from types import MappingProxyType
 from typing import Mapping
 
 from codenames.graph import WordGraph
-from codenames.score import estonian_key, sort_key
+from codenames.score import sort_key
 
 FRIENDLY = "friendly"
 ENEMY = "enemy"
@@ -48,7 +48,6 @@ def make_board(
     theme_count: int | None = None,
     themes: Iterable[str] | None = None,
     even: bool = True,
-    *, estonian: bool = False,
 ) -> Board:
     """Draw 25 words and assign the opening-side role counts.
 
@@ -62,7 +61,7 @@ def make_board(
     """
 
     rng = random.Random(seed)
-    chosen = _select_words(graph, rng, theme_count, themes, even, estonian=estonian)
+    chosen = _select_words(graph, rng, theme_count, themes, even)
     rng.shuffle(chosen)
     role_list = [role for role, count in ROLE_COUNTS.items() for _ in range(count)]
     rng.shuffle(role_list)
@@ -76,7 +75,6 @@ def _select_words(
     theme_count: int | None = None,
     themes: Iterable[str] | None = None,
     even: bool = True,
-    *, estonian: bool = False,
 ) -> list[str]:
     by_theme: dict[str, list[str]] = {}
     for word in graph.words():
@@ -85,9 +83,8 @@ def _select_words(
         by_theme.setdefault(graph.theme_of(word), []).append(word)
     if themes is not None or not even:
         return _select_restricted(by_theme, rng, themes, even)
-    # Original Estonian seeds shuffled themes in sorted order.
-    for theme in sorted(by_theme) if estonian else by_theme:
-        by_theme[theme].sort(key=estonian_key if estonian else sort_key)
+    for theme in by_theme:
+        by_theme[theme].sort(key=sort_key)
         if theme_count is None:
             rng.shuffle(by_theme[theme])
 

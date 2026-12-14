@@ -4,7 +4,6 @@ const $ = id => document.getElementById(id);
 const symbols = {friendly:'✓', enemy:'×', neutral:'–', assassin:'☠'};
 const colors = {friendly:'#85e0b0', enemy:'#ff9e86', neutral:'#e0e0d6', assassin:'#243832'};
 const params = new URLSearchParams(location.search);
-let lang = params.get('lang') === 'en' ? 'en' : 'et';
 const names = {greedy:'Greedy', balanced:'Balanced', strict:'Strict margin'};
 const descriptions = {
   greedy:'Maximise friendly strength. This strategy ignores penalties.',
@@ -14,9 +13,45 @@ const descriptions = {
 let strategy = Object.hasOwn(names, params.get('strategy')) ? params.get('strategy') : 'balanced';
 const fmt = value => String(Number(value.toFixed(3)));
 let seed, game, guesses, result, weights, active, pending = false;
+let catalog, vocabulary;
+
+function graphSize({floor, links}) {
+  return catalog.histograms[links].reduce(
+    (total, [weight, count]) => weight >= floor ? total + count : total, catalog.base);
+}
+
+async function initialVocabulary() {
+  const response = await fetch('/api/vocabulary');
+  if (!response.ok) throw Error('Could not load the vocabulary rules.');
+  catalog = await response.json();
+  let floor = Number(params.get('floor'));
+  const links = Number(params.get('links'));
+  const pool = Number(params.get('pool'));
+  // Old size links use the closest attainable count without splitting ties.
+  if (!params.has('floor') && params.has('size')) {
+    const size = Number(params.get('size'));
+    let total = graphSize({floor:1, links:2});
+    if (Number.isInteger(size) && size >= catalog.base && size <= total) {
+      let distance = Infinity;
+      for (const [weight, count] of [...catalog.histograms[2], [11, 0]]) {
+        if (Math.abs(total - size) < distance) {
+          floor = weight;
+          distance = Math.abs(total - size);
+        }
+        total -= count;
+      }
+    }
+  }
+  return {
+    floor: floor >= 1 && floor <= 11 ? floor : 2,
+    links: Object.hasOwn(catalog.histograms, links) ? links : 2,
+    pool: [70,100,140].includes(pool) ? pool : 100
+  };
+}
 let revision = 0, timer;
 
-async function request(payload) {
+async function request(payload, settings = vocabulary) {
+  payload = {...payload, ...settings};
   const response = await fetch('/api/turn', {
     method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)
   });
@@ -30,24 +65,17 @@ function errorMessage(error) {
   $('error').textContent = error?.message || '';
 }
 
-async function start(number, language = lang, mode = strategy) {
+async function start(number, mode = strategy, settings = vocabulary) {
   if (pending) return;
   pending = true;
   errorMessage();
   try {
-    const data = await request({seed:number, lang:language, strategy:mode});
+    settings ??= await initialVocabulary();
+    const data = await request({seed:number, strategy:mode}, settings);
     clearTimeout(timer);
     revision++;
     game = data;
     seed = number;
-    lang = language;
-    $('word').lang = $('board').lang = lang;
-    for (const button of $('languages').children) {
-      button.setAttribute('aria-pressed', button.dataset.lang === lang);
-    }
-    $('penalty-note').textContent = lang === 'et' ?
-      'Points deducted per linked card. Greedy ignores all penalties.' :
-      'Multipliers apply to link weights capped at 5. Unless all sliders are zero, targets must outweigh every enemy link and reach 3× the assassin link using raw weights.';
     guesses = [];
     result = null;
     strategy = active = mode;
@@ -55,7 +83,12 @@ async function start(number, language = lang, mode = strategy) {
       button.setAttribute('aria-pressed',button.dataset.mode === strategy);
     $('clue-label').textContent = names[strategy] + ' clue';
     weights = {...game.defaults};
-    history.replaceState(null, '', '?seed=' + seed + '&lang=' + lang + '&strategy=' + strategy);
+    vocabulary = settings;
+    $('vocab').hidden = false;
+    $('vocab').textContent = 'Vocabulary · ' + graphSize(settings).toLocaleString('en-US') + ' ▾';
+    $('vocab').title = settings.pool + ' board words, ' + settings.links + ' links of weight ≥ ' + settings.floor;
+    const query = new URLSearchParams({seed, strategy, ...settings});
+    history.replaceState(null, '', '?' + query);
     $('seed').textContent = 'Board #' + seed;
     $('word').textContent = game.clue;
     $('word').style.fontSize = game.clue.length > 7 ? (7 / game.clue.length) + 'em' : '';
@@ -101,7 +134,7 @@ $('confirm').onclick = async () => {
   pending = true;
   errorMessage();
   try {
-    result = await request({seed, lang, strategy, guesses});
+    result = await request({seed, strategy, guesses});
     const hits = guesses.filter(w => result.roles[w] === 'friendly').length;
     const lost = guesses.some(w => result.roles[w] === 'assassin');
     $('progress').textContent = lost ? 'Assassin found!' : hits === game.k ? 'Perfect turn!' : 'So close!';
@@ -147,7 +180,7 @@ function rescore() {
   $('stats').textContent = 'Recalculating…';
   timer = setTimeout(async () => {
     try {
-      const updated = await request({seed, lang, strategy, guesses, penalties:weights});
+      const updated = await request({seed, strategy, guesses, penalties:weights});
       if (revision !== current) return;
       result = updated;
       compare();
@@ -252,6 +285,44 @@ function draw(clue) {
   $('detail').textContent = 'Select a word to inspect its link. ★ marks counted words.';
 }
 
+function readVocabulary() {
+  return {floor:$('floor').valueAsNumber, links:Number($('links').value), pool:Number($('pool').value)};
+}
+
+function previewVocabulary() {
+  const settings = readVocabulary();
+  const valid = $('floor').validity.valid;
+  if (valid) $('floor-range').value = settings.floor;
+  for (const button of $('presets').children)
+    button.setAttribute('aria-pressed', settings.links === 2 && Number(button.dataset.floor) === settings.floor);
+  const total = graphSize(settings);
+  $('breakdown').textContent = valid ?
+    total.toLocaleString('en-US') + ' words · ' + (total - catalog.base).toLocaleString('en-US') + ' extra clues' :
+    'Enter a weight from 1 to 11.';
+}
+$('vocab').onclick = () => {
+  for (const key of ['pool','links','floor']) $(key).value = vocabulary[key];
+  previewVocabulary();
+  $('vocab-dialog').showModal();
+};
+$('floor').oninput = $('links').onchange = previewVocabulary;
+$('floor-range').oninput = e => {
+  $('floor').value = e.target.value;
+  previewVocabulary();
+};
+for (const button of $('presets').children)
+  button.onclick = () => {
+    $('links').value = 2;
+    $('floor').value = button.dataset.floor;
+    previewVocabulary();
+  };
+$('vocab-form').onsubmit = e => {
+  e.preventDefault();
+  const settings = readVocabulary();
+  $('vocab-dialog').close();
+  if (Object.keys(settings).some(key => settings[key] !== vocabulary[key]))
+    start(seed,strategy,settings);
+};
 $('reset').onclick = () => { weights = {...game.defaults}; sliders(); rescore(); };
 $('help').onclick = () => $('rules').showModal();
 $('next').onclick = () => start((Number(seed || 0) + 1 + Math.floor(Math.random()*999999)) % 1000000);
@@ -264,17 +335,12 @@ $('jump').onsubmit = e => {
   $('chooser').close();
   start(Number($('jump').querySelector('input').value));
 };
-for (const button of $('languages').children) {
-  button.onclick = () => {
-    if (button.dataset.lang !== lang) start(seed ?? 0, button.dataset.lang);
-  };
-}
 for (const [mode, title] of Object.entries(names)) {
   const button = document.createElement('button');
   button.dataset.mode = mode;
   button.textContent = title;
   button.title = descriptions[mode];
-  button.onclick = () => { if (mode !== strategy) start(seed,lang,mode); };
+  button.onclick = () => { if (mode !== strategy) start(seed,mode); };
   $('strategies').append(button);
 }
 const initial = Number(params.get('seed'));

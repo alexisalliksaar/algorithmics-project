@@ -116,22 +116,13 @@ dialog button[aria-label]{float:right;font-size:26px;padding:0}
  #legend{gap:5px;font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-#languages{display:flex;padding:3px;gap:3px;border:var(--line);border-radius:14px;background:var(--paper)}
-#languages button{font-size:15px;line-height:1.15;display:grid;gap:1px;min-width:102px;padding:4px 10px;border:none;border-radius:9px;box-shadow:none;background:transparent}
-#languages button[aria-pressed=true]{background:var(--ink);color:var(--yellow)}
-#languages span{font-size:12px;font-weight:500}
-#languages button[aria-pressed=true] span{color:white}
 #choices b{font-size:clamp(19px,2.4vw,27px)}
 #choices button{grid-template-columns:minmax(0,1fr) auto}
 #choices strong{overflow-wrap:anywhere}
 @media(max-width:800px){
  header{height:auto;flex-wrap:wrap;padding:16px 0;gap:12px}
- #languages{width:100%;order:1}
- #languages button{flex:1;display:flex;gap:6px;padding:7px 2px}
- #languages span{font-size:11px}
 }
 @media(max-width:370px){
- #languages span{display:none}
  .brand{font-size:20px}
  .brand svg{width:26px}
 }
@@ -172,4 +163,24 @@ dialog button[aria-label]{float:right;font-size:26px;padding:0}
  #strategies button{font-size:12px;padding:6px 4px}
  #seed{padding:2px;font-size:12px}
  .toolbar:has(#strategies){flex-wrap:wrap}
+}
+#vocab{margin-left:auto;font-size:14px;padding:8px 12px}
+#vocab-dialog{width:440px}
+#vocab-form label{display:block;font-weight:750;margin:18px 0 7px}
+#vocab-form p{font-size:15px;color:#405f56}
+#pool,#links,#floor{font:inherit;color:inherit;background:white;border:var(--line);border-radius:9px;padding:9px;width:100%}
+.size-row,#presets{display:flex;align-items:center;gap:10px}
+#floor{width:92px}
+#floor-range{flex:1;min-width:0}
+#breakdown{float:none;display:block;background:#def6e9;border-radius:9px;padding:12px;font-weight:750;text-align:center}
+#presets{margin:12px 0;gap:6px}
+#presets button{flex:1;padding:8px 2px;font-size:14px}
+#presets [aria-pressed=true]{background:var(--yellow)}
+#apply-vocab{width:100%;margin-top:8px;background:#ff896d}
+@media(max-width:680px){
+ .toolbar:has(#vocab){flex-wrap:wrap}
+ #vocab{margin-left:0;padding:7px 10px}
+ #strategies:not([hidden]):has(~ #vocab:not([hidden])){width:100%;justify-content:space-around}
+ #strategies button{flex-grow:1}
+ #vocab-dialog{padding:18px}
 }

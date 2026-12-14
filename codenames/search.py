@@ -7,7 +7,7 @@ from dataclasses import dataclass
 
 from codenames.board import ASSASSIN, ENEMY, FRIENDLY, NEUTRAL, ROLES, Board
 from codenames.graph import WordGraph
-from codenames.score import SEARCH_PENALTIES, Penalties, estonian_key, format_number, sort_key
+from codenames.score import SEARCH_PENALTIES, Penalties, format_number, sort_key
 
 
 @dataclass(frozen=True)
@@ -96,9 +96,8 @@ def _neighborhoods(graph: WordGraph, board: Board, reverse: bool):
         yield clue, candidates[clue]
 
 
-def ranking_key(clue: ScoredClue, estonian: bool):
-    key = estonian_key if estonian else sort_key
-    return -clue.score, clue.k, key(clue.word)
+def ranking_key(clue: ScoredClue):
+    return -clue.score, clue.k, sort_key(clue.word)
 
 
 def legal_clues(
@@ -106,7 +105,7 @@ def legal_clues(
     board: Board,
     penalties: Penalties,
     weight_cap: float | None = None,
-    *, estonian: bool = False, strict: bool = False, reverse: bool = False,
+    *, strict: bool = False, reverse: bool = False,
 ) -> tuple[ScoredClue, ...]:
     """Every legal (clue, k) pair. k is 1, 2, or 3 and needs that many friendly neighbors.
 
@@ -117,7 +116,6 @@ def legal_clues(
     the heaviest enemy link and at least three times the heaviest assassin link.
     """
 
-    word_key = estonian_key if estonian else sort_key
     found: list[ScoredClue] = []
     for clue, adjacent in _neighborhoods(graph, board, reverse):
         grouped: dict[str, list[BoardLink]] = {role: [] for role in ROLES}
@@ -125,20 +123,13 @@ def legal_clues(
             grouped[link.role].append(link)
         for role in ROLES:
             grouped[role].sort(
-                key=lambda link: (-scoring_weight(link.weight, weight_cap), word_key(link.word))
+                key=lambda link: (-scoring_weight(link.weight, weight_cap), sort_key(link.word))
             )
         friendly = grouped[FRIENDLY]
-        if estonian:
-            # Original Wordnet rules charge per linked card, without a weight gate.
-            countable = friendly
-            enemy_penalty = penalties.enemy * len(grouped[ENEMY])
-            neutral_penalty = penalties.neutral * len(grouped[NEUTRAL])
-            assassin_penalty = penalties.assassin * len(grouped[ASSASSIN])
-        else:
-            countable = _countable_friendly(friendly, grouped[ENEMY], grouped[ASSASSIN], penalties)
-            enemy_penalty = penalties.enemy * _weight_sum(grouped[ENEMY], weight_cap)
-            neutral_penalty = penalties.neutral * _weight_sum(grouped[NEUTRAL], weight_cap)
-            assassin_penalty = penalties.assassin * _weight_sum(grouped[ASSASSIN], weight_cap)
+        countable = _countable_friendly(friendly, grouped[ENEMY], grouped[ASSASSIN], penalties)
+        enemy_penalty = penalties.enemy * _weight_sum(grouped[ENEMY], weight_cap)
+        neutral_penalty = penalties.neutral * _weight_sum(grouped[NEUTRAL], weight_cap)
+        assassin_penalty = penalties.assassin * _weight_sum(grouped[ASSASSIN], weight_cap)
         if strict:
             # Use raw associations, even when score contributions are capped.
             danger = max((x.weight for x in adjacent if x.role != FRIENDLY), default=0)
@@ -170,7 +161,7 @@ def search_clues(
     board: Board,
     penalties: Penalties = SEARCH_PENALTIES,
     weight_cap: float | None = None,
-    *, estonian: bool = False, strict: bool = False, reverse: bool = False,
+    *, strict: bool = False, reverse: bool = False,
 ) -> ScanResult:
     """Pick the legal clue with the best score, then the smaller k, then the earlier lemma.
 
@@ -179,9 +170,9 @@ def search_clues(
     """
 
     start = time.perf_counter()
-    legal = legal_clues(graph, board, penalties, weight_cap, estonian=estonian,
+    legal = legal_clues(graph, board, penalties, weight_cap,
                         strict=strict, reverse=reverse)
-    clue = min(legal, key=lambda c: ranking_key(c, estonian), default=None)
+    clue = min(legal, key=ranking_key, default=None)
     seconds = time.perf_counter() - start
     return ScanResult(clue=clue, legal_count=len(legal), seconds=seconds, legal=legal)
 
