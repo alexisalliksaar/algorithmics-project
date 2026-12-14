@@ -38,3 +38,24 @@ Only needed when `data/lexicon.json` or `data/hand_links.json` changes. This dow
 python -m pip install -e ".[wordnet]"
 python scripts/build_graph.py
 ```
+
+## Play Sõnaseos
+
+From the repository root with Python 3.11 or newer, run `python3 -m web.server`
+(on Windows, `py -3 -m web.server`). Open http://127.0.0.1:8000/ in a browser.
+Use `--port 8080` to change ports. The server runs locally and needs no extra
+packages or internet connection.
+
+Select as many words as the clue indicates, then confirm. All friendly picks
+count, even if they differ from the starred targets. The round ends at reveal.
+In the clue lab, switch between algorithms and select graph nodes to inspect
+edge weights and sources. Sliders rerun the Python search without changing
+the original turn. Both methods consider counts 1, 2 and 3.
+
+Click the board number or open `/?seed=904` to replay a board. Try lowering
+the assassin penalty to zero on #904 or the neutral penalty to zero on #0.
+
+The UI bundles Outfit and D3 (selection and shape modules) locally.
+Licenses are in `web/static/vendor`.
+
+See the [web app guide](web/README.md) for setup, troubleshooting and a slider walkthrough.
