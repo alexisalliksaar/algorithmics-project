@@ -1,7 +1,9 @@
 """Write the demonstration notebooks. Run once from the project root."""
 
-import nbformat as nbf
+import sys
 from pathlib import Path
+
+import nbformat as nbf
 
 ROOT = Path(__file__).resolve().parent.parent / "notebooks"
 ROOT.mkdir(exist_ok=True)
@@ -141,7 +143,7 @@ Friendly words: dog, cat, horse. Enemy: wolf, bread. Neutral: rain, snow. Assass
 
 Score = friendly sum − assassin factor × assassin edge − enemy factor × each enemy edge − neutral factor × each neutral edge.
 
-The factors are 5, 2, and 0.5. Every edge on this board weighs 2, so those subtractions are 10, 4, and 1. Greedy factors are all zero.
+The factors are 10, 2, and 1, the non-friendly factor x = 1. Every edge on this board weighs 2, so those subtractions are 20, 4, and 2. Greedy factors are all zero.
 Ties would prefer the smaller count, then alphabetical order."""
         ),
         code(
@@ -181,7 +183,7 @@ one_turn = notebook(
             """# One turn
 
 The field operative is a person. Roles stay hidden until the guesses are in.
-The searched clue is the one that pays the assassin, enemy, and neutral penalties.
+The board is a random draw from the ten most connected themes, the same baseline as the experiment. The searched clue uses the non-friendly factor x = 1: a neutral edge costs its weight, an enemy costs twice that, and the assassin costs ten times. Each edge contributes at most 5.
 The greedy clue only maximizes the friendly sum; the reveal still shows which dangerous words it touches.
 
 Replace the guess list with your own words, then run the later cells again."""
@@ -191,17 +193,18 @@ Replace the guess list with your own words, then run the later cells again."""
 
 from codenames.board import make_board
 from codenames.display import board_html, comparison_html, guess_html
+from codenames.experiment import MOST_CONNECTED_TEN
 from codenames.graph import load_graph
-from codenames.score import GREEDY_PENALTIES, SEARCH_PENALTIES
+from codenames.score import GREEDY_PENALTIES, SEARCH_PENALTIES, WEIGHT_CAP
 from codenames.search import search_clues
 
 graph = load_graph()
 penalties = SEARCH_PENALTIES
 picked = None
 for seed in range(20):
-    candidate = make_board(graph, seed)
-    searched = search_clues(graph, candidate, penalties)
-    greedy = search_clues(graph, candidate, GREEDY_PENALTIES)
+    candidate = make_board(graph, seed, themes=MOST_CONNECTED_TEN, even=False)
+    searched = search_clues(graph, candidate, penalties, WEIGHT_CAP)
+    greedy = search_clues(graph, candidate, GREEDY_PENALTIES, WEIGHT_CAP)
     if (
         searched.clue
         and greedy.clue
@@ -212,11 +215,11 @@ for seed in range(20):
         break
 if picked is None:
     for seed in range(20):
-        candidate = make_board(graph, seed)
-        searched = search_clues(graph, candidate, penalties)
+        candidate = make_board(graph, seed, themes=MOST_CONNECTED_TEN, even=False)
+        searched = search_clues(graph, candidate, penalties, WEIGHT_CAP)
         if searched.clue is None:
             continue
-        greedy = search_clues(graph, candidate, GREEDY_PENALTIES)
+        greedy = search_clues(graph, candidate, GREEDY_PENALTIES, WEIGHT_CAP)
         picked = (seed, candidate, searched, greedy)
         break
 if picked is None:
@@ -253,22 +256,36 @@ display(HTML(comparison_html(searched.clue, greedy.clue)))
 experiment = notebook(
     [
         md(
-            """# Twenty seeded boards
+            """# Ten themes, non-friendly factor 1
 
-For each seed the table records the searched clue and the greedy clue, whether each touches the assassin, how many friendly words it covers, how many `(clue, count)` pairs were legal, and the measured search time.
+Each board draws 25 lexicon words at random from the ten most connected themes: animals, body, clothes, food, home, kitchen, music, nature, school, and weather. A theme may contribute no cards. The seeds are 23–42, the first block of 20 in which at least three greedy clues touch the assassin. This is the baseline for the game and for the comparison with the greedy clue.
 
-The two poster counts are how often the greedy clue touches the assassin while the searched clue does not, and how often the searched clue still covers at least two friendly words. The second table rescores the same boards with one multiplier x: a neutral edge costs x, an enemy costs 2x, and the assassin costs 10x. x starts at 0.5 and each row halves it. Each role shows how often the greedy clue and the optimal clue touch a card of that role. Mean k is the average count each clue gives. Differs is how often the two clues are not the same word and count. Each edge contributes at most 5 to the friendly sum and to the penalties. The graph still stores the ConceptNet weight."""
+The searched clue uses the non-friendly factor x = 1. A neutral edge costs 1 times its weight, an enemy costs 2, and the assassin costs 10. The second table halves x from that baseline. For each seed the first table records the searched clue and the greedy clue, the heaviest assassin, enemy, and neutral edges, the sum of the friendly words it counts, whether the two clues differ, and the measured search time. The two counts are how often the greedy clue touches the assassin while the searched clue does not, and how often the searched clue still covers at least two friendly words. Each edge contributes at most 5. The graph still stores the ConceptNet weight."""
         ),
         code(
-            """from codenames.experiment import format_factor_analysis, format_summary, run_experiment, run_factor_analysis
+            """from codenames.experiment import (
+    MOST_CONNECTED_TEN,
+    format_factor_analysis,
+    format_summary,
+    run_experiment,
+    run_factor_analysis,
+)
 from codenames.graph import load_graph
 from codenames.score import WEIGHT_CAP
 
 graph = load_graph()
-report = run_experiment(graph, seeds=range(20), weight_cap=WEIGHT_CAP)
+report = run_experiment(
+    graph, seeds=range(23, 43), weight_cap=WEIGHT_CAP, themes=MOST_CONNECTED_TEN, even=False
+)
 print(format_summary(report))
 print()
-print(format_factor_analysis(run_factor_analysis(graph, seeds=range(20), weight_cap=WEIGHT_CAP)))
+print(
+    format_factor_analysis(
+        run_factor_analysis(
+            graph, seeds=range(23, 43), weight_cap=WEIGHT_CAP, themes=MOST_CONNECTED_TEN, even=False
+        )
+    )
+)
 """
         ),
         md(
@@ -290,34 +307,16 @@ print(format_connected(run_connected_experiment(graph, seeds=range(20), weight_c
     ]
 )
 
-experiment_cap = notebook(
-    [
-        md(
-            """# Seven lexicon themes, edge cap 5
-
-The boards are the same seven-theme boards as in `experiment.ipynb`. Each edge contributes at most 5 to the friendly sum and to the assassin, enemy, and neutral penalties. The graph still stores the ConceptNet weight. When that weight is above 5, the line shows the capped value, then the original weight.
-
-`sum` is the capped total of the friendly words the clue counts. A star marks a friendly word counted in that sum. The counts above the boards are how often each clue says 1, 2, or 3, and how often the greedy clue has an assassin, enemy, or neutral neighbor."""
-        ),
-        code(
-            """from codenames.experiment import format_connected, run_connected_experiment
-from codenames.graph import load_graph
-from codenames.score import WEIGHT_CAP
-
-graph = load_graph()
-print(format_connected(run_connected_experiment(graph, seeds=range(20), weight_cap=WEIGHT_CAP)))
-"""
-        ),
-    ]
-)
-
-for name, book in (
+books = (
     ("graph_slice.ipynb", graph_slice),
     ("hand_check.ipynb", hand_check),
     ("one_turn.ipynb", one_turn),
     ("experiment.ipynb", experiment),
-    ("experiment_cap.ipynb", experiment_cap),
-):
+)
+chosen = set(sys.argv[1:])
+for name, book in books:
+    if chosen and name not in chosen:
+        continue
     path = ROOT / name
     nbf.write(book, path)
     print(path)

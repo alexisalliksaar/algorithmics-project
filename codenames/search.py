@@ -81,7 +81,10 @@ def legal_clues(
     """Every legal (clue, k) pair. k is 1, 2, or 3 and needs that many friendly neighbors.
 
     ``weight_cap`` limits each edge before it is added to the friendly sum or to
-    a penalty. The stored link still carries the graph weight.
+    a penalty. The stored link still carries the graph weight. Greedy search,
+    with every penalty at zero, may count any friendly neighbor. The optimal
+    search counts a friendly neighbor only when its weight is strictly above
+    the heaviest enemy link and at least three times the heaviest assassin link.
     """
 
     on_board = set(board.words)
@@ -100,14 +103,15 @@ def legal_clues(
                 key=lambda link: (-scoring_weight(link.weight, weight_cap), sort_key(link.word))
             )
         friendly = grouped[FRIENDLY]
+        countable = _countable_friendly(friendly, grouped[ENEMY], grouped[ASSASSIN], penalties)
         enemy_penalty = penalties.enemy * _weight_sum(grouped[ENEMY], weight_cap)
         neutral_penalty = penalties.neutral * _weight_sum(grouped[NEUTRAL], weight_cap)
         assassin_penalty = penalties.assassin * _weight_sum(grouped[ASSASSIN], weight_cap)
         links = tuple(link for role in ROLES for link in grouped[role])
         for k in (1, 2, 3):
-            if len(friendly) < k:
+            if len(countable) < k:
                 continue
-            counted_links = friendly[:k]
+            counted_links = countable[:k]
             friendly_sum = _weight_sum(counted_links, weight_cap)
             found.append(
                 ScoredClue(
@@ -142,6 +146,35 @@ def search_clues(
     seconds = time.perf_counter() - start
     clue = min(legal, key=_rank) if legal else None
     return ScanResult(clue=clue, legal_count=len(legal), seconds=seconds, legal=legal)
+
+
+def _countable_friendly(
+    friendly: list[BoardLink],
+    enemies: list[BoardLink],
+    assassins: list[BoardLink],
+    penalties: Penalties,
+) -> list[BoardLink]:
+    """Friendlies the clue may count, heaviest first.
+
+    Greedy search counts every friendly neighbor. The optimal search keeps a
+    friendly link only when it is strictly heavier than the heaviest enemy
+    link, and at least three times the heaviest assassin link. A clue that
+    wanted k = 3 then says 2 when the third friendly weight fails either test.
+    """
+
+    if penalties.assassin == 0 and penalties.enemy == 0 and penalties.neutral == 0:
+        return friendly
+    enemy_weight = max((link.weight for link in enemies), default=None)
+    assassin_weight = max((link.weight for link in assassins), default=None)
+    assassin_bar = None if assassin_weight is None else 3 * assassin_weight
+    kept: list[BoardLink] = []
+    for link in friendly:
+        if enemy_weight is not None and link.weight <= enemy_weight:
+            continue
+        if assassin_bar is not None and link.weight < assassin_bar:
+            continue
+        kept.append(link)
+    return kept
 
 
 def _weight_sum(links: list[BoardLink], weight_cap: float | None) -> float:

@@ -8,9 +8,6 @@ def test_hand_check_matches_the_written_scores():
     board = hand_check_board()
     searched = search_clues(graph, board, SEARCH_PENALTIES)
     assert {(clue.word, clue.k): clue.score for clue in searched.legal} == {
-        ("animal", 1): -12,
-        ("animal", 2): -10,
-        ("animal", 3): -8,
         ("pet", 1): 2,
         ("pet", 2): 4,
     }
@@ -18,10 +15,7 @@ def test_hand_check_matches_the_written_scores():
     assert (searched.clue.word, searched.clue.k, searched.clue.score) == ("pet", 2, 4)
     assert searched.clue.counted_friendly == ("cat", "dog")
     assert searched.clue.touches_assassin is False
-
-    animal_k3 = next(clue for clue in searched.legal if clue.word == "animal" and clue.k == 3)
-    assert animal_k3.counted_friendly == ("cat", "dog", "horse")
-    assert animal_k3.arithmetic() == "6 - 10 - 4 - 0 = -8"
+    assert all(clue.word != "animal" for clue in searched.legal)
 
     greedy = search_clues(graph, board, GREEDY_PENALTIES)
     assert {(clue.word, clue.k): clue.score for clue in greedy.legal} == {
@@ -36,4 +30,7 @@ def test_hand_check_matches_the_written_scores():
     assert greedy.clue.touches_assassin
     assert [link.word for link in greedy.clue.links_for("assassin")] == ["snake"]
     assert [link.word for link in greedy.clue.links_for("enemy")] == ["wolf"]
-    assert greedy.legal_count == searched.legal_count == 5
+    assert greedy.legal_count == 5
+    assert searched.legal_count == 2
+    animal_k3 = next(clue for clue in greedy.legal if clue.word == "animal" and clue.k == 3)
+    assert animal_k3.counted_friendly == ("cat", "dog", "horse")

@@ -3,6 +3,7 @@ from collections import Counter
 import pytest
 
 from codenames.board import ASSASSIN, BOARD_SIZE, ENEMY, FRIENDLY, NEUTRAL, ROLE_COUNTS, make_board
+from codenames.graph import Node, WordGraph
 from tests.factories import theme_graph
 
 
@@ -44,8 +45,31 @@ def test_theme_subset_uses_seven_themes_and_replays():
 
 
 def test_board_requires_25_words():
-    from codenames.graph import Node, WordGraph
-
     graph = WordGraph([Node("ainus", "teema", "n", "", "")], [])
     with pytest.raises(ValueError):
         make_board(graph, seed=0)
+
+
+def test_uniform_draw_can_omit_a_theme_and_replays():
+    nodes = [Node(f"w{i:02d}", f"t{i:02d}", "n", "", "") for i in range(30)]
+    graph = WordGraph(nodes, [])
+    themes = [f"t{i:02d}" for i in range(30)]
+    board = make_board(graph, seed=1, themes=themes, even=False)
+    present = {graph.theme_of(word) for word in board.words}
+    assert len(board.words) == BOARD_SIZE
+    assert len(set(board.words)) == BOARD_SIZE
+    assert present < set(themes)
+    assert Counter(board.roles.values()) == Counter(ROLE_COUNTS)
+    assert make_board(graph, seed=1, themes=themes, even=False) == board
+
+
+def test_explicit_themes_stay_inside_the_list():
+    graph = theme_graph()
+    themes = [f"teema{index:02d}" for index in range(7)]
+    even = make_board(graph, seed=2, themes=themes, even=True)
+    counts = Counter(graph.theme_of(word) for word in even.words)
+    assert set(counts) == set(themes)
+    assert max(counts.values()) - min(counts.values()) <= 1
+    random_board = make_board(graph, seed=2, themes=themes, even=False)
+    assert {graph.theme_of(word) for word in random_board.words} <= set(themes)
+    assert make_board(graph, seed=2, themes=themes, even=False) == random_board

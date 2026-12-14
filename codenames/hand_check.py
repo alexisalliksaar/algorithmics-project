@@ -12,15 +12,18 @@ from codenames.graph import Edge, Node, WordGraph
 # pet touches dog, cat (friendly) only.
 # weather touches rain, snow (neutral) only, so every k is illegal.
 #
-# Factors are 5, 2, and 0.5, each times the edge weight. Every edge weighs 2,
-# so the subtractions are 10, 4, and 1:
-#   animal k=1: 2 - 10 - 4 - 0 = -12
-#   animal k=2: 4 - 10 - 4 - 0 = -10
-#   animal k=3: 6 - 10 - 4 - 0 = -8
+# Every edge weighs 2, including wolf and snake. The optimal clue counts a
+# friendly word only when that edge is heavier than the heaviest enemy edge
+# and at least three times the heaviest assassin edge, so animal has no legal
+# k. pet touches neither. The baseline factors are 10, 2, and 1, so its scores are:
 #   pet k=1: 2 - 0 - 0 - 0 = 2
 #   pet k=2: 4 - 0 - 0 - 0 = 4
-# Greedy penalties are zero, so animal k=3 scores 6 and wins, still touching snake.
-# pet k=2 still beats its own k=1.
+# Greedy penalties are zero, so it still counts animal's three friendly words.
+# animal k=3 scores 6 and wins, still touching snake. The same arithmetic with
+# the penalties, kept for the hand check, would have been:
+#   animal k=1: 2 - 20 - 4 - 0 = -22
+#   animal k=2: 4 - 20 - 4 - 0 = -20
+#   animal k=3: 6 - 20 - 4 - 0 = -18
 
 
 def hand_check_graph() -> WordGraph:

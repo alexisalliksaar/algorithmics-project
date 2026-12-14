@@ -37,7 +37,7 @@ Neighbor lists are sorted by weight, heaviest first, then by the lemma.
 
 ## A board
 
-A board is 25 distinct lexicon words. The seed draws them by theme: one word from each theme in play, then a second word from as many themes as the remaining slots need, and only then any further fill. When a theme count is set, the seed first keeps that many themes and spreads the 25 words across them. The same seed rebuilds the same board.
+The game and the experiment draw 25 lexicon words at random from the ten most connected themes: animals, body, clothes, food, home, kitchen, music, nature, school, and weather. A theme may contribute several cards or none. The same seed rebuilds the same board. Each edge contributes at most 5 to the score. The graph still stores the ConceptNet weight.
 
 Roles follow the opening side of Codenames: 9 friendly agents, 8 enemy agents, 7 neutral bystanders, and 1 assassin.
 
@@ -45,7 +45,7 @@ Roles follow the opening side of Codenames: 9 friendly agents, 8 enemy agents, 7
 
 A candidate is any word in the play graph that is not one of the 25 board words. That includes lexicon words that were not dealt and extra words, including bridge words. For each candidate the scan keeps only the neighbors that sit on the board and groups those neighbors by role.
 
-The count `k` is 1, 2, or 3. The pair `(clue, k)` is legal when the clue has at least `k` friendly neighbors on the board. A smaller `k` can be legal when a larger one is not. Penalties never change this test, so the searched scan and the greedy scan see the same legal pairs.
+The count `k` is 1, 2, or 3. The pair `(clue, k)` is legal when the clue has at least `k` friendly neighbors it is allowed to count. The greedy scan may count any friendly neighbor. The searched scan counts a friendly neighbor only when its weight is strictly above the heaviest enemy link and at least three times the heaviest assassin link. A clue that would have said 3 then says 2 when the third friendly weight is 0.5, an enemy weighs 1, and the other two friendly weights are above 1. The same drop happens when the third friendly weight is below three times the assassin. A smaller `k` can be legal when a larger one is not.
 
 ## The score
 
@@ -58,15 +58,15 @@ score = friendly sum
         − (neutral factor × sum of weights to neutral neighbors)
 ```
 
-The usual factors are 5 for the assassin, 2 for an enemy, and 0.5 for a neutral. One assassin edge of weight `w` therefore costs `5w`, which is more than three friendly edges of the same weight. An enemy edge costs twice a friendly edge of the same weight. A neutral edge costs half.
+The baseline is the non-friendly factor x = 1. A neutral edge costs x, an enemy costs 2x, and the assassin costs 10x, so the factors are 1, 2, and 10. One assassin edge of weight `w` therefore costs `10w`. An enemy edge costs twice a friendly edge of the same weight. A neutral edge costs its own weight. The comparison halves x from 1. The greedy clue is the same scan with x = 0.
 
-An optional cap, used in the capped experiment, limits each edge to 5 before it is added to a sum or a penalty. The neighbor list still shows the original ConceptNet weight.
+The cap of 5 limits each edge before it is added to a sum or a penalty. The neighbor list still shows the original ConceptNet weight.
 
 The winner is the legal pair with the highest score. A tie goes to the smaller `k`, then to the earlier lemma in case-insensitive alphabetical order.
 
 ## The searched clue
 
-The searched clue is that winner under the factors above. The clue that is given is the word and the count `k`: the field operative is asked for `k` cards. The explanation is the neighbor list, grouped into friendly, enemy, neutral, and assassin. A star marks each friendly word that entered the friendly sum. The arithmetic line is the friendly sum, the three penalties, and the score.
+The searched clue is that winner under the factors above, after dropping any friendly word that does not outweigh the heaviest enemy, or that is below three times the heaviest assassin. The clue that is given is the word and the count `k`: the field operative is asked for `k` cards. The explanation is the neighbor list, grouped into friendly, enemy, neutral, and assassin. A star marks each friendly word that entered the friendly sum. The arithmetic line is the friendly sum, the three penalties, and the score.
 
 If the clue touches the assassin, the assassin penalty is large enough that some other legal pair usually ranks higher. The same pressure, weaker, pushes the clue off enemy cards and, more weakly still, off neutral cards. The clue can still touch those cards when the friendly sum is large enough to pay for them.
 

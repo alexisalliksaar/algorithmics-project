@@ -14,21 +14,20 @@ MAX_TARGETS = 3
 MAX_FRIENDLY_SUM = MAX_TARGETS * MAX_EDGE_WEIGHT
 
 # Each penalty is this factor times the weight of the edge to that card.
-# An enemy link costs more than a friendly link of the same weight. A neutral
-# link costs less. The default assassin factor is larger than 3, so one
-# assassin edge outweighs three friendly edges of the same weight.
-NEUTRAL_FACTOR = 0.5
+# These are the non-friendly factor x = 1: a neutral edge costs 1 times its
+# weight, an enemy costs 2, and the assassin costs 10. One assassin edge
+# outweighs three friendly edges of the same weight.
+NEUTRAL_FACTOR = 1
 ENEMY_FACTOR = 2
-ASSASSIN_FACTOR = 5
+ASSASSIN_FACTOR = 10
 
 # The factor sweep uses one multiplier x on every non-friendly edge.
 # Neutral costs x, an enemy costs 2x, and the assassin costs 10x.
-# x = 1 reproduces the enemy factor above. The sweep starts at half of that
-# and halves four more times, so every row is below the twenty-board scan.
+# x = 1 is the baseline above. The sweep starts there and halves four times.
 NEUTRAL_RATIO = 1
 ENEMY_RATIO = 2
 ASSASSIN_RATIO = 10
-NON_FRIENDLY_FACTORS = tuple(0.5 / 2**i for i in range(5))
+NON_FRIENDLY_FACTORS = tuple(1 / 2**i for i in range(5))
 
 # One ConceptNet edge can weigh far more than a typical link. The capped
 # experiment limits how much of that weight enters the score. The graph itself

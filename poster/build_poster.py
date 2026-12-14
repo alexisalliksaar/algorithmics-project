@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from codenames.board import ROLES, make_board
-from codenames.experiment import run_experiment, run_factor_analysis
+from codenames.experiment import MOST_CONNECTED_TEN, run_experiment, run_factor_analysis
 from codenames.graph import WordGraph, load_graph
 from codenames.hand_check import hand_check_board, hand_check_graph
 from codenames.score import (
@@ -342,9 +342,13 @@ ol.refs em { color: #d5deea; font-style: italic; }
 
 def main() -> None:
     graph = load_graph()
-    report = run_experiment(graph, seeds=range(20), weight_cap=WEIGHT_CAP)
-    factors = run_factor_analysis(graph, seeds=range(20), weight_cap=WEIGHT_CAP)
-    turn_board = make_board(graph, 0)
+    report = run_experiment(
+        graph, seeds=range(23, 43), weight_cap=WEIGHT_CAP, themes=MOST_CONNECTED_TEN, even=False
+    )
+    factors = run_factor_analysis(
+        graph, seeds=range(23, 43), weight_cap=WEIGHT_CAP, themes=MOST_CONNECTED_TEN, even=False
+    )
+    turn_board = make_board(graph, 23, themes=MOST_CONNECTED_TEN, even=False)
     searched = search_clues(graph, turn_board, SEARCH_PENALTIES, WEIGHT_CAP)
     greedy = search_clues(graph, turn_board, GREEDY_PENALTIES, WEIGHT_CAP)
     hand_graph = hand_check_graph()
@@ -403,12 +407,12 @@ def render(graph, report, turn_board, searched, greedy, hand_board, hand_searche
     </div>
     <div class="block methods">
       <h2>Methods</h2>
-      <p>The graph has {len(graph.words())} words in {len(graph.themes())} themes and {len(graph.edges())} edges, {n_cross} of them crossing a theme. {extra} of the words are outside the lexicon. They can be clues. The board is drawn from the lexicon. A clue is a graph word that is not on the board. An edge keeps its ConceptNet weight. The score uses at most {format_number(WEIGHT_CAP)} of that weight. A heavier edge is shown as {format_number(WEIGHT_CAP)}, then the original weight.</p>
+      <p>The graph has {len(graph.words())} words in {len(graph.themes())} themes and {len(graph.edges())} edges, {n_cross} of them crossing a theme. {extra} of the words are outside the lexicon. They can be clues. Each of the twenty boards draws 25 lexicon words at random from the ten most connected themes, so a theme may be absent. A clue is a graph word that is not on the board. An edge keeps its ConceptNet weight. The score uses at most {format_number(WEIGHT_CAP)} of that weight. A heavier edge is shown as {format_number(WEIGHT_CAP)}, then the original weight.</p>
       <figure>
         <img src="../figures/graph_slice.png" alt="A slice of the word graph with one cross-theme edge">
         <figcaption>Figure 1. Same-theme edges in one theme. The cross-theme edge is {_escape(cross.source)} ({_escape(graph.theme_of(cross.source))}) — {_escape(cross.target)} ({_escape(graph.theme_of(cross.target))}).</figcaption>
       </figure>
-      <p>For a clue and a count k of 1, 2, or 3, the friendly part is the sum of the k strongest edges to friendly neighbors. Fewer than k friendly neighbors makes that count illegal. The score then subtracts {format_number(ASSASSIN_FACTOR)} times the assassin edge, {format_number(ENEMY_FACTOR)} times each enemy edge, and {format_number(NEUTRAL_FACTOR)} times each neutral edge. Ties prefer the smaller count, then alphabetical order. The twenty-board table uses assassin factor {format_number(ASSASSIN_FACTOR)}. The eight-word board uses the same factors; every edge there weighs 2, so the subtractions are 10, 4, and 1.</p>
+      <p>For a clue and a count k of 1, 2, or 3, the friendly part is the sum of the k strongest edges to friendly neighbors. Fewer than k friendly neighbors makes that count illegal. The score then subtracts {format_number(ASSASSIN_FACTOR)} times the assassin edge, {format_number(ENEMY_FACTOR)} times each enemy edge, and {format_number(NEUTRAL_FACTOR)} times each neutral edge. Ties prefer the smaller count, then alphabetical order. The twenty-board table uses assassin factor {format_number(ASSASSIN_FACTOR)}. The eight-word board uses the same factors; every edge there weighs 2, so the subtractions are {format_number(ASSASSIN_FACTOR * 2)}, {format_number(ENEMY_FACTOR * 2)}, and {format_number(NEUTRAL_FACTOR * 2)}.</p>
       <p>Search and the greedy baseline scan the same candidates. Greedy sets the three penalties to zero. One turn is a single pass over the candidates and their neighbor lists, O(|C| · d).</p>
     </div>
   </section>
@@ -418,7 +422,7 @@ def render(graph, report, turn_board, searched, greedy, hand_board, hand_searche
     <p>On an eight-word board the scores can be checked by hand. Search returns {_winner(hand_searched)}. Greedy returns {_winner(hand_greedy)}.</p>
     {_board(hand_board)}
     {_pair(hand_searched, hand_greedy)}
-    <p>Seed 0 is a full 5×5 board. Search gives {_clue_name(searched)}. Greedy gives {_clue_name(greedy)}. {_safety(searched, greedy)}</p>
+    <p>Seed 23 is one of the twenty boards. Search gives {_clue_name(searched)}. Greedy gives {_clue_name(greedy)}. {_safety(searched, greedy)}</p>
     {_board(turn_board)}
     {_legend()}
     {_pair(searched, greedy, WEIGHT_CAP)}
@@ -431,7 +435,7 @@ def render(graph, report, turn_board, searched, greedy, hand_board, hand_searche
 </div>
 <div class="bottom">
   {_seed_table(report)}
-  <p class="note">Assassin is whether that clue is adjacent to the assassin. The twenty searched scans take {total:.0f} ms. The counts above use assassin factor {format_number(ASSASSIN_FACTOR)}. Each edge contributes at most {format_number(WEIGHT_CAP)}.</p>
+  <p class="note">Assassin, enemy, and neutral are no, or yes and the heaviest edge to that role. Sum is the weight of the friendly words the clue counts. Differ is yes when the searched word or count is not the greedy one. The twenty searched scans take {total:.0f} ms. The counts above use assassin factor {format_number(ASSASSIN_FACTOR)}. Each edge contributes at most {format_number(WEIGHT_CAP)}.</p>
   <h2>Non-friendly factor</h2>
   <p>One multiplier x prices every non-friendly edge. A neutral edge costs {NEUTRAL_RATIO}x, an enemy costs {ENEMY_RATIO}x, and the assassin costs {ASSASSIN_RATIO}x. The first row uses x = {format_factor(factors[0].factor)}, so those costs are {format_number(factors[0].factor * NEUTRAL_RATIO)}, {format_number(factors[0].factor * ENEMY_RATIO)}, and {format_number(factors[0].factor * ASSASSIN_RATIO)}. The twenty-board scan uses {format_number(NEUTRAL_FACTOR)}, {format_number(ENEMY_FACTOR)}, and {format_number(ASSASSIN_FACTOR)}. Each following row halves x. Greedy penalties stay zero, so its hit counts do not change.</p>
   {_factor_table(factors)}
@@ -544,16 +548,25 @@ def _seed_table(report) -> str:
             f'<td class="num">{turn.seed}</td>'
             f"<td>{_escape(turn.searched_clue or '—')}</td>"
             f'<td class="num">{_num(turn.searched_k)}</td>'
-            f"<td>{_yes(turn.searched_touches_assassin)}</td>"
+            f"<td>{_hit(turn.searched_assassin_weight)}</td>"
+            f"<td>{_hit(turn.searched_enemy_weight)}</td>"
+            f"<td>{_hit(turn.searched_neutral_weight)}</td>"
+            f'<td class="num">{_sum(turn.searched_sum)}</td>'
             f"<td>{_escape(turn.greedy_clue or '—')}</td>"
             f'<td class="num">{_num(turn.greedy_k)}</td>'
-            f"<td>{_yes(turn.greedy_touches_assassin)}</td>"
+            f"<td>{_hit(turn.greedy_assassin_weight)}</td>"
+            f"<td>{_hit(turn.greedy_enemy_weight)}</td>"
+            f"<td>{_hit(turn.greedy_neutral_weight)}</td>"
+            f'<td class="num">{_sum(turn.greedy_sum)}</td>'
+            f"<td>{_differ(turn)}</td>"
             "</tr>"
         )
     return (
         '<div class="table-wrap"><table class="seeds"><thead><tr>'
         '<th class="num">seed</th><th>searched</th><th class="num">k</th><th>assassin</th>'
+        '<th>enemy</th><th>neutral</th><th class="num">sum</th>'
         '<th>greedy</th><th class="num">k</th><th>assassin</th>'
+        '<th>enemy</th><th>neutral</th><th class="num">sum</th><th>differ</th>'
         "</tr></thead><tbody>"
         + "".join(rows)
         + "</tbody></table></div>"
@@ -656,8 +669,19 @@ def _optional(class_name: str, text: str) -> str:
     return f'<p class="{class_name}">{_escape(text)}</p>'
 
 
-def _yes(flag: bool) -> str:
-    return "yes" if flag else "no"
+def _differ(turn) -> str:
+    same = (turn.searched_clue, turn.searched_k) == (turn.greedy_clue, turn.greedy_k)
+    return "no" if same else "yes"
+
+
+def _hit(weight: float | None) -> str:
+    if weight is None:
+        return "no"
+    return f"yes {format_number(weight)}"
+
+
+def _sum(value: float | None) -> str:
+    return "—" if value is None else format_number(value)
 
 
 def _num(value: int | None) -> str:

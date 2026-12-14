@@ -1,6 +1,11 @@
 from codenames.experiment import (
+    LEXICON_THEMES,
+    MOST_CONNECTED_SEVEN,
+    MOST_CONNECTED_TEN,
     ConnectedReport,
     ConnectedTurn,
+    ExperimentReport,
+    TurnRecord,
     format_connected,
     format_factor_analysis,
     format_summary,
@@ -47,6 +52,69 @@ def test_experiment_poster_numbers_match_the_rows():
     assert non_friendly_penalties(0.5).assassin == 5
     assert non_friendly_penalties(0.5).enemy == 1
     assert non_friendly_penalties(0.5).neutral == 0.5
+
+
+def test_summary_shows_the_heaviest_enemy_and_neutral_and_the_sum():
+    turn = TurnRecord(
+        seed=23,
+        greedy_clue="food",
+        greedy_k=3,
+        greedy_friendly=3,
+        greedy_touches_assassin=True,
+        greedy_touches_enemy=True,
+        greedy_touches_neutral=False,
+        searched_clue="chicken",
+        searched_k=2,
+        searched_friendly=2,
+        searched_touches_assassin=False,
+        searched_touches_enemy=False,
+        searched_touches_neutral=True,
+        searched_assassin_weight=None,
+        searched_enemy_weight=None,
+        searched_neutral_weight=0.5,
+        searched_sum=4,
+        greedy_assassin_weight=2,
+        greedy_enemy_weight=1.25,
+        greedy_neutral_weight=None,
+        greedy_sum=8.5,
+        searched_seconds=0.01,
+        greedy_seconds=0.01,
+    )
+    text = format_summary(ExperimentReport((turn,)))
+    row = next(line for line in text.splitlines() if "chicken" in line)
+    assert "legal" not in text
+    assert "differ" in text
+    assert row.split()[-2] == "yes"
+    assert "chicken" in text
+    assert "no" in text
+    assert "yes 2" in text
+    assert "yes 0.5" in text
+    assert "yes 1.25" in text
+    assert "4" in text
+    assert "8.5" in text
+
+
+def test_uniform_theme_pool_can_skip_a_theme_and_replays():
+    graph = theme_graph()
+    themes = tuple(f"teema{index:02d}" for index in range(10))
+    report = run_connected_experiment(graph, seeds=range(8), themes=themes, even=False, weight_cap=5)
+    assert report.uniform
+    assert report.theme_count == 10
+    assert all(set(turn.themes) <= set(themes) for turn in report.turns)
+    text = format_connected(report)
+    assert "at random" in text
+    assert "at most 5" in text
+    again = run_connected_experiment(graph, seeds=range(8), themes=themes, even=False, weight_cap=5)
+    assert [turn.themes for turn in again.turns] == [turn.themes for turn in report.turns]
+    scored = run_experiment(graph, seeds=range(4), themes=themes, even=False)
+    assert [turn.searched_clue for turn in run_experiment(graph, seeds=range(4), themes=themes, even=False).turns] == [
+        turn.searched_clue for turn in scored.turns
+    ]
+    assert len(MOST_CONNECTED_SEVEN) == 7
+    assert set(MOST_CONNECTED_SEVEN) <= set(MOST_CONNECTED_TEN)
+    assert len(MOST_CONNECTED_TEN) == 10
+    assert set(MOST_CONNECTED_TEN) <= set(LEXICON_THEMES)
+    assert len(LEXICON_THEMES) == 14
 
 
 def test_connected_experiment_keeps_seven_themes():

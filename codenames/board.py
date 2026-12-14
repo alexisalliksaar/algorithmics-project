@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import random
+from collections.abc import Iterable
 from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Mapping
@@ -41,18 +42,26 @@ class Board:
         return tuple(word for word in self.words if self.roles[word] == role)
 
 
-def make_board(graph: WordGraph, seed: int, theme_count: int | None = None) -> Board:
+def make_board(
+    graph: WordGraph,
+    seed: int,
+    theme_count: int | None = None,
+    themes: Iterable[str] | None = None,
+    even: bool = True,
+) -> Board:
     """Draw 25 words and assign the opening-side role counts.
 
     Sampling is stratified: one word from every theme in play, then a second
     word from as many themes as needed, and only then any further fill. When
     ``theme_count`` is set, the seed first keeps that many lexicon themes, so
-    a board holds several words from each of them. The same seed always
-    rebuilds the same board.
+    a board holds several words from each of them. ``themes`` keeps that exact
+    list instead. With ``even`` false, the 25 words are a uniform draw from
+    the lexicon words of those themes, and a theme may contribute none. The
+    same seed always rebuilds the same board.
     """
 
     rng = random.Random(seed)
-    chosen = _select_words(graph, rng, theme_count)
+    chosen = _select_words(graph, rng, theme_count, themes, even)
     rng.shuffle(chosen)
     role_list = [role for role, count in ROLE_COUNTS.items() for _ in range(count)]
     rng.shuffle(role_list)
@@ -64,12 +73,16 @@ def _select_words(
     graph: WordGraph,
     rng: random.Random,
     theme_count: int | None = None,
+    themes: Iterable[str] | None = None,
+    even: bool = True,
 ) -> list[str]:
     by_theme: dict[str, list[str]] = {}
     for word in graph.words():
         if not graph.node(word).in_lexicon:
             continue
         by_theme.setdefault(graph.theme_of(word), []).append(word)
+    if themes is not None or not even:
+        return _select_restricted(by_theme, rng, themes, even)
     for theme in by_theme:
         by_theme[theme].sort(key=sort_key)
         if theme_count is None:
@@ -110,6 +123,34 @@ def _select_words(
     if len(chosen) < BOARD_SIZE:
         raise ValueError(f"the graph has {len(graph.words())} words, need {BOARD_SIZE}")
     return chosen[:BOARD_SIZE]
+
+
+def _select_restricted(
+    by_theme: dict[str, list[str]],
+    rng: random.Random,
+    themes: Iterable[str] | None,
+    even: bool,
+) -> list[str]:
+    """Draw from an explicit theme list, or uniformly when ``even`` is false."""
+
+    if themes is None:
+        names = sorted(by_theme)
+    else:
+        names = sorted(set(themes))
+        missing = [theme for theme in names if theme not in by_theme]
+        if missing:
+            raise ValueError("unknown theme: " + ", ".join(missing))
+    for theme in names:
+        by_theme[theme].sort(key=sort_key)
+    if not even:
+        pool = [word for theme in names for word in by_theme[theme]]
+        rng.shuffle(pool)
+        if len(pool) < BOARD_SIZE:
+            raise ValueError(f"the selected themes have {len(pool)} words, need {BOARD_SIZE}")
+        return pool[:BOARD_SIZE]
+    for theme in names:
+        rng.shuffle(by_theme[theme])
+    return _take_evenly({theme: by_theme[theme] for theme in names}, names, rng)
 
 
 def _take_evenly(
