@@ -25,7 +25,7 @@ jupyter lab notebooks
 
 Notebooks:
 
-- `notebooks/graph_slice.ipynb` — one theme and a labeled cross-theme edge
+- `notebooks/graph_slice.ipynb` — eleven slices, each one theme and a cross-theme edge, with the weight on every edge
 - `notebooks/hand_check.ipynb` — the eight-word board and its scores
 - `notebooks/one_turn.ipynb` — one playable turn
 - `notebooks/experiment.ipynb` — seeds 23–42 drawn at random from the ten most connected themes, with each edge capped at 5
@@ -59,3 +59,7 @@ The UI bundles Outfit and D3 (selection and shape modules) locally.
 Licenses are in `web/static/vendor`.
 
 See the [web app guide](web/README.md) for setup, troubleshooting and a slider walkthrough.
+
+## License
+
+This work includes data from ConceptNet 5, which was compiled by the Commonsense Computing Initiative. ConceptNet 5 is freely available under the Creative Commons Attribution-ShareAlike license (CC BY SA 4.0) from https://conceptnet.io. The included data was created by contributors to Commonsense Computing projects, contributors to Wikimedia projects, Games with a Purpose, Princeton University's WordNet, DBPedia, OpenCyc, and Umbel.
