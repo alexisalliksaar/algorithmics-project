@@ -929,7 +929,7 @@
       "in_lexicon": false
     },
     {
-      "id": "antimeat",
+      "id": "antipasto",
       "theme": "food",
       "pos": "n",
       "synset": "",
@@ -1219,6 +1219,14 @@
     {
       "id": "artery",
       "theme": "body",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
+      "id": "artichoke",
+      "theme": "food",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -3025,6 +3033,14 @@
       "in_lexicon": false
     },
     {
+      "id": "blanc",
+      "theme": "food",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
       "id": "blanket",
       "theme": "bridge",
       "pos": "n",
@@ -3307,14 +3323,6 @@
     {
       "id": "bobcat",
       "theme": "bridge",
-      "pos": "n",
-      "synset": "",
-      "gloss": "",
-      "in_lexicon": false
-    },
-    {
-      "id": "bocconcini",
-      "theme": "food",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -3953,14 +3961,6 @@
       "in_lexicon": false
     },
     {
-      "id": "breadstuff",
-      "theme": "food",
-      "pos": "n",
-      "synset": "",
-      "gloss": "",
-      "in_lexicon": false
-    },
-    {
       "id": "breadth",
       "theme": "bridge",
       "pos": "n",
@@ -4059,6 +4059,14 @@
     {
       "id": "breathing",
       "theme": "body",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
+      "id": "bredie",
+      "theme": "food",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -4530,7 +4538,7 @@
     },
     {
       "id": "burn",
-      "theme": "nature",
+      "theme": "bridge",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -5265,14 +5273,6 @@
       "in_lexicon": false
     },
     {
-      "id": "carob",
-      "theme": "food",
-      "pos": "n",
-      "synset": "",
-      "gloss": "",
-      "in_lexicon": false
-    },
-    {
       "id": "carpenter",
       "theme": "home",
       "pos": "n",
@@ -5601,6 +5601,14 @@
       "in_lexicon": false
     },
     {
+      "id": "cawl",
+      "theme": "food",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
       "id": "cd",
       "theme": "music",
       "pos": "n",
@@ -5865,6 +5873,14 @@
       "in_lexicon": false
     },
     {
+      "id": "champon",
+      "theme": "food",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
       "id": "chanfrin",
       "theme": "bridge",
       "pos": "n",
@@ -5873,8 +5889,24 @@
       "in_lexicon": false
     },
     {
+      "id": "chankonabe",
+      "theme": "food",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
       "id": "channel",
       "theme": "bridge",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
+      "id": "chanpuru",
+      "theme": "food",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -6314,6 +6346,14 @@
     },
     {
       "id": "church",
+      "theme": "bridge",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
+      "id": "chutney",
       "theme": "bridge",
       "pos": "n",
       "synset": "",
@@ -7065,14 +7105,6 @@
       "in_lexicon": false
     },
     {
-      "id": "comestible",
-      "theme": "food",
-      "pos": "n",
-      "synset": "",
-      "gloss": "",
-      "in_lexicon": false
-    },
-    {
       "id": "comet",
       "theme": "bridge",
       "pos": "n",
@@ -7754,7 +7786,7 @@
     },
     {
       "id": "corn",
-      "theme": "bridge",
+      "theme": "food",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -7907,6 +7939,14 @@
     {
       "id": "coucher",
       "theme": "bridge",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
+      "id": "coulibiac",
+      "theme": "food",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -8577,6 +8617,14 @@
       "in_lexicon": false
     },
     {
+      "id": "culinary",
+      "theme": "bridge",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
       "id": "cullis",
       "theme": "bridge",
       "pos": "n",
@@ -8619,14 +8667,6 @@
     {
       "id": "cupper",
       "theme": "sport",
-      "pos": "n",
-      "synset": "",
-      "gloss": "",
-      "in_lexicon": false
-    },
-    {
-      "id": "curd",
-      "theme": "food",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -9097,6 +9137,14 @@
       "in_lexicon": false
     },
     {
+      "id": "decorticator",
+      "theme": "bridge",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
       "id": "deed",
       "theme": "bridge",
       "pos": "n",
@@ -9483,6 +9531,14 @@
     {
       "id": "dhabihah",
       "theme": "bridge",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
+      "id": "dhansak",
+      "theme": "food",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -10219,6 +10275,14 @@
     {
       "id": "don",
       "theme": "bridge",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
+      "id": "donburi",
+      "theme": "food",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -11297,6 +11361,14 @@
       "in_lexicon": false
     },
     {
+      "id": "empyreuma",
+      "theme": "bridge",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
       "id": "enamel",
       "theme": "bridge",
       "pos": "n",
@@ -11483,6 +11555,14 @@
     {
       "id": "entree",
       "theme": "bridge",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
+      "id": "entremetier",
+      "theme": "food",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -11691,6 +11771,14 @@
     {
       "id": "estuary",
       "theme": "nature",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
+      "id": "eupione",
+      "theme": "bridge",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -12273,14 +12361,6 @@
       "in_lexicon": false
     },
     {
-      "id": "feedingstuff",
-      "theme": "bridge",
-      "pos": "n",
-      "synset": "",
-      "gloss": "",
-      "in_lexicon": false
-    },
-    {
       "id": "feel",
       "theme": "bridge",
       "pos": "n",
@@ -12722,7 +12802,7 @@
     },
     {
       "id": "fleshly",
-      "theme": "animals",
+      "theme": "bridge",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -12882,7 +12962,7 @@
     },
     {
       "id": "flour",
-      "theme": "food",
+      "theme": "bridge",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -13109,8 +13189,8 @@
       "theme": "food",
       "pos": "n",
       "synset": "",
-      "gloss": "food",
-      "in_lexicon": true
+      "gloss": "",
+      "in_lexicon": false
     },
     {
       "id": "foot",
@@ -13850,7 +13930,7 @@
     },
     {
       "id": "gamjatang",
-      "theme": "bridge",
+      "theme": "food",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -14019,6 +14099,14 @@
     {
       "id": "gazelle",
       "theme": "bridge",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
+      "id": "gazpacho",
+      "theme": "food",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -14266,7 +14354,7 @@
     },
     {
       "id": "glycerol",
-      "theme": "bridge",
+      "theme": "food",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -14795,6 +14883,14 @@
     {
       "id": "gully",
       "theme": "kitchen",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
+      "id": "gumbo",
+      "theme": "food",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -15737,6 +15833,14 @@
       "in_lexicon": false
     },
     {
+      "id": "herb",
+      "theme": "food",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
       "id": "herbelade",
       "theme": "food",
       "pos": "n",
@@ -15745,8 +15849,16 @@
       "in_lexicon": false
     },
     {
-      "id": "herbicarnivorous",
+      "id": "herber",
       "theme": "bridge",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
+      "id": "herbicarnivorous",
+      "theme": "food",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -16865,14 +16977,6 @@
       "in_lexicon": false
     },
     {
-      "id": "improver",
-      "theme": "bridge",
-      "pos": "n",
-      "synset": "",
-      "gloss": "",
-      "in_lexicon": false
-    },
-    {
       "id": "inch",
       "theme": "bridge",
       "pos": "n",
@@ -16971,14 +17075,6 @@
     {
       "id": "ingest",
       "theme": "body",
-      "pos": "n",
-      "synset": "",
-      "gloss": "",
-      "in_lexicon": false
-    },
-    {
-      "id": "ingredient",
-      "theme": "food",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -17601,6 +17697,14 @@
       "in_lexicon": false
     },
     {
+      "id": "jjigae",
+      "theme": "food",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
       "id": "job",
       "theme": "work",
       "pos": "n",
@@ -17729,6 +17833,14 @@
       "in_lexicon": false
     },
     {
+      "id": "julienne",
+      "theme": "food",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
       "id": "jumbotron",
       "theme": "bridge",
       "pos": "n",
@@ -17841,8 +17953,24 @@
       "in_lexicon": false
     },
     {
+      "id": "katsudon",
+      "theme": "food",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
       "id": "kayak",
       "theme": "bridge",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
+      "id": "kebab",
+      "theme": "food",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -17891,6 +18019,14 @@
     {
       "id": "kendhang",
       "theme": "music",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
+      "id": "kerite",
+      "theme": "bridge",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -18321,6 +18457,14 @@
       "in_lexicon": false
     },
     {
+      "id": "kushikatsu",
+      "theme": "food",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
       "id": "lab",
       "theme": "bridge",
       "pos": "n",
@@ -18601,6 +18745,22 @@
       "in_lexicon": false
     },
     {
+      "id": "lapskaus",
+      "theme": "food",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
+      "id": "larb",
+      "theme": "food",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
       "id": "large",
       "theme": "bridge",
       "pos": "n",
@@ -18818,7 +18978,7 @@
     },
     {
       "id": "leaves",
-      "theme": "nature",
+      "theme": "bridge",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -18986,7 +19146,7 @@
     },
     {
       "id": "lettuce",
-      "theme": "bridge",
+      "theme": "food",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -19353,6 +19513,14 @@
       "in_lexicon": false
     },
     {
+      "id": "lobscouse",
+      "theme": "food",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
       "id": "lobster",
       "theme": "bridge",
       "pos": "n",
@@ -19617,6 +19785,14 @@
       "in_lexicon": false
     },
     {
+      "id": "lug",
+      "theme": "bridge",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
       "id": "luge",
       "theme": "bridge",
       "pos": "n",
@@ -19698,6 +19874,14 @@
     },
     {
       "id": "lyceum",
+      "theme": "bridge",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
+      "id": "lycopene",
       "theme": "bridge",
       "pos": "n",
       "synset": "",
@@ -19947,6 +20131,22 @@
     {
       "id": "mandolin",
       "theme": "music",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
+      "id": "mandoline",
+      "theme": "bridge",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
+      "id": "mango",
+      "theme": "bridge",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -20266,7 +20466,7 @@
     },
     {
       "id": "meal",
-      "theme": "food",
+      "theme": "bridge",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -20489,6 +20689,14 @@
       "in_lexicon": false
     },
     {
+      "id": "metagee",
+      "theme": "food",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
       "id": "metal",
       "theme": "bridge",
       "pos": "n",
@@ -20569,6 +20777,14 @@
       "in_lexicon": false
     },
     {
+      "id": "microform",
+      "theme": "bridge",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
       "id": "microteaching",
       "theme": "school",
       "pos": "n",
@@ -20579,6 +20795,14 @@
     {
       "id": "microtoponymy",
       "theme": "nature",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
+      "id": "microvesicle",
+      "theme": "bridge",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -20761,6 +20985,14 @@
       "in_lexicon": false
     },
     {
+      "id": "minestrone",
+      "theme": "food",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
       "id": "minibar",
       "theme": "bridge",
       "pos": "n",
@@ -20795,6 +21027,14 @@
     {
       "id": "minstrel",
       "theme": "music",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
+      "id": "mirliton",
+      "theme": "bridge",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -20947,6 +21187,14 @@
     {
       "id": "monastery",
       "theme": "home",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
+      "id": "monesia",
+      "theme": "bridge",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -21593,7 +21841,23 @@
       "in_lexicon": false
     },
     {
+      "id": "namasu",
+      "theme": "food",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
       "id": "name",
+      "theme": "bridge",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
+      "id": "namul",
       "theme": "bridge",
       "pos": "n",
       "synset": "",
@@ -22313,14 +22577,6 @@
       "in_lexicon": false
     },
     {
-      "id": "nuts",
-      "theme": "bridge",
-      "pos": "n",
-      "synset": "",
-      "gloss": "",
-      "in_lexicon": false
-    },
-    {
       "id": "nuzzle",
       "theme": "body",
       "pos": "n",
@@ -22617,8 +22873,32 @@
       "in_lexicon": false
     },
     {
+      "id": "oildown",
+      "theme": "food",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
+      "id": "oilman",
+      "theme": "food",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
       "id": "oinker",
       "theme": "animals",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
+      "id": "okra",
+      "theme": "bridge",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -22699,6 +22979,14 @@
     {
       "id": "onfall",
       "theme": "weather",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
+      "id": "onion",
+      "theme": "food",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -23097,6 +23385,14 @@
       "in_lexicon": false
     },
     {
+      "id": "outgrade",
+      "theme": "bridge",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
       "id": "outhouse",
       "theme": "bridge",
       "pos": "n",
@@ -23401,6 +23697,14 @@
       "in_lexicon": false
     },
     {
+      "id": "palmitin",
+      "theme": "bridge",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
       "id": "palomino",
       "theme": "animals",
       "pos": "n",
@@ -23603,6 +23907,14 @@
     {
       "id": "paraeducator",
       "theme": "school",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
+      "id": "paratha",
+      "theme": "food",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -24361,6 +24673,14 @@
       "in_lexicon": false
     },
     {
+      "id": "pickle",
+      "theme": "food",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
       "id": "pickup",
       "theme": "bridge",
       "pos": "n",
@@ -24395,6 +24715,14 @@
     {
       "id": "piece",
       "theme": "bridge",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
+      "id": "pieplant",
+      "theme": "food",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -24571,6 +24899,14 @@
     {
       "id": "piroplasma",
       "theme": "animals",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
+      "id": "pirozhki",
+      "theme": "food",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -25401,6 +25737,14 @@
       "in_lexicon": false
     },
     {
+      "id": "potherb",
+      "theme": "food",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
       "id": "pothunter",
       "theme": "bridge",
       "pos": "n",
@@ -25410,7 +25754,7 @@
     },
     {
       "id": "potpie",
-      "theme": "bridge",
+      "theme": "food",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -25651,6 +25995,14 @@
     {
       "id": "principal",
       "theme": "bridge",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
+      "id": "printanier",
+      "theme": "food",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -26011,6 +26363,14 @@
     {
       "id": "pump",
       "theme": "bridge",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
+      "id": "pumpkin",
+      "theme": "food",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -26425,6 +26785,14 @@
       "in_lexicon": false
     },
     {
+      "id": "radish",
+      "theme": "food",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
       "id": "raft",
       "theme": "nature",
       "pos": "n",
@@ -26737,6 +27105,14 @@
       "in_lexicon": false
     },
     {
+      "id": "ravigote",
+      "theme": "food",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
       "id": "ravioli",
       "theme": "food",
       "pos": "n",
@@ -27011,6 +27387,14 @@
     {
       "id": "reliction",
       "theme": "nature",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
+      "id": "relish",
+      "theme": "bridge",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -28137,6 +28521,14 @@
       "in_lexicon": false
     },
     {
+      "id": "salad",
+      "theme": "food",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
       "id": "salary",
       "theme": "work",
       "pos": "n",
@@ -28225,6 +28617,14 @@
       "in_lexicon": false
     },
     {
+      "id": "samosa",
+      "theme": "food",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
       "id": "sancocho",
       "theme": "food",
       "pos": "n",
@@ -28257,6 +28657,14 @@
       "in_lexicon": false
     },
     {
+      "id": "saprophagan",
+      "theme": "bridge",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
       "id": "sari",
       "theme": "clothes",
       "pos": "n",
@@ -28267,6 +28675,14 @@
     {
       "id": "sash",
       "theme": "bridge",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
+      "id": "sass",
+      "theme": "body",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -29849,6 +30265,14 @@
       "in_lexicon": false
     },
     {
+      "id": "sizzler",
+      "theme": "food",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
       "id": "skeleton",
       "theme": "bridge",
       "pos": "n",
@@ -30249,6 +30673,14 @@
       "in_lexicon": false
     },
     {
+      "id": "slumgullion",
+      "theme": "food",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
       "id": "slush",
       "theme": "bridge",
       "pos": "n",
@@ -30266,6 +30698,14 @@
     },
     {
       "id": "small",
+      "theme": "bridge",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
+      "id": "smallholding",
       "theme": "bridge",
       "pos": "n",
       "synset": "",
@@ -30969,14 +31409,6 @@
       "in_lexicon": false
     },
     {
-      "id": "soylent",
-      "theme": "food",
-      "pos": "n",
-      "synset": "",
-      "gloss": "",
-      "in_lexicon": false
-    },
-    {
       "id": "spa",
       "theme": "bridge",
       "pos": "n",
@@ -31073,6 +31505,14 @@
       "in_lexicon": false
     },
     {
+      "id": "spear",
+      "theme": "bridge",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
       "id": "species",
       "theme": "bridge",
       "pos": "n",
@@ -31145,6 +31585,14 @@
       "in_lexicon": false
     },
     {
+      "id": "spice",
+      "theme": "food",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
       "id": "spicule",
       "theme": "bridge",
       "pos": "n",
@@ -31163,6 +31611,14 @@
     {
       "id": "spike",
       "theme": "bridge",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
+      "id": "spinach",
+      "theme": "food",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -31401,6 +31857,14 @@
       "in_lexicon": false
     },
     {
+      "id": "squash",
+      "theme": "bridge",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
       "id": "squirrel",
       "theme": "bridge",
       "pos": "n",
@@ -31554,14 +32018,6 @@
     },
     {
       "id": "starch",
-      "theme": "food",
-      "pos": "n",
-      "synset": "",
-      "gloss": "",
-      "in_lexicon": false
-    },
-    {
-      "id": "starches",
       "theme": "food",
       "pos": "n",
       "synset": "",
@@ -33945,6 +34401,22 @@
       "in_lexicon": false
     },
     {
+      "id": "tomato",
+      "theme": "food",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
+      "id": "tomatoes",
+      "theme": "food",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
       "id": "tombola",
       "theme": "bridge",
       "pos": "n",
@@ -34585,6 +35057,14 @@
       "in_lexicon": false
     },
     {
+      "id": "triglyceride",
+      "theme": "bridge",
+      "pos": "n",
+      "synset": "",
+      "gloss": "",
+      "in_lexicon": false
+    },
+    {
       "id": "trim",
       "theme": "clothes",
       "pos": "n",
@@ -35097,14 +35577,6 @@
       "in_lexicon": false
     },
     {
-      "id": "unfood",
-      "theme": "food",
-      "pos": "n",
-      "synset": "",
-      "gloss": "",
-      "in_lexicon": false
-    },
-    {
       "id": "unhinge",
       "theme": "home",
       "pos": "n",
@@ -35434,11 +35906,11 @@
     },
     {
       "id": "vegetable",
-      "theme": "bridge",
+      "theme": "food",
       "pos": "n",
       "synset": "",
-      "gloss": "",
-      "in_lexicon": false
+      "gloss": "edible plant",
+      "in_lexicon": true
     },
     {
       "id": "vegetables",
@@ -36170,7 +36642,7 @@
     },
     {
       "id": "wastey",
-      "theme": "bridge",
+      "theme": "food",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -37274,7 +37746,7 @@
     },
     {
       "id": "yam",
-      "theme": "bridge",
+      "theme": "food",
       "pos": "n",
       "synset": "",
       "gloss": "",
@@ -40028,6 +40500,14 @@
     },
     {
       "source": "animal",
+      "target": "vegetable",
+      "weight": 0.85,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "animal",
       "target": "wolf",
       "weight": 1.0,
       "relation": "IsA",
@@ -40443,16 +40923,24 @@
       "target_synset": ""
     },
     {
-      "source": "antimeat",
-      "target": "foodstuff",
+      "source": "antipasto",
+      "target": "cheese",
       "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
     },
     {
-      "source": "antimeat",
-      "target": "meat",
+      "source": "antipasto",
+      "target": "food",
+      "weight": 0.5,
+      "relation": "IsA",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "antipasto",
+      "target": "vegetable",
       "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
@@ -40934,6 +41422,14 @@
       "source": "apple",
       "target": "tree",
       "weight": 4.297,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "apple",
+      "target": "vegetable",
+      "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
@@ -41663,6 +42159,22 @@
       "target": "heart",
       "weight": 1.0,
       "relation": "AtLocation",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "artichoke",
+      "target": "heart",
+      "weight": 1.0,
+      "relation": "AtLocation",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "artichoke",
+      "target": "vegetable",
+      "weight": 2.0,
+      "relation": "IsA",
       "source_synset": "",
       "target_synset": ""
     },
@@ -45515,6 +46027,14 @@
       "target_synset": ""
     },
     {
+      "source": "bean",
+      "target": "vegetable",
+      "weight": 2.828,
+      "relation": "IsA",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "beanbag",
       "target": "house",
       "weight": 1.0,
@@ -45543,6 +46063,14 @@
       "target": "sun",
       "weight": 1.0,
       "relation": "AtLocation",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "beans",
+      "target": "vegetable",
+      "weight": 0.136,
+      "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
     },
@@ -48267,6 +48795,14 @@
       "target_synset": ""
     },
     {
+      "source": "bisque",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "bit",
       "target": "garden",
       "weight": 0.155,
@@ -48485,6 +49021,22 @@
     {
       "source": "blade",
       "target": "tooth",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "blanc",
+      "target": "meat",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "blanc",
+      "target": "vegetable",
       "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
@@ -49683,22 +50235,6 @@
       "target_synset": ""
     },
     {
-      "source": "bocconcini",
-      "target": "cheese",
-      "weight": 1.0,
-      "relation": "RelatedTo",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "bocconcini",
-      "target": "foodstuff",
-      "weight": 1.0,
-      "relation": "RelatedTo",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
       "source": "bodice",
       "target": "dress",
       "weight": 2.0,
@@ -49862,6 +50398,14 @@
       "source": "body",
       "target": "sun",
       "weight": 0.909,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "body",
+      "target": "vegetable",
+      "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
@@ -51611,18 +52155,18 @@
       "target_synset": ""
     },
     {
-      "source": "brains",
-      "target": "dog",
+      "source": "brain",
+      "target": "vegetable",
       "weight": 1.0,
-      "relation": "HasA",
+      "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
     },
     {
       "source": "brains",
-      "target": "foodstuff",
+      "target": "dog",
       "weight": 1.0,
-      "relation": "RelatedTo",
+      "relation": "HasA",
       "source_synset": "",
       "target_synset": ""
     },
@@ -51916,14 +52460,6 @@
     },
     {
       "source": "bread",
-      "target": "foodstuff",
-      "weight": 1.0,
-      "relation": "RelatedTo",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "bread",
       "target": "meat",
       "weight": 0.104,
       "relation": "RelatedTo",
@@ -52039,22 +52575,6 @@
       "target": "ship",
       "weight": 1.0,
       "relation": "RelatedTo",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "breadstuff",
-      "target": "bread",
-      "weight": 2.0,
-      "relation": "Synonym",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "breadstuff",
-      "target": "foodstuff",
-      "weight": 2.0,
-      "relation": "IsA",
       "source_synset": "",
       "target_synset": ""
     },
@@ -52382,6 +52902,22 @@
       "source": "breathing",
       "target": "wind",
       "weight": 0.179,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "bredie",
+      "target": "meat",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "bredie",
+      "target": "vegetable",
+      "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
@@ -52835,6 +53371,14 @@
       "target_synset": ""
     },
     {
+      "source": "broccoli",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "brochette",
       "target": "food",
       "weight": 1.0,
@@ -52845,6 +53389,14 @@
     {
       "source": "brochette",
       "target": "meat",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "brochette",
+      "target": "vegetable",
       "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
@@ -52918,6 +53470,14 @@
       "source": "broth",
       "target": "soup",
       "weight": 5.063,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "broth",
+      "target": "vegetable",
+      "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
@@ -53811,6 +54371,14 @@
       "target_synset": ""
     },
     {
+      "source": "burgoo",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "burn",
       "target": "grass",
       "weight": 1.0,
@@ -53822,6 +54390,14 @@
       "source": "burn",
       "target": "sun",
       "weight": 0.779,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "burn",
+      "target": "vegetable",
+      "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
@@ -54531,6 +55107,14 @@
       "target_synset": ""
     },
     {
+      "source": "cabbage",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "IsA",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "cabin",
       "target": "home",
       "weight": 1.0,
@@ -54886,14 +55470,6 @@
       "source": "cake",
       "target": "food",
       "weight": 10.666,
-      "relation": "RelatedTo",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "cake",
-      "target": "foodstuff",
-      "weight": 0.732,
       "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
@@ -55276,6 +55852,14 @@
     },
     {
       "source": "can",
+      "target": "vegetable",
+      "weight": 0.108,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "can",
       "target": "water",
       "weight": 1.0,
       "relation": "AtLocation",
@@ -55503,14 +56087,6 @@
       "target": "food",
       "weight": 1.0,
       "relation": "IsA",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "candy",
-      "target": "foodstuff",
-      "weight": 0.169,
-      "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
     },
@@ -56429,22 +57005,6 @@
     {
       "source": "carnivore",
       "target": "meat",
-      "weight": 1.0,
-      "relation": "RelatedTo",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "carob",
-      "target": "foodstuff",
-      "weight": 2.0,
-      "relation": "IsA",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "carob",
-      "target": "tree",
       "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
@@ -57675,6 +58235,22 @@
       "target_synset": ""
     },
     {
+      "source": "cawl",
+      "target": "soup",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "cawl",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "cd",
       "target": "music",
       "weight": 1.0,
@@ -58539,6 +59115,22 @@
       "target_synset": ""
     },
     {
+      "source": "champon",
+      "target": "soup",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "champon",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "chanfrin",
       "target": "head",
       "weight": 1.0,
@@ -58549,6 +59141,22 @@
     {
       "source": "chanfrin",
       "target": "horse",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "chankonabe",
+      "target": "meat",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "chankonabe",
+      "target": "vegetable",
       "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
@@ -58606,6 +59214,22 @@
       "source": "channel",
       "target": "weather",
       "weight": 1.322,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "chanpuru",
+      "target": "meat",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "chanpuru",
+      "target": "vegetable",
+      "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
@@ -60151,6 +60775,30 @@
       "target": "piano",
       "weight": 2.0,
       "relation": "AtLocation",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "chutney",
+      "target": "food",
+      "weight": 0.5,
+      "relation": "IsA",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "chutney",
+      "target": "music",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "chutney",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
     },
@@ -63179,22 +63827,6 @@
       "target_synset": ""
     },
     {
-      "source": "comestible",
-      "target": "food",
-      "weight": 2.0,
-      "relation": "IsA",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "comestible",
-      "target": "foodstuff",
-      "weight": 1.0,
-      "relation": "Synonym",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
       "source": "comet",
       "target": "body",
       "weight": 1.0,
@@ -64539,6 +65171,14 @@
       "target_synset": ""
     },
     {
+      "source": "congee",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "congress",
       "target": "body",
       "weight": 0.101,
@@ -65699,6 +66339,14 @@
       "target_synset": ""
     },
     {
+      "source": "corn",
+      "target": "vegetable",
+      "weight": 8.944,
+      "relation": "IsA",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "cornbread",
       "target": "bread",
       "weight": 1.0,
@@ -66115,6 +66763,14 @@
       "target_synset": ""
     },
     {
+      "source": "cotton",
+      "target": "vegetable",
+      "weight": 0.178,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "couch",
       "target": "bed",
       "weight": 2.0,
@@ -66189,6 +66845,22 @@
     {
       "source": "coucher",
       "target": "book",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "coulibiac",
+      "target": "meat",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "coulibiac",
+      "target": "vegetable",
       "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
@@ -67676,14 +68348,6 @@
     },
     {
       "source": "cream",
-      "target": "foodstuff",
-      "weight": 1.0,
-      "relation": "IsA",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "cream",
       "target": "milk",
       "weight": 1.317,
       "relation": "RelatedTo",
@@ -68115,6 +68779,14 @@
       "target_synset": ""
     },
     {
+      "source": "crop",
+      "target": "vegetable",
+      "weight": 1.026,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "croquette",
       "target": "food",
       "weight": 1.0,
@@ -68125,6 +68797,14 @@
     {
       "source": "croquette",
       "target": "meat",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "croquette",
+      "target": "vegetable",
       "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
@@ -68827,6 +69507,22 @@
       "target_synset": ""
     },
     {
+      "source": "culinary",
+      "target": "kitchen",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "culinary",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "cullis",
       "target": "meat",
       "weight": 1.0,
@@ -69005,22 +69701,6 @@
     {
       "source": "cupper",
       "target": "sport",
-      "weight": 1.0,
-      "relation": "RelatedTo",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "curd",
-      "target": "foodstuff",
-      "weight": 2.0,
-      "relation": "IsA",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "curd",
-      "target": "milk",
       "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
@@ -70411,6 +71091,22 @@
       "target_synset": ""
     },
     {
+      "source": "decorticator",
+      "target": "animal",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "decorticator",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "deed",
       "target": "contract",
       "weight": 1.0,
@@ -71731,6 +72427,22 @@
       "target_synset": ""
     },
     {
+      "source": "dhansak",
+      "target": "meat",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "dhansak",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "dholak",
       "target": "drum",
       "weight": 1.0,
@@ -72294,6 +73006,14 @@
       "source": "dip",
       "target": "tree",
       "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "dip",
+      "target": "vegetable",
+      "weight": 0.114,
       "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
@@ -74157,6 +74877,22 @@
     {
       "source": "don",
       "target": "river",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "donburi",
+      "target": "meat",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "donburi",
+      "target": "vegetable",
       "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
@@ -77348,14 +78084,6 @@
     },
     {
       "source": "edible",
-      "target": "foodstuff",
-      "weight": 1.0,
-      "relation": "RelatedTo",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "edible",
       "target": "garden",
       "weight": 0.166,
       "relation": "RelatedTo",
@@ -77596,14 +78324,6 @@
     },
     {
       "source": "egg",
-      "target": "foodstuff",
-      "weight": 2.0,
-      "relation": "IsA",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "egg",
       "target": "home",
       "weight": 0.243,
       "relation": "RelatedTo",
@@ -77637,6 +78357,14 @@
     {
       "source": "eggah",
       "target": "meat",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "eggah",
+      "target": "vegetable",
       "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
@@ -78291,6 +79019,22 @@
       "target_synset": ""
     },
     {
+      "source": "empyreuma",
+      "target": "animal",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "empyreuma",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "enamel",
       "target": "coat",
       "weight": 1.0,
@@ -78883,6 +79627,22 @@
       "target_synset": ""
     },
     {
+      "source": "entremetier",
+      "target": "soup",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "entremetier",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "entry",
       "target": "door",
       "weight": 5.134,
@@ -79415,6 +80175,22 @@
       "target": "water",
       "weight": 1.0,
       "relation": "IsA",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "eupione",
+      "target": "animal",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "eupione",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
     },
@@ -81100,6 +81876,14 @@
     },
     {
       "source": "farm",
+      "target": "vegetable",
+      "weight": 0.928,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "farm",
       "target": "work",
       "weight": 1.0,
       "relation": "RelatedTo",
@@ -81174,6 +81958,14 @@
       "source": "farmer",
       "target": "song",
       "weight": 0.106,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "farmer",
+      "target": "vegetable",
+      "weight": 0.25,
       "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
@@ -81693,22 +82485,6 @@
     {
       "source": "feed",
       "target": "soup",
-      "weight": 1.0,
-      "relation": "RelatedTo",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "feedingstuff",
-      "target": "foodstuff",
-      "weight": 1.0,
-      "relation": "RelatedTo",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "feedingstuff",
-      "target": "livestock",
       "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
@@ -83539,6 +84315,14 @@
       "target_synset": ""
     },
     {
+      "source": "fleshly",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "fleshmeat",
       "target": "animal",
       "weight": 1.0,
@@ -84044,14 +84828,6 @@
     },
     {
       "source": "flour",
-      "target": "foodstuff",
-      "weight": 2.0,
-      "relation": "IsA",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "flour",
       "target": "kitchen",
       "weight": 1.0,
       "relation": "AtLocation",
@@ -84150,6 +84926,14 @@
       "source": "flower",
       "target": "tree",
       "weight": 0.346,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "flower",
+      "target": "vegetable",
+      "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
@@ -84796,14 +85580,6 @@
     },
     {
       "source": "food",
-      "target": "foodstuff",
-      "weight": 2.0,
-      "relation": "IsA",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "food",
       "target": "fork",
       "weight": 1.0,
       "relation": "RelatedTo",
@@ -84948,6 +85724,14 @@
     },
     {
       "source": "food",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "IsA",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "food",
       "target": "water",
       "weight": 2.0,
       "relation": "IsA",
@@ -84967,6 +85751,30 @@
       "target": "food",
       "weight": 1.0,
       "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "foodstuff",
+      "target": "bread",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "foodstuff",
+      "target": "egg",
+      "weight": 2.0,
+      "relation": "IsA",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "foodstuff",
+      "target": "food",
+      "weight": 2.0,
+      "relation": "IsA",
       "source_synset": "",
       "target_synset": ""
     },
@@ -86611,6 +87419,14 @@
       "target_synset": ""
     },
     {
+      "source": "frittata",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "frock",
       "target": "coat",
       "weight": 1.0,
@@ -86919,6 +87735,14 @@
       "target": "tree",
       "weight": 4.0,
       "relation": "AtLocation",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "fruit",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
     },
@@ -87875,6 +88699,14 @@
       "target_synset": ""
     },
     {
+      "source": "gamjatang",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "gape",
       "target": "cat",
       "weight": 1.0,
@@ -87987,6 +88819,14 @@
       "target_synset": ""
     },
     {
+      "source": "garbure",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "gardant",
       "target": "body",
       "weight": 1.0,
@@ -88030,6 +88870,14 @@
       "source": "garden",
       "target": "nature",
       "weight": 0.135,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "garden",
+      "target": "vegetable",
+      "weight": 3.783,
       "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
@@ -88511,6 +89359,30 @@
       "target": "water",
       "weight": 1.0,
       "relation": "AtLocation",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "gazpacho",
+      "target": "food",
+      "weight": 0.5,
+      "relation": "IsA",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "gazpacho",
+      "target": "soup",
+      "weight": 2.0,
+      "relation": "IsA",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "gazpacho",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
     },
@@ -89411,6 +90283,14 @@
       "target_synset": ""
     },
     {
+      "source": "glycerol",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "gnathostegite",
       "target": "mouth",
       "weight": 1.0,
@@ -89908,14 +90788,6 @@
     },
     {
       "source": "grain",
-      "target": "foodstuff",
-      "weight": 2.0,
-      "relation": "IsA",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "grain",
       "target": "fork",
       "weight": 1.0,
       "relation": "RelatedTo",
@@ -89941,6 +90813,14 @@
     {
       "source": "grain",
       "target": "tree",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "grain",
+      "target": "vegetable",
       "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
@@ -90087,6 +90967,14 @@
       "target": "tree",
       "weight": 2.0,
       "relation": "AtLocation",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "grass",
+      "target": "vegetable",
+      "weight": 0.101,
+      "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
     },
@@ -90628,9 +91516,9 @@
     },
     {
       "source": "grocery",
-      "target": "foodstuff",
-      "weight": 2.0,
-      "relation": "Synonym",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "IsA",
       "source_synset": "",
       "target_synset": ""
     },
@@ -91287,6 +92175,22 @@
       "target": "tram",
       "weight": 1.0,
       "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "gumbo",
+      "target": "soup",
+      "weight": 2.0,
+      "relation": "IsA",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "gumbo",
+      "target": "vegetable",
+      "weight": 2.0,
+      "relation": "IsA",
       "source_synset": "",
       "target_synset": ""
     },
@@ -94739,6 +95643,30 @@
       "target_synset": ""
     },
     {
+      "source": "herb",
+      "target": "food",
+      "weight": 0.5,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "herb",
+      "target": "grass",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "herb",
+      "target": "vegetable",
+      "weight": 2.0,
+      "relation": "IsA",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "herbelade",
       "target": "egg",
       "weight": 1.0,
@@ -94755,6 +95683,22 @@
       "target_synset": ""
     },
     {
+      "source": "herber",
+      "target": "garden",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "herber",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "herbicarnivorous",
       "target": "animal",
       "weight": 1.0,
@@ -94765,6 +95709,14 @@
     {
       "source": "herbicarnivorous",
       "target": "food",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "herbicarnivorous",
+      "target": "vegetable",
       "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
@@ -96947,6 +97899,14 @@
       "target_synset": ""
     },
     {
+      "source": "hotdish",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "hotel",
       "target": "house",
       "weight": 1.0,
@@ -98619,22 +99579,6 @@
       "target_synset": ""
     },
     {
-      "source": "improver",
-      "target": "dress",
-      "weight": 1.0,
-      "relation": "RelatedTo",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "improver",
-      "target": "foodstuff",
-      "weight": 1.0,
-      "relation": "RelatedTo",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
       "source": "inch",
       "target": "hand",
       "weight": 1.0,
@@ -98927,38 +99871,6 @@
       "target": "mouth",
       "weight": 1.0,
       "relation": "RelatedTo",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "ingredient",
-      "target": "bread",
-      "weight": 0.173,
-      "relation": "RelatedTo",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "ingredient",
-      "target": "egg",
-      "weight": 0.492,
-      "relation": "RelatedTo",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "ingredient",
-      "target": "food",
-      "weight": 1.0,
-      "relation": "RelatedTo",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "ingredient",
-      "target": "foodstuff",
-      "weight": 2.0,
-      "relation": "IsA",
       "source_synset": "",
       "target_synset": ""
     },
@@ -101155,6 +102067,22 @@
       "target_synset": ""
     },
     {
+      "source": "jjigae",
+      "target": "meat",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "jjigae",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "job",
       "target": "office",
       "weight": 0.535,
@@ -101468,14 +102396,6 @@
     },
     {
       "source": "juice",
-      "target": "foodstuff",
-      "weight": 2.0,
-      "relation": "IsA",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "juice",
       "target": "milk",
       "weight": 4.595,
       "relation": "RelatedTo",
@@ -101533,6 +102453,22 @@
     {
       "source": "juku",
       "target": "school",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "julienne",
+      "target": "soup",
+      "weight": 2.0,
+      "relation": "IsA",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "julienne",
+      "target": "vegetable",
       "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
@@ -101811,6 +102747,22 @@
       "target_synset": ""
     },
     {
+      "source": "katsudon",
+      "target": "egg",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "katsudon",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "kayak",
       "target": "travel",
       "weight": 1.0,
@@ -101823,6 +102775,30 @@
       "target": "vehicle",
       "weight": 1.0,
       "relation": "IsA",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kebab",
+      "target": "food",
+      "weight": 0.5,
+      "relation": "IsA",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kebab",
+      "target": "meat",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kebab",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
     },
@@ -101933,6 +102909,22 @@
     {
       "source": "kendhang",
       "target": "music",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kerite",
+      "target": "animal",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kerite",
+      "target": "vegetable",
       "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
@@ -103051,6 +104043,14 @@
       "target_synset": ""
     },
     {
+      "source": "kottu",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "kousso",
       "target": "flower",
       "weight": 1.0,
@@ -103167,6 +104167,22 @@
       "target": "shirt",
       "weight": 2.0,
       "relation": "IsA",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kushikatsu",
+      "target": "meat",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "kushikatsu",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
     },
@@ -104085,6 +105101,38 @@
     {
       "source": "lap",
       "target": "wind",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "lapskaus",
+      "target": "meat",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "lapskaus",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "larb",
+      "target": "meat",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "larb",
+      "target": "vegetable",
       "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
@@ -105084,6 +106132,14 @@
     },
     {
       "source": "leaves",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "leaves",
       "target": "wind",
       "weight": 0.224,
       "relation": "RelatedTo",
@@ -105710,6 +106766,14 @@
       "source": "lettuce",
       "target": "food",
       "weight": 1.0,
+      "relation": "IsA",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "lettuce",
+      "target": "vegetable",
+      "weight": 4.472,
       "relation": "IsA",
       "source_synset": "",
       "target_synset": ""
@@ -107419,6 +108483,22 @@
       "target_synset": ""
     },
     {
+      "source": "lobscouse",
+      "target": "meat",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "lobscouse",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "lobster",
       "target": "animal",
       "weight": 0.175,
@@ -108387,6 +109467,22 @@
       "target_synset": ""
     },
     {
+      "source": "lug",
+      "target": "ear",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "lug",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "luge",
       "target": "sport",
       "weight": 1.0,
@@ -108653,6 +109749,22 @@
     {
       "source": "lyceum",
       "target": "school",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "lycopene",
+      "target": "animal",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "lycopene",
+      "target": "vegetable",
       "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
@@ -109163,6 +110275,14 @@
       "target_synset": ""
     },
     {
+      "source": "malatang",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "malemploy",
       "target": "job",
       "weight": 1.0,
@@ -109613,6 +110733,38 @@
     {
       "source": "mandolin",
       "target": "violin",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "mandoline",
+      "target": "utensil",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "mandoline",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "mango",
+      "target": "tree",
+      "weight": 1.0,
+      "relation": "IsA",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "mango",
+      "target": "vegetable",
       "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
@@ -110123,6 +111275,14 @@
       "target_synset": ""
     },
     {
+      "source": "market",
+      "target": "vegetable",
+      "weight": 0.239,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "marmite",
       "target": "pot",
       "weight": 2.0,
@@ -110612,14 +111772,6 @@
     },
     {
       "source": "material",
-      "target": "foodstuff",
-      "weight": 1.0,
-      "relation": "RelatedTo",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "material",
       "target": "glass",
       "weight": 6.042,
       "relation": "RelatedTo",
@@ -110855,14 +112007,6 @@
       "target": "food",
       "weight": 1.0,
       "relation": "RelatedTo",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "meal",
-      "target": "foodstuff",
-      "weight": 2.0,
-      "relation": "IsA",
       "source_synset": "",
       "target_synset": ""
     },
@@ -111571,6 +112715,22 @@
       "target_synset": ""
     },
     {
+      "source": "metagee",
+      "target": "meat",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "metagee",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "metal",
       "target": "bicycle",
       "weight": 3.464,
@@ -111899,6 +113059,22 @@
       "target_synset": ""
     },
     {
+      "source": "microform",
+      "target": "animal",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "microform",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "microteaching",
       "target": "lesson",
       "weight": 1.0,
@@ -111925,6 +113101,22 @@
     {
       "source": "microtoponymy",
       "target": "mountain",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "microvesicle",
+      "target": "animal",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "microvesicle",
+      "target": "vegetable",
       "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
@@ -112030,6 +113222,14 @@
       "source": "milk",
       "target": "sheep",
       "weight": 0.181,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "milk",
+      "target": "vegetable",
+      "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
@@ -112372,8 +113572,40 @@
     },
     {
       "source": "mineral",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "mineral",
       "target": "water",
       "weight": 0.164,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "minestrone",
+      "target": "food",
+      "weight": 0.5,
+      "relation": "IsA",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "minestrone",
+      "target": "soup",
+      "weight": 1.398,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "minestrone",
+      "target": "vegetable",
+      "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
@@ -112469,6 +113701,22 @@
     {
       "source": "minstrel",
       "target": "song",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "mirliton",
+      "target": "hat",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "mirliton",
+      "target": "vegetable",
       "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
@@ -112965,6 +114213,22 @@
     {
       "source": "monastery",
       "target": "house",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "monesia",
+      "target": "tree",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "monesia",
+      "target": "vegetable",
       "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
@@ -114867,6 +116131,14 @@
       "target_synset": ""
     },
     {
+      "source": "mushroom",
+      "target": "vegetable",
+      "weight": 2.0,
+      "relation": "IsA",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "music",
       "target": "note",
       "weight": 5.633,
@@ -115131,6 +116403,22 @@
       "target_synset": ""
     },
     {
+      "source": "namasu",
+      "target": "meat",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "namasu",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "name",
       "target": "animal",
       "weight": 0.178,
@@ -115174,6 +116462,22 @@
       "source": "name",
       "target": "weather",
       "weight": 0.164,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "namul",
+      "target": "grass",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "namul",
+      "target": "vegetable",
+      "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
@@ -117259,30 +118563,6 @@
       "target_synset": ""
     },
     {
-      "source": "nuts",
-      "target": "foodstuff",
-      "weight": 1.0,
-      "relation": "IsA",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "nuts",
-      "target": "soup",
-      "weight": 0.278,
-      "relation": "RelatedTo",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "nuts",
-      "target": "tree",
-      "weight": 1.0,
-      "relation": "AtLocation",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
       "source": "nuzzle",
       "target": "house",
       "weight": 1.0,
@@ -118228,8 +119508,48 @@
     },
     {
       "source": "oil",
+      "target": "vegetable",
+      "weight": 0.336,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "oil",
       "target": "water",
       "weight": 1.595,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "oildown",
+      "target": "meat",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "oildown",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "oilman",
+      "target": "food",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "oilman",
+      "target": "vegetable",
+      "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
@@ -118247,6 +119567,22 @@
       "target": "pig",
       "weight": 1.0,
       "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "okra",
+      "target": "flower",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "okra",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "IsA",
       "source_synset": "",
       "target_synset": ""
     },
@@ -118287,6 +119623,14 @@
       "target": "tree",
       "weight": 1.0,
       "relation": "IsA",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "olive",
+      "target": "vegetable",
+      "weight": 0.148,
+      "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
     },
@@ -118487,6 +119831,30 @@
       "target": "snow",
       "weight": 1.0,
       "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "onion",
+      "target": "ball",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "onion",
+      "target": "soup",
+      "weight": 0.453,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "onion",
+      "target": "vegetable",
+      "weight": 2.0,
+      "relation": "IsA",
       "source_synset": "",
       "target_synset": ""
     },
@@ -119787,6 +121155,22 @@
       "target_synset": ""
     },
     {
+      "source": "outgrade",
+      "target": "animal",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "outgrade",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "outhouse",
       "target": "house",
       "weight": 1.0,
@@ -120891,6 +122275,22 @@
       "target_synset": ""
     },
     {
+      "source": "palmitin",
+      "target": "animal",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "palmitin",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "palomino",
       "target": "coat",
       "weight": 1.0,
@@ -121565,6 +122965,30 @@
     {
       "source": "paraeducator",
       "target": "teacher",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "paratha",
+      "target": "bread",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "paratha",
+      "target": "food",
+      "weight": 0.5,
+      "relation": "IsA",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "paratha",
+      "target": "vegetable",
       "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
@@ -122878,6 +124302,14 @@
       "source": "pea",
       "target": "soup",
       "weight": 0.712,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "pea",
+      "target": "vegetable",
+      "weight": 2.282,
       "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
@@ -124443,6 +125875,30 @@
       "target_synset": ""
     },
     {
+      "source": "pick",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "pickle",
+      "target": "food",
+      "weight": 1.0,
+      "relation": "IsA",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "pickle",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "IsA",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "pickup",
       "target": "ball",
       "weight": 1.0,
@@ -124631,6 +126087,22 @@
       "target": "task",
       "weight": 1.0,
       "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "pieplant",
+      "target": "garden",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "pieplant",
+      "target": "vegetable",
+      "weight": 2.0,
+      "relation": "IsA",
       "source_synset": "",
       "target_synset": ""
     },
@@ -125052,14 +126524,6 @@
     },
     {
       "source": "pipe",
-      "target": "foodstuff",
-      "weight": 1.0,
-      "relation": "RelatedTo",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "pipe",
       "target": "hat",
       "weight": 1.0,
       "relation": "RelatedTo",
@@ -125165,6 +126629,22 @@
     {
       "source": "piroplasma",
       "target": "sheep",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "pirozhki",
+      "target": "meat",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "pirozhki",
+      "target": "vegetable",
       "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
@@ -125319,6 +126799,14 @@
       "target": "plate",
       "weight": 2.0,
       "relation": "AtLocation",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "pizza",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
     },
@@ -125934,6 +127422,14 @@
       "source": "plant",
       "target": "tree",
       "weight": 8.203,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "plant",
+      "target": "vegetable",
+      "weight": 2.756,
       "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
@@ -128323,6 +129819,14 @@
       "target_synset": ""
     },
     {
+      "source": "potato",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "IsA",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "potatoes",
       "target": "food",
       "weight": 2.828,
@@ -128343,6 +129847,14 @@
       "target": "snow",
       "weight": 0.146,
       "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "potatoes",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "IsA",
       "source_synset": "",
       "target_synset": ""
     },
@@ -128383,6 +129895,22 @@
       "target": "pot",
       "weight": 2.0,
       "relation": "Synonym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "potherb",
+      "target": "flower",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "potherb",
+      "target": "vegetable",
+      "weight": 2.0,
+      "relation": "IsA",
       "source_synset": "",
       "target_synset": ""
     },
@@ -128429,6 +129957,14 @@
     {
       "source": "potpie",
       "target": "pot",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "potpie",
+      "target": "vegetable",
       "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
@@ -129251,6 +130787,22 @@
       "target_synset": ""
     },
     {
+      "source": "printanier",
+      "target": "soup",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "printanier",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "printer",
       "target": "office",
       "weight": 3.464,
@@ -129487,6 +131039,14 @@
       "target": "sheep",
       "weight": 0.268,
       "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "produce",
+      "target": "vegetable",
+      "weight": 2.0,
+      "relation": "IsA",
       "source_synset": "",
       "target_synset": ""
     },
@@ -130419,6 +131979,22 @@
       "target_synset": ""
     },
     {
+      "source": "pumpkin",
+      "target": "flower",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "pumpkin",
+      "target": "vegetable",
+      "weight": 2.0,
+      "relation": "IsA",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "punch",
       "target": "bear",
       "weight": 1.0,
@@ -131043,6 +132619,14 @@
       "target_synset": ""
     },
     {
+      "source": "quiche",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "quilt",
       "target": "bed",
       "weight": 1.0,
@@ -131547,6 +133131,22 @@
       "target_synset": ""
     },
     {
+      "source": "radish",
+      "target": "food",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "radish",
+      "target": "vegetable",
+      "weight": 3.464,
+      "relation": "IsA",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "raft",
       "target": "river",
       "weight": 1.0,
@@ -131621,6 +133221,14 @@
     {
       "source": "ragout",
       "target": "soup",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "ragout",
+      "target": "vegetable",
       "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
@@ -132573,6 +134181,22 @@
     {
       "source": "rash",
       "target": "precipitation",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "ravigote",
+      "target": "meat",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "ravigote",
+      "target": "vegetable",
       "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
@@ -133611,6 +135235,22 @@
       "target_synset": ""
     },
     {
+      "source": "relish",
+      "target": "kitchen",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "relish",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "reminiscent",
       "target": "spoon",
       "weight": 1.0,
@@ -134508,14 +136148,6 @@
     },
     {
       "source": "rice",
-      "target": "foodstuff",
-      "weight": 0.388,
-      "relation": "RelatedTo",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "rice",
       "target": "grass",
       "weight": 0.263,
       "relation": "RelatedTo",
@@ -134526,6 +136158,14 @@
       "source": "rice",
       "target": "milk",
       "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "rice",
+      "target": "vegetable",
+      "weight": 0.218,
       "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
@@ -136036,6 +137676,14 @@
     },
     {
       "source": "roots",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "roots",
       "target": "water",
       "weight": 1.0,
       "relation": "AtLocation",
@@ -137483,6 +139131,38 @@
       "target_synset": ""
     },
     {
+      "source": "salad",
+      "target": "food",
+      "weight": 6.325,
+      "relation": "IsA",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "salad",
+      "target": "plate",
+      "weight": 0.16,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "salad",
+      "target": "soup",
+      "weight": 0.301,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "salad",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "salary",
       "target": "work",
       "weight": 0.664,
@@ -137707,6 +139387,30 @@
       "target_synset": ""
     },
     {
+      "source": "samosa",
+      "target": "food",
+      "weight": 0.5,
+      "relation": "IsA",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "samosa",
+      "target": "meat",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "samosa",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "sancocho",
       "target": "meat",
       "weight": 1.0,
@@ -137820,14 +139524,6 @@
     },
     {
       "source": "sandwich",
-      "target": "foodstuff",
-      "weight": 1.0,
-      "relation": "RelatedTo",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "sandwich",
       "target": "plate",
       "weight": 1.0,
       "relation": "AtLocation",
@@ -137838,6 +139534,22 @@
       "source": "sandwich",
       "target": "soup",
       "weight": 0.126,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "saprophagan",
+      "target": "animal",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "saprophagan",
+      "target": "vegetable",
+      "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
@@ -137887,6 +139599,22 @@
       "target": "window",
       "weight": 2.0,
       "relation": "PartOf",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "sass",
+      "target": "mouth",
+      "weight": 2.0,
+      "relation": "Synonym",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "sass",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
     },
@@ -138011,6 +139739,14 @@
       "target_synset": ""
     },
     {
+      "source": "sauce",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "saucepan",
       "target": "kitchen",
       "weight": 4.0,
@@ -138069,14 +139805,6 @@
     {
       "source": "sausage",
       "target": "food",
-      "weight": 1.0,
-      "relation": "IsA",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "sausage",
-      "target": "foodstuff",
       "weight": 1.0,
       "relation": "IsA",
       "source_synset": "",
@@ -143139,6 +144867,22 @@
       "target_synset": ""
     },
     {
+      "source": "sizzler",
+      "target": "meat",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "sizzler",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "skeleton",
       "target": "body",
       "weight": 1.629,
@@ -144579,6 +146323,22 @@
       "target_synset": ""
     },
     {
+      "source": "slumgullion",
+      "target": "meat",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "slumgullion",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "slush",
       "target": "food",
       "weight": 0.5,
@@ -144790,6 +146550,22 @@
       "source": "small",
       "target": "window",
       "weight": 0.384,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "smallholding",
+      "target": "animal",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "smallholding",
+      "target": "vegetable",
+      "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
@@ -146748,6 +148524,14 @@
     },
     {
       "source": "soup",
+      "target": "vegetable",
+      "weight": 1.464,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "soup",
       "target": "water",
       "weight": 3.464,
       "relation": "AtLocation",
@@ -146949,22 +148733,6 @@
     {
       "source": "sox",
       "target": "sock",
-      "weight": 1.0,
-      "relation": "RelatedTo",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "soylent",
-      "target": "foodstuff",
-      "weight": 1.0,
-      "relation": "RelatedTo",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "soylent",
-      "target": "meat",
       "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
@@ -147259,6 +149027,22 @@
       "target_synset": ""
     },
     {
+      "source": "spear",
+      "target": "horse",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "spear",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "species",
       "target": "animal",
       "weight": 0.755,
@@ -147459,6 +149243,22 @@
       "target_synset": ""
     },
     {
+      "source": "spice",
+      "target": "food",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "spice",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "spicule",
       "target": "flower",
       "weight": 1.0,
@@ -147551,6 +149351,30 @@
       "target": "volleyball",
       "weight": 0.336,
       "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "spinach",
+      "target": "eye",
+      "weight": 1.041,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "spinach",
+      "target": "food",
+      "weight": 0.575,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "spinach",
+      "target": "vegetable",
+      "weight": 2.828,
+      "relation": "IsA",
       "source_synset": "",
       "target_synset": ""
     },
@@ -148267,6 +150091,30 @@
       "target_synset": ""
     },
     {
+      "source": "squash",
+      "target": "garden",
+      "weight": 0.196,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "squash",
+      "target": "sport",
+      "weight": 2.828,
+      "relation": "IsA",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "squash",
+      "target": "vegetable",
+      "weight": 2.0,
+      "relation": "IsA",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "squirrel",
       "target": "animal",
       "weight": 12.835,
@@ -148859,18 +150707,10 @@
       "target_synset": ""
     },
     {
-      "source": "starches",
-      "target": "bread",
-      "weight": 2.0,
-      "relation": "IsA",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "starches",
-      "target": "foodstuff",
-      "weight": 2.0,
-      "relation": "IsA",
+      "source": "starch",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
     },
@@ -149174,6 +151014,14 @@
       "source": "steamer",
       "target": "travel",
       "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "steamer",
+      "target": "vegetable",
+      "weight": 0.21,
       "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
@@ -149518,6 +151366,14 @@
       "source": "stew",
       "target": "soup",
       "weight": 3.784,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "stew",
+      "target": "vegetable",
+      "weight": 0.102,
       "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
@@ -156195,6 +158051,14 @@
       "target_synset": ""
     },
     {
+      "source": "tian",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "ticket",
       "target": "train",
       "weight": 1.0,
@@ -157135,6 +158999,54 @@
       "target": "water",
       "weight": 3.464,
       "relation": "AtLocation",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "tomato",
+      "target": "soup",
+      "weight": 1.329,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "tomato",
+      "target": "vegetable",
+      "weight": 1.374,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "tomatoes",
+      "target": "food",
+      "weight": 1.0,
+      "relation": "IsA",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "tomatoes",
+      "target": "garden",
+      "weight": 0.5,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "tomatoes",
+      "target": "soup",
+      "weight": 0.203,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "tomatoes",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "IsA",
       "source_synset": "",
       "target_synset": ""
     },
@@ -159116,6 +161028,14 @@
     },
     {
       "source": "tree",
+      "target": "vegetable",
+      "weight": 0.103,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "tree",
       "target": "water",
       "weight": 1.0,
       "relation": "Desires",
@@ -159317,6 +161237,22 @@
     {
       "source": "tricorporal",
       "target": "head",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "triglyceride",
+      "target": "animal",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "triglyceride",
+      "target": "vegetable",
       "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
@@ -161179,22 +163115,6 @@
       "target_synset": ""
     },
     {
-      "source": "unfood",
-      "target": "food",
-      "weight": 1.0,
-      "relation": "RelatedTo",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "unfood",
-      "target": "foodstuff",
-      "weight": 1.0,
-      "relation": "RelatedTo",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
       "source": "unhinge",
       "target": "door",
       "weight": 1.0,
@@ -162259,78 +164179,6 @@
       "target_synset": ""
     },
     {
-      "source": "vegetable",
-      "target": "animal",
-      "weight": 0.85,
-      "relation": "RelatedTo",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "vegetable",
-      "target": "body",
-      "weight": 1.0,
-      "relation": "RelatedTo",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "vegetable",
-      "target": "flower",
-      "weight": 1.0,
-      "relation": "RelatedTo",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "vegetable",
-      "target": "food",
-      "weight": 1.0,
-      "relation": "IsA",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "vegetable",
-      "target": "garden",
-      "weight": 3.783,
-      "relation": "RelatedTo",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "vegetable",
-      "target": "grass",
-      "weight": 0.101,
-      "relation": "RelatedTo",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "vegetable",
-      "target": "milk",
-      "weight": 1.0,
-      "relation": "RelatedTo",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "vegetable",
-      "target": "soup",
-      "weight": 1.464,
-      "relation": "RelatedTo",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
-      "source": "vegetable",
-      "target": "tree",
-      "weight": 0.103,
-      "relation": "RelatedTo",
-      "source_synset": "",
-      "target_synset": ""
-    },
-    {
       "source": "vegetables",
       "target": "food",
       "weight": 4.899,
@@ -162350,6 +164198,14 @@
       "source": "vegetables",
       "target": "soup",
       "weight": 2.197,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "vegetables",
+      "target": "vegetable",
+      "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
       "target_synset": ""
@@ -163037,6 +164893,14 @@
     {
       "source": "vigour",
       "target": "nature",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "vigour",
+      "target": "vegetable",
       "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
@@ -164547,6 +166411,14 @@
       "target_synset": ""
     },
     {
+      "source": "wastey",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
       "source": "wasty",
       "target": "animal",
       "weight": 1.0,
@@ -165405,6 +167277,14 @@
     {
       "source": "wedger",
       "target": "utensil",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "wedger",
+      "target": "vegetable",
       "weight": 1.0,
       "relation": "RelatedTo",
       "source_synset": "",
@@ -167932,6 +169812,14 @@
     },
     {
       "source": "working",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "working",
       "target": "work",
       "weight": 1.0,
       "relation": "RelatedTo",
@@ -168415,6 +170303,14 @@
       "target": "home",
       "weight": 1.0,
       "relation": "RelatedTo",
+      "source_synset": "",
+      "target_synset": ""
+    },
+    {
+      "source": "yam",
+      "target": "vegetable",
+      "weight": 1.0,
+      "relation": "IsA",
       "source_synset": "",
       "target_synset": ""
     },

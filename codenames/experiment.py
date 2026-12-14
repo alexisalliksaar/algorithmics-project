@@ -1,11 +1,11 @@
-"""Twenty seeded boards: greedy coverage against the penalized search."""
+"""Seeded boards: greedy coverage against the penalized search."""
 
 from __future__ import annotations
 
 from collections.abc import Iterable
 from dataclasses import dataclass
 
-from codenames.board import make_board
+from codenames.board import ASSASSIN, ENEMY, FRIENDLY, NEUTRAL, make_board
 from codenames.graph import WordGraph
 from codenames.score import (
     ASSASSIN_FACTORS,
@@ -17,7 +17,10 @@ from codenames.score import (
     format_number,
     penalties_for,
 )
-from codenames.search import search_clues
+from codenames.search import ScoredClue, scoring_weight, search_clues
+
+CONNECTED_THEMES = 7
+_LINK_ROLES = (FRIENDLY, ASSASSIN, ENEMY, NEUTRAL)
 
 
 @dataclass(frozen=True)
@@ -171,6 +174,124 @@ def format_summary(report: ExperimentReport) -> str:
     )
     lines.append(f"Searched scans total: {total_ms:.2f} ms")
     return "\n".join(lines)
+
+
+@dataclass(frozen=True)
+class ConnectedTurn:
+    seed: int
+    themes: tuple[str, ...]
+    searched: ScoredClue | None
+    greedy: ScoredClue | None
+
+
+@dataclass(frozen=True)
+class ConnectedReport:
+    """Boards drawn from a few lexicon themes, so more of the cards share edges."""
+
+    theme_count: int
+    turns: tuple[ConnectedTurn, ...]
+    weight_cap: float | None = None
+
+
+def run_connected_experiment(
+    graph: WordGraph,
+    seeds: Iterable[int] = range(20),
+    theme_count: int = CONNECTED_THEMES,
+    penalties: Penalties = SEARCH_PENALTIES,
+    weight_cap: float | None = None,
+) -> ConnectedReport:
+    """Same search as the full experiment, on boards from ``theme_count`` themes.
+
+    ``weight_cap`` limits each edge in the score. The listed ConceptNet weight
+    stays visible when it is higher than the cap.
+    """
+
+    turns: list[ConnectedTurn] = []
+    for seed in seeds:
+        board = make_board(graph, seed, theme_count=theme_count)
+        searched = search_clues(graph, board, penalties, weight_cap)
+        greedy = search_clues(graph, board, GREEDY_PENALTIES, weight_cap)
+        themes = tuple(sorted({graph.theme_of(word) for word in board.words}))
+        turns.append(
+            ConnectedTurn(
+                seed=seed,
+                themes=themes,
+                searched=searched.clue,
+                greedy=greedy.clue,
+            )
+        )
+    return ConnectedReport(theme_count=theme_count, turns=tuple(turns), weight_cap=weight_cap)
+
+
+def format_connected(report: ConnectedReport) -> str:
+    """Friendly sums, then the friendly, assassin, enemy, and neutral edges of both clues."""
+
+    lines = [
+        f"Each board uses {report.theme_count} lexicon themes. "
+        "sum is the weight of the friendly words the clue counts. "
+        "A star marks a friendly word counted in that sum.",
+    ]
+    if report.weight_cap is not None:
+        lines.append(
+            f"Each edge contributes at most {format_number(report.weight_cap)}. "
+            "A heavier edge is shown as that cap, then its ConceptNet weight."
+        )
+    lines.extend(_connected_summary(report))
+    lines.append("")
+    for turn in report.turns:
+        lines.append(f"seed {turn.seed}  themes: {', '.join(turn.themes)}")
+        lines.extend(_clue_block("searched", turn.searched, report.weight_cap))
+        lines.extend(_clue_block("greedy", turn.greedy, report.weight_cap))
+        lines.append("")
+    return "\n".join(lines).rstrip()
+
+
+def _connected_summary(report: ConnectedReport) -> list[str]:
+    boards = len(report.turns)
+    lines = [
+        "",
+        "k distribution",
+        f"{'k':<8}  {'searched':>8}  {'greedy':>8}",
+    ]
+    for k in (1, 2, 3):
+        searched = sum(1 for turn in report.turns if turn.searched is not None and turn.searched.k == k)
+        greedy = sum(1 for turn in report.turns if turn.greedy is not None and turn.greedy.k == k)
+        lines.append(f"{k:<8}  {searched:>8}  {greedy:>8}")
+    lines.append("")
+    lines.append("Greedy clues with a neighbor of that role:")
+    for role in (ASSASSIN, ENEMY, NEUTRAL):
+        count = sum(
+            1
+            for turn in report.turns
+            if turn.greedy is not None and turn.greedy.links_for(role)
+        )
+        lines.append(f"  {role:<8}  {count} / {boards}")
+    return lines
+
+
+def _clue_block(label: str, clue: ScoredClue | None, weight_cap: float | None) -> list[str]:
+    if clue is None:
+        return [f"  {label:<8}  —"]
+    lines = [f"  {label:<8}  {clue.word} {clue.k}  sum {format_number(clue.friendly_sum)}"]
+    for role in _LINK_ROLES:
+        lines.append(f"    {role:<8}  {_role_links(clue, role, weight_cap)}")
+    return lines
+
+
+def _role_links(clue: ScoredClue, role: str, weight_cap: float | None) -> str:
+    links = clue.links_for(role)
+    if not links:
+        return "—"
+    parts = []
+    for link in links:
+        mark = " *" if link.word in clue.counted_friendly else ""
+        used = scoring_weight(link.weight, weight_cap)
+        if weight_cap is not None and link.weight > weight_cap:
+            shown = f"{format_number(used)} from {format_number(link.weight)}"
+        else:
+            shown = format_number(link.weight)
+        parts.append(f"{link.word} ({shown}{mark})")
+    return ", ".join(parts)
 
 
 def _cell(word: str | None) -> str:

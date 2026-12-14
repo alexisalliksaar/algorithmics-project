@@ -184,7 +184,7 @@
       "id": "food",
       "words": [
         {"lemma": "food", "pos": "n", "gloss": "eaten"},
-        {"lemma": "foodstuff", "pos": "n", "gloss": "food"},
+        {"lemma": "vegetable", "pos": "n", "gloss": "edible plant"},
         {"lemma": "bread", "pos": "n", "gloss": "dough"},
         {"lemma": "bun", "pos": "n", "gloss": "wheat"},
         {"lemma": "milk", "pos": "n", "gloss": "cow"},

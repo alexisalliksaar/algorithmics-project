@@ -64,8 +64,25 @@ class ScanResult:
     legal: tuple[ScoredClue, ...]
 
 
-def legal_clues(graph: WordGraph, board: Board, penalties: Penalties) -> tuple[ScoredClue, ...]:
-    """Every legal (clue, k) pair. k is 1, 2, or 3 and needs that many friendly neighbors."""
+def scoring_weight(weight: float, cap: float | None) -> float:
+    """Weight used in the score. ``cap`` limits one edge; ``None`` leaves it unchanged."""
+
+    if cap is None:
+        return weight
+    return min(weight, cap)
+
+
+def legal_clues(
+    graph: WordGraph,
+    board: Board,
+    penalties: Penalties,
+    weight_cap: float | None = None,
+) -> tuple[ScoredClue, ...]:
+    """Every legal (clue, k) pair. k is 1, 2, or 3 and needs that many friendly neighbors.
+
+    ``weight_cap`` limits each edge before it is added to the friendly sum or to
+    a penalty. The stored link still carries the graph weight.
+    """
 
     on_board = set(board.words)
     found: list[ScoredClue] = []
@@ -79,17 +96,19 @@ def legal_clues(graph: WordGraph, board: Board, penalties: Penalties) -> tuple[S
             role = board.role(neighbor.word)
             grouped[role].append(BoardLink(neighbor.word, neighbor.weight, neighbor.relation, role))
         for role in ROLES:
-            grouped[role].sort(key=lambda link: (-link.weight, sort_key(link.word)))
+            grouped[role].sort(
+                key=lambda link: (-scoring_weight(link.weight, weight_cap), sort_key(link.word))
+            )
         friendly = grouped[FRIENDLY]
-        enemy_penalty = penalties.enemy * _weight_sum(grouped[ENEMY])
-        neutral_penalty = penalties.neutral * _weight_sum(grouped[NEUTRAL])
-        assassin_penalty = penalties.assassin * _weight_sum(grouped[ASSASSIN])
+        enemy_penalty = penalties.enemy * _weight_sum(grouped[ENEMY], weight_cap)
+        neutral_penalty = penalties.neutral * _weight_sum(grouped[NEUTRAL], weight_cap)
+        assassin_penalty = penalties.assassin * _weight_sum(grouped[ASSASSIN], weight_cap)
         links = tuple(link for role in ROLES for link in grouped[role])
         for k in (1, 2, 3):
             if len(friendly) < k:
                 continue
             counted_links = friendly[:k]
-            friendly_sum = sum(link.weight for link in counted_links)
+            friendly_sum = _weight_sum(counted_links, weight_cap)
             found.append(
                 ScoredClue(
                     word=clue,
@@ -110,6 +129,7 @@ def search_clues(
     graph: WordGraph,
     board: Board,
     penalties: Penalties = SEARCH_PENALTIES,
+    weight_cap: float | None = None,
 ) -> ScanResult:
     """Pick the legal clue with the best score, then the smaller k, then the earlier lemma.
 
@@ -118,14 +138,14 @@ def search_clues(
     """
 
     start = time.perf_counter()
-    legal = legal_clues(graph, board, penalties)
+    legal = legal_clues(graph, board, penalties, weight_cap)
     seconds = time.perf_counter() - start
     clue = min(legal, key=_rank) if legal else None
     return ScanResult(clue=clue, legal_count=len(legal), seconds=seconds, legal=legal)
 
 
-def _weight_sum(links: list[BoardLink]) -> float:
-    return sum(link.weight for link in links)
+def _weight_sum(links: list[BoardLink], weight_cap: float | None) -> float:
+    return sum(scoring_weight(link.weight, weight_cap) for link in links)
 
 
 def _rank(clue: ScoredClue) -> tuple[float, int, str]:

@@ -28,7 +28,8 @@ Notebooks:
 - `notebooks/graph_slice.ipynb` — one theme and a labeled cross-theme edge
 - `notebooks/hand_check.ipynb` — the eight-word board and its scores
 - `notebooks/one_turn.ipynb` — one playable turn
-- `notebooks/experiment.ipynb` — seeds 0–19
+- `notebooks/experiment.ipynb` — seeds 0–19, then the same seeds on 7 lexicon themes
+- `notebooks/experiment_cap.ipynb` — those seven-theme boards with each edge capped at 5
 
 ## Rebuild the graph
 

@@ -23,6 +23,11 @@ ENEMY_FACTOR = 2
 ASSASSIN_FACTOR = 5
 ASSASSIN_FACTORS = (1, 2, 3, 5, 10)
 
+# One ConceptNet edge can weigh far more than a typical link. The capped
+# experiment limits how much of that weight enters the score. The graph itself
+# keeps the original weight.
+WEIGHT_CAP = 5
+
 # Estonian dictionary order: š, z, ž sit before t, and õ, ä, ö, ü at the end.
 # x and y are foreign letters placed after ü. The key does not use a locale,
 # so a poster can recompute a tie on any machine.

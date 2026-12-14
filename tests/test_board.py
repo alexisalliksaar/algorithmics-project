@@ -30,6 +30,19 @@ def test_stratified_sample_takes_one_or_two_words_per_theme():
     assert len(board.words_with_role(ASSASSIN)) == 1
 
 
+def test_theme_subset_uses_seven_themes_and_replays():
+    graph = theme_graph()
+    board = make_board(graph, seed=3, theme_count=7)
+    counts = Counter(graph.theme_of(word) for word in board.words)
+    assert len(board.words) == BOARD_SIZE
+    assert len(counts) == 7
+    assert max(counts.values()) - min(counts.values()) <= 1
+    assert Counter(board.roles.values()) == Counter(ROLE_COUNTS)
+    assert make_board(graph, seed=3, theme_count=7) == board
+    full = make_board(graph, seed=3)
+    assert len({graph.theme_of(word) for word in full.words}) == len(graph.themes())
+
+
 def test_board_requires_25_words():
     from codenames.graph import Node, WordGraph
 

@@ -1,4 +1,4 @@
-"""Write the four demonstration notebooks. Run once from the project root."""
+"""Write the demonstration notebooks. Run once from the project root."""
 
 import nbformat as nbf
 from pathlib import Path
@@ -270,6 +270,42 @@ print()
 print(format_factor_analysis(run_factor_analysis(graph, seeds=range(20))))
 """
         ),
+        md(
+            """# Seven lexicon themes
+
+Each board below is drawn from 7 of the 14 lexicon themes, chosen by the seed. A theme then contributes three or four cards, so more of the words share an edge.
+
+`sum` is the total weight of the friendly words that clue counts. Under each clue, the friendly, assassin, enemy, and neutral neighbors are listed with the weight of the edge that reaches them. A star marks a friendly word counted in the sum."""
+        ),
+        code(
+            """from codenames.experiment import format_connected, run_connected_experiment
+from codenames.graph import load_graph
+
+graph = load_graph()
+print(format_connected(run_connected_experiment(graph, seeds=range(20))))
+"""
+        ),
+    ]
+)
+
+experiment_cap = notebook(
+    [
+        md(
+            """# Seven lexicon themes, edge cap 5
+
+The boards are the same seven-theme boards as in `experiment.ipynb`. Each edge contributes at most 5 to the friendly sum and to the assassin, enemy, and neutral penalties. The graph still stores the ConceptNet weight. When that weight is above 5, the line shows the capped value, then the original weight.
+
+`sum` is the capped total of the friendly words the clue counts. A star marks a friendly word counted in that sum. The counts above the boards are how often each clue says 1, 2, or 3, and how often the greedy clue has an assassin, enemy, or neutral neighbor."""
+        ),
+        code(
+            """from codenames.experiment import format_connected, run_connected_experiment
+from codenames.graph import load_graph
+from codenames.score import WEIGHT_CAP
+
+graph = load_graph()
+print(format_connected(run_connected_experiment(graph, seeds=range(20), weight_cap=WEIGHT_CAP)))
+"""
+        ),
     ]
 )
 
@@ -278,6 +314,7 @@ for name, book in (
     ("hand_check.ipynb", hand_check),
     ("one_turn.ipynb", one_turn),
     ("experiment.ipynb", experiment),
+    ("experiment_cap.ipynb", experiment_cap),
 ):
     path = ROOT / name
     nbf.write(book, path)

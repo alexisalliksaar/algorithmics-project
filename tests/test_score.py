@@ -83,6 +83,41 @@ def test_assassin_penalty_beats_a_perfect_friendly_sum():
     assert ("üksik", 3) not in by_pair
 
 
+def test_weight_cap_limits_one_edge_in_the_sum_and_the_penalty():
+    nodes = [Node(word, "theme", "n", "", "") for word in ("one", "many", "a", "b", "c")]
+    edges = [
+        Edge("one", "a", 22.891, "RelatedTo"),
+        Edge("many", "a", 4, "RelatedTo"),
+        Edge("many", "b", 4, "RelatedTo"),
+        Edge("many", "c", 4, "RelatedTo"),
+    ]
+    roles = {"a": FRIENDLY, "b": FRIENDLY, "c": FRIENDLY}
+    board = Board(words=tuple(roles), roles=roles, seed=0)
+    graph = WordGraph(nodes, edges)
+    open_search = search_clues(graph, board)
+    assert open_search.clue is not None
+    assert (open_search.clue.word, open_search.clue.k) == ("one", 1)
+    capped = search_clues(graph, board, weight_cap=5)
+    assert capped.clue is not None
+    assert (capped.clue.word, capped.clue.k, capped.clue.friendly_sum) == ("many", 3, 12)
+    capped_scores = {(clue.word, clue.k): clue.score for clue in capped.legal}
+    assert capped_scores[("one", 1)] == 5
+
+    risk_nodes = [Node(word, "theme", "n", "", "") for word in ("risk", "friend", "foe")]
+    risk_edges = [
+        Edge("risk", "friend", 4, "RelatedTo"),
+        Edge("risk", "foe", 12, "RelatedTo"),
+    ]
+    risk_roles = {"friend": FRIENDLY, "foe": ENEMY}
+    risk_board = Board(words=tuple(risk_roles), roles=risk_roles, seed=0)
+    risk = WordGraph(risk_nodes, risk_edges)
+    open_risk = search_clues(risk, risk_board)
+    capped_risk = search_clues(risk, risk_board, weight_cap=5)
+    assert open_risk.clue is not None and capped_risk.clue is not None
+    assert open_risk.clue.score == 4 - ENEMY_FACTOR * 12
+    assert capped_risk.clue.score == 4 - ENEMY_FACTOR * 5
+
+
 def test_smaller_k_wins_a_score_tie():
     nodes = [
         Node("mets", "loodus", "n", "", ""),
