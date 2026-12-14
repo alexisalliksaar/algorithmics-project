@@ -321,7 +321,8 @@ ol.refs em { color: #d5deea; font-style: italic; }
   <section class="col">
     <div class="block">
       <h2>Introduction</h2>
-      <p>We play one turn of Codenames in English. The board has 9 friendly agents, 8 enemy agents, 7 bystanders, and 1 assassin. The program is the spymaster. Its clue should cover friendly cards and stay off the assassin. Relatedness comes from ConceptNet, so every accepted clue follows an edge. The comparison is a greedy clue that only maximizes friendly coverage.</p>
+      <p>Codenames is a word game for two teams. Twenty-five cards form a 5×5 board. Only the spymasters see the key: 9 cards for the team that starts, 8 for the other team, 7 bystanders, and 1 assassin. A turn is one word that is not already on the board, plus a number. The word should cover that many of the team's own cards. Teammates then name cards. They guess at least one, they may name one more than the number, and they may stop after a correct guess. Their own card keeps the turn going. A bystander ends the turn. An enemy card ends the turn and counts for the other team. The assassin loses the game at once. The first team to reveal all of its agents wins.</p>
+      <p>We play one turn in English, from the starting team's side. The board has 9 friendly agents, 8 enemy agents, 7 bystanders, and 1 assassin. The program is the spymaster. Its clue should cover friendly cards and stay off the assassin. Relatedness comes from ConceptNet, so every accepted clue follows an edge. The comparison is a greedy clue that only maximizes friendly coverage.</p>
     </div>
     <div class="block methods">
       <h2>Methods</h2>
