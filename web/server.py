@@ -1,4 +1,4 @@
-"""Local, stateless one-turn game. Start with python -m web.server."""
+"""Local, stateless game. Start with python -m web.server."""
 import argparse
 import json
 from collections import Counter
@@ -9,12 +9,16 @@ from mimetypes import guess_type
 from pathlib import Path
 from statistics import median
 
-from codenames.board import FRIENDLY, make_board
+from codenames.board import make_board
 from codenames.experiment import MOST_CONNECTED_SEVEN, MOST_CONNECTED_TEN
 from codenames.build_conceptnet import EXTRA_FLOOR, PLAY_FLOOR, trim_extra_nodes
 from codenames.graph import conceptnet_full_path, load_graph
-from codenames.score import GREEDY_PENALTIES, SEARCH_PENALTIES, WEIGHT_CAP, Penalties
+from codenames.score import (
+    GREEDY_PENALTIES, NON_FRIENDLY_FACTORS, SEARCH_PENALTIES, WEIGHT_CAP,
+    non_friendly_penalties,
+)
 from codenames.search import ranking_key, search_clues
+from web.match import replay
 
 STATIC = Path(__file__).parent / "static"
 GRAPHS = {"en": load_graph()}
@@ -42,9 +46,6 @@ def english_graph(floor, links=2):
     return trim_extra_nodes(FULL, floor, links)
 
 
-LIMITS = {"assassin": 20, "enemy": 10, "neutral": 10}
-
-
 def valid_number(value, maximum):
     return type(value) is int and 0 <= value <= maximum
 
@@ -67,44 +68,51 @@ def turn(request):
     # Keep the deal independent of how many extra clues are available.
     board = make_board(GRAPHS["en"], request["seed"], themes=BOARD_POOLS[pool], even=False)
 
-    strategy = request.get("strategy", "balanced")
-    if strategy not in ("greedy", "balanced", "strict"):
-        raise ValueError("Choose Greedy, Balanced or Strict margin.")
+    strategy = request.get("strategy", "searched")
+    if strategy not in ("greedy", "searched"):
+        raise ValueError("Choose Greedy or Searched.")
+    if any(key in request for key in ("two_hop", "reverse", "strict", "groups", "penalties")):
+        raise ValueError("Use direct search with a poster penalty factor.")
+    factor = request.get("factor", 1)
+    if type(factor) not in (int, float) or factor not in NON_FRIENDLY_FACTORS:
+        raise ValueError("Choose one of the five poster factors.")
 
-    def scan(name, penalties, reverse=True):
-        return search_clues(graph, board, GREEDY_PENALTIES if name == "greedy" else penalties,
-                            WEIGHT_CAP,
-                            strict=name == "strict", reverse=reverse)
+    def scan(position, excluded, name, penalties=SEARCH_PENALTIES):
+        weights = GREEDY_PENALTIES if name == "greedy" else penalties
+        return search_clues(graph, position, weights, WEIGHT_CAP, excluded=excluded)
 
-    original = scan(strategy, SEARCH_PENALTIES).clue
-    if original is None:
-        raise ValueError("No legal clues. Try another board.")
-    if "guesses" not in request:
-        return dict(words=board.words, clue=original.word, k=original.k,
-                    defaults=asdict(SEARCH_PENALTIES), limits=LIMITS)
+    defaults = dict(factors=NON_FRIENDLY_FACTORS)
+    excluded = frozenset()
+    if "moves" in request:
+        state, positions = replay(board, request["moves"],
+                                  lambda b, skip: scan(b, skip, strategy).clue)
+        if "review" not in request:
+            return dict(state, **defaults)
+        index = request["review"]
+        if not state["outcome"] or not valid_number(index, len(positions) - 1):
+            raise ValueError("Choose a turn from a finished match.")
+        board, excluded, targets = positions[index]
+    else:
+        original = scan(board, excluded, strategy).clue
+        if original is None:
+            raise ValueError("No legal clues. Try another board.")
+        if "guesses" not in request:
+            return dict(words=board.words, clue=original.word, k=original.k, **defaults)
+        guesses = request["guesses"]
+        if (not isinstance(guesses, list) or len(guesses) != original.k
+                or any(word not in board.words for word in guesses)
+                or len(set(guesses)) != original.k):
+            raise ValueError(f"Choose {original.k} distinct cards.")
+        targets = original.counted_friendly
 
-    guesses = request["guesses"]
-    if (not isinstance(guesses, list) or len(guesses) != original.k
-            or any(word not in board.words for word in guesses)
-            or len(set(guesses)) != original.k):
-        raise ValueError(f"Choose {original.k} distinct cards.")
-    weights = request.get("penalties", asdict(SEARCH_PENALTIES))
-    if not isinstance(weights, dict) or weights.keys() != LIMITS.keys() or any(
-        not valid_number(weights[key], limit) for key, limit in LIMITS.items()
-    ):
-        raise ValueError("Invalid penalties.")
-    penalties = Penalties(**weights)
+    penalties = non_friendly_penalties(factor)
     analyses = {}
-    for name in ("greedy", "balanced", "strict"):
-        timings = {False: [], True: []}
-        runs = {}
-        for i in range(5):
-            for reverse in (bool(i % 2), not bool(i % 2)):
-                runs[reverse] = scan(name, penalties, reverse)
-                timings[reverse].append(runs[reverse].seconds * 1000)
-        if runs[False].legal != runs[True].legal:
-            raise RuntimeError("Search methods returned different legal pairs")
-        ranked = sorted(runs[True].legal, key=ranking_key)
+    for name in ("greedy", "searched"):
+        timings = []
+        for _ in range(5):
+            result = scan(board, excluded, name, penalties)
+            timings.append(result.seconds * 1000)
+        ranked = sorted(result.legal, key=ranking_key)
         # Show the best count for each distinct clue word.
         unique = {}
         for clue in ranked:
@@ -112,26 +120,25 @@ def turn(request):
         analyses[name] = dict(
             top=[asdict(c) for c in list(unique.values())[:5]],
             legal=len(ranked),
-            full_ms=median(timings[False]), reverse_ms=median(timings[True]),
+            ms=median(timings),
         )
         if name == "greedy":
-            greedy = runs[True].clue
-        elif name == "balanced":
+            greedy = result.clue
+        else:
             baseline = next((c.score for c in ranked
-                             if (c.word, c.k) == (greedy.word, greedy.k)), None)
+                             if greedy and (c.word, c.k) == (greedy.word, greedy.k)), None)
 
-    full = [w for w in graph.words() if w not in board.roles]
-    reverse_words = {n.word for w in board.words_with_role(FRIENDLY)
-                     for n in graph.neighbors(w) if n.word not in board.roles}
+    blocked = excluded.union(board.words)
+    full = [w for w in graph.words() if w not in blocked]
+
     def winner(name):
         top = analyses[name]["top"]
         return top[0] if top else None
 
-    return dict(roles=dict(board.roles), targets=original.counted_friendly,
-                greedy=winner("greedy"), penalized=winner("balanced"), greedy_adjusted=baseline,
-                analyses=analyses, full_words=len(full), reverse_words=len(reverse_words),
-                full_edges=sum(len(graph.neighbors(w)) for w in full),
-                reverse_edges=sum(len(graph.neighbors(w)) for w in board.words))
+    return dict(roles=dict(board.roles), targets=targets,
+                greedy=winner("greedy"), penalized=winner("searched"), greedy_adjusted=baseline,
+                analyses=analyses, full_words=len(full),
+                full_edges=sum(len(graph.neighbors(w)) for w in full))
 
 
 class Handler(BaseHTTPRequestHandler):

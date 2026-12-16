@@ -38,7 +38,7 @@ Only needed when `data/lexicon.json` changes. The script downloads the ConceptNe
 python scripts/build_graph.py
 ```
 
-## Play Sõnaseos
+## Play Spymaster
 
 Play using English ConceptNet. Try `/?seed=23` for the notebook example.
 
@@ -47,13 +47,14 @@ From the repository root with Python 3.11 or newer, run `python3 -m web.server`
 Use `--port 8080` to change ports. The server runs locally and needs no extra
 packages or internet connection.
 
-Select as many words as the clue indicates, then confirm. All friendly picks
-count, even if they differ from the starred targets. The round ends at reveal.
+In **Full game**, find nine friendly agents before the rival finds eight.
+Confirm one card at a time. Review each turn in the clue lab after the match.
+Choose **One turn** for an immediate reveal after a single set of guesses.
 In the clue lab, switch between algorithms and select graph nodes to inspect
-edge weights and sources. Sliders rerun the Python search without changing
+edge weights and sources. The penalty factor slider reruns the Python search without changing
 the original turn. Both methods consider counts 1, 2 and 3.
 
-Click the board number to replay a turn. On #23, set all penalties to zero to see Balanced switch from chicken to food.
+Click the board number to replay a turn. On #23, compare Searched (chicken · 2) with Greedy (food · 3).
 
 The UI bundles Outfit and D3 (selection and shape modules) locally.
 Licenses are in `web/static/vendor`.

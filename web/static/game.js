@@ -4,15 +4,14 @@ const $ = id => document.getElementById(id);
 const symbols = {friendly:'✓', enemy:'×', neutral:'–', assassin:'☠'};
 const colors = {friendly:'#85e0b0', enemy:'#ff9e86', neutral:'#e0e0d6', assassin:'#243832'};
 const params = new URLSearchParams(location.search);
-const names = {greedy:'Greedy', balanced:'Balanced', strict:'Strict margin'};
+const names = {greedy:'Greedy', searched:'Searched'};
 const descriptions = {
   greedy:'Maximise friendly strength. This strategy ignores penalties.',
-  balanced:'Reward strong friendly links and deduct penalties for risks.',
-  strict:'Apply Balanced rules and require every target to outweigh every non-friendly card, including neutrals, using raw weights.'
+  searched:'Reward strong friendly links and deduct penalties for risks.',
 };
-let strategy = Object.hasOwn(names, params.get('strategy')) ? params.get('strategy') : 'balanced';
+let strategy = Object.hasOwn(names, params.get('strategy')) ? params.get('strategy') : 'searched';
 const fmt = value => String(Number(value.toFixed(3)));
-let seed, game, guesses, result, weights, active, pending = false;
+let seed, game, guesses, result, factor, active, pending = false;
 let catalog, vocabulary;
 
 function graphSize({floor, links}) {
@@ -65,70 +64,200 @@ function errorMessage(error) {
   $('error').textContent = error?.message || '';
 }
 
-async function start(number, mode = strategy, settings = vocabulary) {
+let solo = params.get('mode') !== 'single';
+let moves = [], review = 0;
+
+function restart(number, mode = strategy, settings = vocabulary, full = solo) {
+  if (solo && moves.length && !game.outcome && !window.confirm('Restart and lose this match’s progress?')) return;
+  return start(number, mode, settings, full);
+}
+
+async function start(number, mode = strategy, settings = vocabulary, full = solo, actions = []) {
   if (pending) return;
   pending = true;
   errorMessage();
   try {
     settings ??= await initialVocabulary();
-    const data = await request({seed:number, strategy:mode}, settings);
+    const data = await request({seed:number, strategy:mode, ...(full ? {moves:actions} : {})}, settings);
     clearTimeout(timer);
     revision++;
+    const known = actions.length && game?.revealed;
     game = data;
     seed = number;
+    solo = full;
+    moves = actions;
     guesses = [];
     result = null;
     strategy = active = mode;
+    $('match').setAttribute('aria-pressed',solo);
+    $('single').setAttribute('aria-pressed',!solo);
     for (const button of $('strategies').children)
       button.setAttribute('aria-pressed',button.dataset.mode === strategy);
     $('clue-label').textContent = names[strategy] + ' clue';
-    weights = {...game.defaults};
+    factor = 1;
     vocabulary = settings;
     $('vocab').hidden = false;
     $('vocab').textContent = 'Vocabulary · ' + graphSize(settings).toLocaleString('en-US') + ' ▾';
     $('vocab').title = settings.pool + ' board words, ' + settings.links + ' links of weight ≥ ' + settings.floor;
     const query = new URLSearchParams({seed, strategy, ...settings});
-    history.replaceState(null, '', '?' + query);
+    if (!solo) query.set('mode','single');
+    history.replaceState({moves}, '', '?' + query);
     $('seed').textContent = 'Board #' + seed;
     $('word').textContent = game.clue;
     $('word').style.fontSize = game.clue.length > 7 ? (7 / game.clue.length) + 'em' : '';
     $('count').textContent = game.k;
+    $('count').hidden = false;
+    delete $('ticket').dataset.outcome;
     $('prompt').hidden = true;
     $('strategies').hidden = false;
     $('lab').hidden = $('legend').hidden = true;
+    $('race').hidden = $('status').hidden = $('review-label').hidden = !solo;
+    $('log').hidden = !solo || !actions.length;
     $('board').replaceChildren(...game.words.map(word => {
       const card = document.createElement('button');
       card.className = 'card';
+      if (known && known[word]) card.style.animation = 'none';
       card.style.setProperty('--size', 158 / word.length + 'cqi');
       card.innerHTML = '<strong>' + word + '</strong><i></i><em></em>';
       card.onclick = () => {
-        if (result || pending) return;
+        if (result || pending || game.outcome) return;
         if (guesses.includes(word)) guesses = guesses.filter(w => w !== word);
+        else if (solo) guesses = [word];
         else if (guesses.length < game.k) guesses.push(word);
         updateSelection();
       };
       return card;
     }));
     updateSelection();
-    window.scrollTo(0,0);
+    if (solo) renderMatch();
+    if (!actions.length) window.scrollTo(0,0);
   } catch (e) { errorMessage(e); }
   finally { pending = false; }
 }
 
 function updateSelection() {
-  const full = guesses.length === game.k;
-  $('progress').textContent = guesses.length + ' of ' + game.k + ' selected';
+  const full = guesses.length === (solo ? 1 : game.k);
+  if (!solo) $('progress').textContent = guesses.length + ' of ' + game.k + ' selected';
   $('confirm').disabled = !full;
-  $('confirm').innerHTML = (game.k === 1 ? 'Confirm guess' : 'Confirm guesses') + ' <span>→</span>';
+  $('confirm').innerHTML = (solo || game.k === 1 ? 'Confirm guess' : 'Confirm guesses') + ' <span>→</span>';
   Array.from($('board').children).forEach((card,i) => {
-    const selected = guesses.includes(game.words[i]);
+    const word = game.words[i];
+    if (game.revealed?.[word]) return;
+    const selected = guesses.includes(word);
     card.setAttribute('aria-pressed',selected);
-    card.disabled = full && !selected;
+    card.disabled = !solo && full && !selected;
     card.querySelector('i').textContent = selected ? '✓' : '';
   });
 }
 
+function reveal(roles, picks, targets) {
+  Array.from($('board').children).forEach((card,i) => {
+    const word = game.words[i], role = roles[word];
+    if (!role) return;
+    card.disabled = true;
+    card.removeAttribute('aria-pressed');
+    card.classList.add('revealed',role);
+    card.classList.toggle('picked',picks.includes(word));
+    card.querySelector('i').textContent = symbols[role];
+    card.querySelector('em').textContent = targets.includes(word) ? '★' : '';
+    card.setAttribute('aria-label', word + ', ' + role + (targets.includes(word) ? ', target' : ''));
+  });
+}
+
+function renderMatch() {
+  const {rounds, outcome, revealed} = game;
+  const current = rounds.at(-1);
+  function score(role, total, label, track) {
+    const n = Object.values(revealed).filter(r => r === role).length;
+    $(label).textContent = n + '/' + total;
+    $(track).replaceChildren(...Array.from({length:total},(_,i) => {
+      const pip = document.createElement('i');
+      if (i < n) pip.className = 'filled';
+      return pip;
+    }));
+  }
+  score('friendly',9,'ours','agents');
+  score('enemy',8,'theirs','opponents');
+  $('round').textContent = 'Turn ' + rounds.length;
+  $('rounds').replaceChildren(...rounds.map((r,i) => {
+    const row = document.createElement('li');
+    const title = document.createElement('b');
+    title.textContent = r.clue + ' · ' + r.k;
+    const picks = r.picks.map(w => symbols[revealed[w]] + ' ' + w).join(', ');
+    row.append(title, picks || (i === rounds.length - 1 && !outcome ? 'In play' : 'Passed'),
+      r.rival ? '   ·   Rival took ' + r.rival : '');
+    return row;
+  }));
+  $('pass').hidden = !!outcome;
+  $('strategies').hidden = !!moves.length;
+  $('prompt').hidden = !moves.length;
+  $('prompt').textContent = names[strategy] + ' · ' + (outcome ? 'Final board' : 'Find your agents');
+  reveal(game.roles || revealed, [], []);
+  const last = moves.at(-1);
+  const previous = current.picks.length || outcome ? current : rounds.at(-2);
+  const feedback = last ? last + ' · ' + revealed[last] + '. ' : '';
+  $('notice').textContent = feedback + (previous?.rival ? 'Rival took ' + previous.rival + '. ' : '') +
+    (!current.k ? 'No direct clue qualifies. Pass or try one guess from earlier clues.' :
+      !moves.length ? 'Find 9 agents before the rival finds 8. Pick one card at a time.' :
+      !current.picks.length ? 'New clue!' :
+      current.picks.length === game.k ? 'Take one extra guess or end your turn.' :
+      'Keep guessing or end your turn.');
+  $('progress').textContent = !game.k ? 'One optional guess' : current.picks.length === game.k ? 'Bonus guess!' :
+    current.picks.length + ' of ' + game.k + ' found';
+  if (!outcome) return;
+  $('ticket').dataset.outcome = outcome;
+  $('clue-label').textContent = 'Game over · ' + rounds.length + (rounds.length === 1 ? ' turn' : ' turns');
+  $('word').textContent = {win:'You win!',rival:'Rival wins',assassin:'Assassin!'}[outcome];
+  $('word').style.fontSize = '';
+  $('count').hidden = true;
+  $('progress').textContent = {win:'All 9 agents found',rival:'Rival found all 8',assassin:'Mission failed'}[outcome];
+  $('confirm').disabled = false;
+  $('confirm').textContent = 'Review game ↓';
+  $('notice').textContent = feedback + (current.rival ? 'Rival took ' + current.rival + '. ' : '') + 'Review any turn or start a new board.';
+  $('review').replaceChildren(...rounds.map((r,i) => new Option((i+1) + ' · ' + r.clue + ' · ' + r.k,i)));
+  review = 0;
+  $('legend').hidden = false;
+  $('legend').firstChild.textContent = 'All roles revealed ';
+}
+
+function analysisRequest() {
+  return request({seed,strategy,factor,...(solo ? {moves,review} : {guesses})});
+}
+
+async function inspect(index) {
+  if (pending) return;
+  pending = true;
+  clearTimeout(timer);
+  revision++;
+  errorMessage();
+  const previous = review;
+  review = index;
+  $('lab').hidden = true;
+  try {
+    result = await analysisRequest();
+    reveal(game.roles,game.rounds[index].picks,result.targets);
+    $('legend').firstChild.textContent = 'Turn ' + (index + 1) + ' · ★ Target · Purple outline = your pick ';
+    $('lab').hidden = false;
+    sliders();
+    compare();
+    $('lab').scrollIntoView();
+  } catch (e) {
+    review = previous;
+    errorMessage(e);
+    window.scrollTo(0,0);
+  } finally {
+    $('review').value = review;
+    pending = false;
+  }
+}
+$('review').onchange = e => inspect(Number(e.target.value));
+$('pass').onclick = () => start(seed,strategy,vocabulary,true,[...moves,null]);
+$('match').onclick = () => { if (!solo) restart(seed,strategy,vocabulary,true); };
+$('single').onclick = () => { if (solo) restart(seed,strategy,vocabulary,false); };
+
 $('confirm').onclick = async () => {
+  if (solo && !game.outcome) return start(seed,strategy,vocabulary,true,[...moves,guesses[0]]);
+  if (solo && $('lab').hidden) return inspect(review);
   if (result) return $('lab').scrollIntoView();
   if (pending) return;
   pending = true;
@@ -142,16 +271,8 @@ $('confirm').onclick = async () => {
     $('strategies').hidden = true;
     $('prompt').textContent = hits + ' of ' + game.k + ' friendly · Your picks in purple';
     $('confirm').innerHTML = 'Explore clues <span>↓</span>';
-    Array.from($('board').children).forEach((card,i) => {
-      const word = game.words[i], role = result.roles[word];
-      card.disabled = true;
-      card.style.animationDelay = i * 12 + 'ms';
-      card.classList.add('revealed',role);
-      if (guesses.includes(word)) card.classList.add('picked');
-      card.querySelector('i').textContent = symbols[role];
-      card.querySelector('em').textContent = result.targets.includes(word) ? '★' : '';
-      card.setAttribute('aria-label', word + ', ' + role + (result.targets.includes(word) ? ', target' : ''));
-    });
+    reveal(result.roles, guesses, result.targets);
+    $('legend').firstChild.textContent = '★ Intended target ';
     $('lab').hidden = $('legend').hidden = false;
     sliders();
     compare();
@@ -160,18 +281,20 @@ $('confirm').onclick = async () => {
 };
 
 function sliders() {
-  $('sliders').replaceChildren(...Object.keys(weights).map(key => {
-    const label = document.createElement('label');
-    label.innerHTML = key[0].toUpperCase() + key.slice(1) +
-      ' <output>' + weights[key] + '</output><input type="range" min="0" max="' +
-      game.limits[key] + '" value="' + weights[key] + '">';
-    label.querySelector('input').oninput = event => {
-      weights[key] = Number(event.target.value);
-      label.querySelector('output').value = weights[key];
-      rescore();
-    };
-    return label;
-  }));
+  const values = [...game.factors].reverse();
+  const input = $('factor');
+  input.max = values.length - 1;
+  input.value = values.indexOf(factor);
+  function display() {
+    $('factor-value').textContent = '× ' + factor;
+    $('costs').textContent = 'Assassin ' + 10*factor + ' · Enemy ' + 2*factor + ' · Neutral ' + factor;
+  }
+  input.oninput = () => {
+    factor = values[input.valueAsNumber];
+    display();
+    rescore();
+  };
+  display();
 }
 
 function rescore() {
@@ -180,7 +303,7 @@ function rescore() {
   $('stats').textContent = 'Recalculating…';
   timer = setTimeout(async () => {
     try {
-      const updated = await request({seed, strategy, guesses, penalties:weights});
+      const updated = await analysisRequest();
       if (revision !== current) return;
       result = updated;
       compare();
@@ -214,7 +337,7 @@ function showStrategy() {
   const base = result.penalized;
   const greedy = result.greedy;
   let why = descriptions[active];
-  if (active === 'balanced' && base && greedy) {
+  if (active === 'searched' && base && greedy) {
     if (result.greedy_adjusted === null) why += ' The greedy choice fails the target weight rules.';
     else if (base.word !== greedy.word || base.k !== greedy.k) {
       why += ' With penalties, ' + greedy.word + ' · ' + greedy.k + ' scores ' +
@@ -240,16 +363,15 @@ function showStrategy() {
   $('network').hidden = !data.top.length;
   if (data.top.length) $('ranking').firstChild.click();
   else $('ranking').textContent = 'No eligible clues on this board.';
-  $('performance').replaceChildren(...['full','reverse'].map(method => {
+  const maximum = Math.max(...Object.values(result.analyses).map(a => a.ms), 0.000001);
+  $('performance').replaceChildren(...Object.entries(names).map(([key,title]) => {
     const row = document.createElement('tr');
-    const ms = data[method + '_ms'];
-    const fraction = ms / Math.max(data.full_ms, data.reverse_ms, 0.000001);
-    row.innerHTML = '<th>' + (method === 'full' ? 'Full scan' : 'Reverse') + '</th><td>' +
-      result[method + '_words'] + '</td><td>' + result[method + '_edges'] +
-      '</td><td><div style="--width:' + fraction * 100 + '%">' + ms.toFixed(3) + ' ms</div></td>';
+    const ms = result.analyses[key].ms;
+    row.innerHTML = '<th>' + title + '</th><td>' + result.full_words + '</td><td>' +
+      result.full_edges + '</td><td><div style="--width:' + ms / maximum * 100 + '%">' +
+      ms.toFixed(3) + ' ms</div></td>';
     return row;
   }));
-  $('speed').textContent = names[active] + ' · Same ' + data.legal + ' legal pairs';
 }
 
 function draw(clue) {
@@ -321,11 +443,11 @@ $('vocab-form').onsubmit = e => {
   const settings = readVocabulary();
   $('vocab-dialog').close();
   if (Object.keys(settings).some(key => settings[key] !== vocabulary[key]))
-    start(seed,strategy,settings);
+    restart(seed,strategy,settings);
 };
-$('reset').onclick = () => { weights = {...game.defaults}; sliders(); rescore(); };
+$('reset').onclick = () => { factor = 1; sliders(); rescore(); };
 $('help').onclick = () => $('rules').showModal();
-$('next').onclick = () => start((Number(seed || 0) + 1 + Math.floor(Math.random()*999999)) % 1000000);
+$('next').onclick = () => restart((Number(seed || 0) + 1 + Math.floor(Math.random()*999999)) % 1000000);
 $('seed').onclick = () => {
   $('jump').querySelector('input').value = seed;
   $('chooser').showModal();
@@ -333,15 +455,15 @@ $('seed').onclick = () => {
 $('jump').onsubmit = e => {
   e.preventDefault();
   $('chooser').close();
-  start(Number($('jump').querySelector('input').value));
+  restart(Number($('jump').querySelector('input').value));
 };
 for (const [mode, title] of Object.entries(names)) {
   const button = document.createElement('button');
   button.dataset.mode = mode;
   button.textContent = title;
   button.title = descriptions[mode];
-  button.onclick = () => { if (mode !== strategy) start(seed,mode); };
+  button.onclick = () => { if (mode !== strategy) restart(seed,mode); };
   $('strategies').append(button);
 }
 const initial = Number(params.get('seed'));
-start(Number.isInteger(initial) && initial >= 0 && initial <= 999999 ? initial : 0);
+start(Number.isInteger(initial) && initial >= 0 && initial <= 999999 ? initial : 0, strategy, vocabulary, solo, (params.has('two_hop') || params.get('strategy') === 'strict') ? [] : history.state?.moves || []);

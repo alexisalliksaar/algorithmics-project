@@ -129,7 +129,7 @@ dialog button[aria-label]{float:right;font-size:26px;padding:0}
 #strategies{display:flex;background:var(--paper);border:var(--line);border-radius:14px;gap:3px;padding:3px}
 #strategies button,#ranking button{transition:transform .15s;border:0;box-shadow:none;background:none;border-radius:9px;padding:6px 15px}
 #strategies button[aria-pressed=true]{background:var(--ink);color:var(--yellow)}
-#choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+#choices{grid-template-columns:repeat(2,minmax(0,1fr))}
 #choices b{grid-row:2;font-size:20px}
 #choices small,#choices span{grid-column:1/3}
 #ranking{margin:10px 0 16px}
@@ -183,4 +183,70 @@ dialog button[aria-label]{float:right;font-size:26px;padding:0}
  #strategies:not([hidden]):has(~ #vocab:not([hidden])){width:100%;justify-content:space-around}
  #strategies button{flex-grow:1}
  #vocab-dialog{padding:18px}
+}
+
+/* Solo match */
+#modes{display:flex;padding:3px;background:var(--paper);border:var(--line);border-radius:14px}
+#modes button{border:0;box-shadow:none;padding:6px 12px;background:none;border-radius:9px;font-size:14px}
+#modes button[aria-pressed=true]{background:var(--yellow)}
+#race,.team,.team span,#status,#review-label{display:flex;align-items:center}
+#race,#status{justify-content:space-between;gap:10px}
+#race{margin:0 2px 14px}
+.team{gap:8px;font-weight:700}
+.team span{gap:4px}
+.team i{background:var(--paper);border:var(--line);width:18px;height:18px;border-radius:6px}
+.team .filled{background:var(--role);box-shadow:inset 0 -3px #192d2926}
+#round{letter-spacing:1px;text-transform:uppercase;font-size:14px}
+#status{margin-top:16px;min-height:34px}
+#notice{font-weight:600}
+#pass{padding:5px 14px;font-size:14px;white-space:nowrap}
+#status:not([hidden])+.toolbar{margin-top:14px}
+#ticket[data-outcome=win]{background:#85e0b0}
+#ticket[data-outcome=rival],#ticket[data-outcome=assassin]{background:#ffad98}
+#ticket[data-outcome] h1{font-size:clamp(25px,4vw,47px)}
+#log{margin-top:25px;border-top:2px dashed #8ca99f;padding-top:16px}
+#rounds{padding-left:22px}
+#rounds li{padding-left:6px}
+#rounds b{display:inline-block;min-width:145px}
+#review-label{gap:10px;font-weight:700}
+#review{font:inherit;color:inherit;background:var(--paper);border:var(--line);border-radius:10px;padding:8px}
+@media(max-width:850px){
+ header{height:auto;flex-wrap:wrap;gap:10px;padding:16px 0}
+ .team i{width:13px;height:15px;border-radius:4px}
+}
+@media(max-width:680px){
+ #modes{order:4;width:100%}
+ #modes button{flex:1}
+ #race{font-size:14px}
+ .team{flex-wrap:wrap;gap:3px 6px;width:36%}
+ .team.enemy{justify-content:flex-end}
+ .team span{order:3;gap:2px;width:100%}
+ .enemy span{justify-content:flex-end}
+ .team i{width:10%;height:11px;border-width:1px;border-radius:3px}
+ #round{font-size:12px}
+ #status{font-size:14px}
+ #rounds b{display:block}
+ #ticket[data-outcome] h1{font-size:7vw}
+ #review{max-width:65%}
+}
+/* Keep the last row in reach of the clue and confirm button. */
+@media(min-width:851px){
+ header{height:clamp(66px,9vh,94px)}
+ #race:not([hidden])~#board .card{min-height:clamp(56px,calc((100svh - 465px)/5),110px)}
+}
+@media(min-width:681px) and (max-width:850px){
+ #race:not([hidden])~#board .card{min-height:clamp(54px,calc((100svh - 451px)/5),100px)}
+}
+@media(max-width:680px){
+ #race:not([hidden])~#board .card{min-height:clamp(49px,calc((100svh - 550px)/5),80px)}
+ #race:not([hidden])~.toolbar #prompt{width:100%;font-size:16px}
+ #race:not([hidden])~.toolbar #vocab{margin-right:auto}
+ #race:not([hidden])~#ticket img{max-width:95px}
+ #race:not([hidden])~#ticket #action{padding:8px 3px 11px}
+ #race:not([hidden])~#ticket .clue{padding:6px}
+ #race:not([hidden])~#ticket .clue small{font-size:12px}
+ #status{margin-top:12px}
+}
+@media(max-width:370px){
+ #race:not([hidden])~#ticket .clue small{letter-spacing:1px}
 }

@@ -1,4 +1,4 @@
-"""Exhaustive and reverse neighborhood scoring for one Codenames clue."""
+"""Exhaustive neighborhood scoring for one Codenames clue."""
 
 from __future__ import annotations
 
@@ -72,40 +72,12 @@ def scoring_weight(weight: float, cap: float | None) -> float:
     return min(weight, cap)
 
 
-def _neighborhoods(graph: WordGraph, board: Board, reverse: bool):
-    """Yield off-board clues with their incident board links in either direction."""
-    on_board = set(board.words)
-    if not reverse:
-        for clue in graph.words():
-            if clue not in on_board:
-                yield clue, [BoardLink(n.word, n.weight, n.relation, board.role(n.word))
-                             for n in graph.neighbors(clue) if n.word in on_board]
-        return
-
-    # Every legal clue touches a friendly card. Since the graph is undirected,
-    # seed that union first, then attach the other roles only to those clues.
-    candidates: dict[str, list[BoardLink]] = {}
-    for role in (FRIENDLY, ENEMY, NEUTRAL, ASSASSIN):
-        for word in board.words_with_role(role):
-            for n in graph.neighbors(word):
-                if role == FRIENDLY and n.word not in on_board:
-                    candidates.setdefault(n.word, [])
-                if n.word in candidates:
-                    candidates[n.word].append(BoardLink(word, n.weight, n.relation, role))
-    for clue in sorted(candidates, key=sort_key):
-        yield clue, candidates[clue]
-
-
-def ranking_key(clue: ScoredClue):
-    return -clue.score, clue.k, sort_key(clue.word)
-
-
 def legal_clues(
     graph: WordGraph,
     board: Board,
     penalties: Penalties,
     weight_cap: float | None = None,
-    *, strict: bool = False, reverse: bool = False,
+    *, excluded: frozenset[str] = frozenset(),
 ) -> tuple[ScoredClue, ...]:
     """Every legal (clue, k) pair. k is 1, 2, or 3 and needs that many friendly neighbors.
 
@@ -116,11 +88,18 @@ def legal_clues(
     the heaviest enemy link and at least three times the heaviest assassin link.
     """
 
+    # In a full match, revealed cards and earlier clues also stay unavailable.
+    on_board = set(board.words)
     found: list[ScoredClue] = []
-    for clue, adjacent in _neighborhoods(graph, board, reverse):
+    for clue in graph.words():
+        if clue in on_board or clue in excluded:
+            continue
         grouped: dict[str, list[BoardLink]] = {role: [] for role in ROLES}
-        for link in adjacent:
-            grouped[link.role].append(link)
+        for neighbor in graph.neighbors(clue):
+            if neighbor.word not in on_board:
+                continue
+            role = board.role(neighbor.word)
+            grouped[role].append(BoardLink(neighbor.word, neighbor.weight, neighbor.relation, role))
         for role in ROLES:
             grouped[role].sort(
                 key=lambda link: (-scoring_weight(link.weight, weight_cap), sort_key(link.word))
@@ -130,10 +109,6 @@ def legal_clues(
         enemy_penalty = penalties.enemy * _weight_sum(grouped[ENEMY], weight_cap)
         neutral_penalty = penalties.neutral * _weight_sum(grouped[NEUTRAL], weight_cap)
         assassin_penalty = penalties.assassin * _weight_sum(grouped[ASSASSIN], weight_cap)
-        if strict:
-            # Use raw associations, even when score contributions are capped.
-            danger = max((x.weight for x in adjacent if x.role != FRIENDLY), default=0)
-            countable = [x for x in countable if x.weight > danger]
         links = tuple(link for role in ROLES for link in grouped[role])
         for k in (1, 2, 3):
             if len(countable) < k:
@@ -161,7 +136,7 @@ def search_clues(
     board: Board,
     penalties: Penalties = SEARCH_PENALTIES,
     weight_cap: float | None = None,
-    *, strict: bool = False, reverse: bool = False,
+    *, excluded: frozenset[str] = frozenset(),
 ) -> ScanResult:
     """Pick the legal clue with the best score, then the smaller k, then the earlier lemma.
 
@@ -170,10 +145,9 @@ def search_clues(
     """
 
     start = time.perf_counter()
-    legal = legal_clues(graph, board, penalties, weight_cap,
-                        strict=strict, reverse=reverse)
-    clue = min(legal, key=ranking_key, default=None)
+    legal = legal_clues(graph, board, penalties, weight_cap, excluded=excluded)
     seconds = time.perf_counter() - start
+    clue = min(legal, key=ranking_key) if legal else None
     return ScanResult(clue=clue, legal_count=len(legal), seconds=seconds, legal=legal)
 
 
@@ -208,3 +182,7 @@ def _countable_friendly(
 
 def _weight_sum(links: list[BoardLink], weight_cap: float | None) -> float:
     return sum(scoring_weight(link.weight, weight_cap) for link in links)
+
+
+def ranking_key(clue: ScoredClue) -> tuple[float, int, str]:
+    return (-clue.score, clue.k, sort_key(clue.word))
