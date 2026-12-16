@@ -1,6 +1,6 @@
-# Sõnaseos web app
+# Spymaster web app
 
-Play one turn with an English ConceptNet clue, then explore how the Python engine chose it.
+Play a solo match with English ConceptNet clues or study a single turn.
 
 ## Run locally
 
@@ -27,14 +27,30 @@ If port 8000 is busy, append `--port 8080` to the command and open
 [port 8080](http://127.0.0.1:8080/). If Python cannot find `web.server`,
 check that your current directory contains both `web/` and `codenames/`.
 
-## Try the penalty sliders
+## Play a full game
 
-1. Open [board 23](http://127.0.0.1:8000/?seed=23) or click the board number and enter 23.
+Race to find nine friendly agents before the rival finds eight. Confirm one
+card at a time. Each friendly card earns a point. After the clue count you
+may take one bonus guess. End your turn early to avoid a risky guess.
+
+Neutral and enemy cards end the turn. An enemy card scores for the rival too.
+After each turn the rival automatically reveals one remaining enemy card in
+seeded random order. The assassin ends the match immediately.
+
+The engine skips revealed cards and previously used clues. If no eligible
+clue remains, you can pass or make one guess based on earlier clues. The match locks the strategy after the first move.
+Refreshing the tab restores the moves. Sharing the URL shares the starting
+board and settings. After the match, **Review game** lets you inspect each
+turn with the cards that were still hidden at its start.
+
+## Try the penalty factor
+
+1. Open [board 23](http://127.0.0.1:8000/?seed=23&mode=single) or choose **One turn**, click the board number and enter 23.
 2. Select the number of cards shown next to the clue and confirm your guesses.
-3. Click **Explore clues**. Select **Greedy** or **Balanced** and click a word in the graph to inspect its relationship to the clue.
-4. Set all three sliders to zero. Balanced changes from **chicken · 2** to **food · 3**. Select **Reset** to restore the defaults.
+3. Click **Explore clues**. Select **Greedy** or **Searched** and click a word in the graph to inspect its relationship to the clue.
+4. Compare **chicken · 2** from Searched with **food · 3** from Greedy. Move the factor slider to reduce all three penalties together. Select **Reset** to restore the defaults.
 
-Sliders change the comparison after the turn. Your original clue, guesses
+The slider changes the comparison after the turn. Your original clue, guesses
 and score stay fixed. Greedy always ignores penalties.
 
 ## Development
@@ -50,7 +66,7 @@ With the [development dependencies](../README.md#setup) installed, run
 ## ConceptNet boards
 
 By default, the game draws 25 cards from ten themes. Links contribute at
-most 5 points each. With any nonzero penalty, Balanced targets must outweigh
+most 5 points each. With any nonzero penalty, Searched targets must outweigh
 every enemy link and reach three times the assassin link using raw weights.
 Old game URLs ignore the language parameter and open ConceptNet boards.
 
@@ -93,24 +109,22 @@ for language, graph in [("et", load_graph(estonian_graph_path())), ("en", load_g
 
 ## Strategies and search performance
 
-Choose **Greedy**, **Balanced** (default), or **Strict margin** above the cards.
-Changing strategy resets the picks on the same board. Try
-[English 1042](http://127.0.0.1:8000/?seed=1042&strategy=strict).
-Greedy maximises friendly strength. Balanced applies the weighted
-penalties and eligibility rules. Strict margin also requires each counted
-target to outweigh every non-friendly card using raw weights, even with
-all sliders at zero.
+Choose **Greedy** or **Searched** (default). Both scan every available
+off-board word and use only direct links. Greedy maximises capped friendly
+strength. Searched applies the eligibility rules and subtracts penalties.
+The game calls the same `search_clues` function as
+[the experiment notebook](../notebooks/experiment.ipynb). Equal scores
+favour smaller counts, then alphabetical order, following the Python code.
 
-After guessing, choose a strategy in the clue lab. Click any of its top five
-distinct words to inspect the best count, score and graph for that word.
-The original board and targets stay fixed. Scores use different objectives
-across strategies.
+To reproduce the poster experiment, use **One turn**, boards 23 through 42,
+the 100-word pool and Standard vocabulary. These match the settings in
+[Alexis’s notebook](https://github.com/alexisalliksaar/algorithmics-project/blob/c27dfe5/notebooks/experiment.ipynb).
+Full games apply the same search to remaining cards and exclude used clues.
 
-Gameplay uses reverse search. It collects neighbours of friendly cards, then
-attaches risk links from the remaining cards. The performance table compares
-this with a full scan under the selected strategy. Links visited count adjacency
-entries. The server checks equality of the complete legal lists and reports
-median search time over five runs per method, excluding rendering and HTTP.
+Review the five best distinct clues per model. The lab offers the poster’s
+five factors (1, 0.5, 0.25, 0.125 and 0.0625). Each scales the assassin,
+enemy and neutral penalties in a 10 to 2 to 1 ratio. The table reports
+median full-scan time over five runs per model, excluding rendering and HTTP.
 
 ## Choose the English vocabulary
 
@@ -134,5 +148,5 @@ two links of weight at least 1. A weight of 11 leaves only the base words.
 Old size URLs map to the nearest attainable two-link count.
 
 Try [English 1056](http://127.0.0.1:8000/?seed=1056&floor=1&links=2&pool=100)
-with Balanced. Compare Expanded (dairy · 3) with Standard (eye · 2).
+with Searched. Compare Expanded (dairy · 3) with Standard (eye · 2).
 The URL preserves the rules and board pool.
